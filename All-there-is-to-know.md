@@ -183,7 +183,7 @@ Loginbuddy provides exactly one API to initialize the flow. This must be called 
 
 **Response** to your redirect_uri of your application, after the login process has finished
 
-- *code*: Loginuddy issues a code, similar to the Oauth authorization_code
+- *code*: Loginbuddy issues a code, similar to the Oauth authorization_code
 
 **Request**
 
@@ -195,7 +195,7 @@ Loginbuddy provides exactly one API to initialize the flow. This must be called 
   
 **Response**
 
-- a JSON message that contains all details about this session. It loks similar to the message below:
+- a JSON message that contains all details about this session. It looks similar to the message below:
 
 ```
 {
@@ -348,7 +348,7 @@ $ openssl pkcs12 -info -in loginbuddy.p12 // view the content of the p12 file
 
 Very good! You have now got everything you need to get your first loginbuddy container running, including a 'real' SSL certificate!
 
-## Launching loginbuddy
+## Launching Loginbuddy
 
 To make your life easy, copy a few example files onto your droplet.
 
@@ -382,6 +382,6 @@ $ cd /opt/loginbuddy
 $ docker-compose up -d
 ```
 
-**NOTE:** It may take a few minutes for loginbuddy to start up! Be patient, we have chosen the cheapest droplet!
+**NOTE:** It may take a few minutes for Loginbuddy to start up! Be patient, we have chosen the cheapest droplet!
 
-Open a browser and open loginbuddy at **http://your-hostname**.
+Open a browser and open Loginbuddy at **http://your-hostname**.

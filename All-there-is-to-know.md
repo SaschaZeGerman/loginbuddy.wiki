@@ -48,10 +48,10 @@ I have only used loginbuddy on a MacBook, if you run it on Windows, some instruc
 - Run ```docker-compose -f docker-compose-dev.yml build --no-cache```
   - this will simply build the docker image (without a tag)
 - Run ```docker-compose -f docker-compose-dev.yml up -d```
-  - this will create a container, configured for remote debugging
+  - this will create a container, configured for remote debugging and JMX support
   - this will also create a private key on the fly, used for testing and development purposes. See 'docker-build/add-ons/local/loginbuddy.sh' for details
   - the private key's subject is **CN=local.loginbuddy.net**. The subject alternative name is **server.loginbuddy.net** to simulate a provider
-  - this will use ports 80 (http), 443 (https), 8000 (debugging)
+  - this will use ports 80 (http), 443 (https), 8000 (debugging), 9010 (jmx)
 - Open a browser
   - go to **http://local.loginbuddy.net** and follow the prompts
   - the following screen will display an image saying 'fake' which is the demo provider. Just click it ...
@@ -157,6 +157,12 @@ Here are the images:
 After you have launched the container, click the **Debug** button in IntelliJ's UI. You will now be connected and are able to 
 debug any code found in **src/main/***.
 
+### JMX
+
+Jconsole can be used to connect to loginbuddy and inspect the JVM:
+
+```jsonsole local.loginbuddy.net:9010```
+
 ## Building clients (applications) that connect to Loginbuddy
 
 **IMPORTANT:** Use the example browser client at **http://local.loginbuddy.net** to try out your configurations with your desired providers. 
@@ -195,7 +201,8 @@ Loginbuddy provides exactly one API to initialize the flow. This must be called 
   
 **Response**
 
-- a JSON message that contains all details about this session. It looks similar to the message below:
+- a JSON message that contains all details about this session. It looks similar to the JSON message below
+- the key *data* contains values returned by the provider, the rest was created and added by Loginbuddy
 
 ```
 {

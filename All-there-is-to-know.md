@@ -14,12 +14,25 @@ Loginbuddy is a simple java web application running in tomcat. The Docker image 
 It uses no database, only an internal cache. It runs with a security manager (this makes life a little more complicated, but hey, 
 it would be too easy otherwise)! All default tomcat applications are removed, only loginbuddy is installed.
 
-When loginbuddy communicates with an OpenID Provider it always uses **response_type=code** with **PKCE (RFC 7636)**. It produces a 
-random **nonce** and **state** value, it validates received **id_token (JWT)**. Loginbuddy always returns the received 
-id_token but also the response of a call to **/userinfo** to your application. It does **NOT** expose or persist or cache received access_token or 
-refresh_token. Once responses are returned to your application, loginbuddy remembers nothing ... .
+When loginbuddy communicates with an OpenID Provider it always uses:
+- **response_type=code** including the parameters *nonce* and *state*
+- **PKCE (RFC 7636)**
+- **TLS/SSL** when exchanging the *code* for an *access_token*  
 
-Loginbuddy only communicates with OpenID Providers using **TLS/SSL**.
+After receiving the token response loginbuddy:
+- validates the **id_token** (signature, nonce, iss, exp, aud)
+- sends a request to **/userinfo**
+- does **NOT** cache or persist the access_token or refresh_token. Those token are also not returned to the calling client
+
+Loginbuddy creates a JSON response for the client that includes:
+- the **id_token payload** (if the id_token validation did not fail)
+- the *id_token** itself
+- the result of the call to **/userinfo**
+- other details that are loginbuddy specific
+
+However, loginbuddy creates a **code** first, issues that to the client. The client has to exchange that for the complete response message.
+
+Loginbuddy only communicates via **TLS/SSL**.
 
 Loginbuddy itself can be configured easily to use a certificate signed by **Let's Encrypt**. This allows you to run loginbuddy 
 in public with no TLS/SSL issues!
@@ -170,7 +183,7 @@ This gives you and idea how loginbuddy works without having to write a single li
 
 Loginbuddy is an API based solution which means no special libraries are required.
 
-Loginbuddy provides exactly one API to initialize the flow. This must be called using a browser, the response is HTML:
+Loginbuddy provides exactly one API to initialize the flow. This must be called via a redirect (302) using a browser, the response is HTML:
 
 **Request**
 

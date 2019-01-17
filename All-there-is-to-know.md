@@ -26,7 +26,7 @@ After receiving the token response loginbuddy:
 
 Loginbuddy creates a JSON response for the client that includes:
 - the **id_token payload** (if the id_token validation did not fail)
-- the *id_token** itself
+- the **id_token** itself
 - the result of the call to **/userinfo**
 - other details that are loginbuddy specific
 
@@ -56,13 +56,13 @@ I have only used loginbuddy on a MacBook, if you run it on Windows, some instruc
   - modify your hosts file, add **127.0.0.1 local.loginbuddy.net server.loginbuddy.net**
   - for MacBooks this would be done at ```sudo /etc/hosts```
 - Run ```mvn package```
-  - this will compile all sources and it will copy the content of **./web** to **./docker-build/web**
+  - this will compile all sources and it will copy the content of **./web** to **./docker-build/add-ons/web**
   - that web content is used when the docker image is built
 - Run ```docker-compose -f docker-compose-dev.yml build --no-cache```
   - this will simply build the docker image (without a tag)
 - Run ```docker-compose -f docker-compose-dev.yml up -d```
-  - this will create a container, configured for remote debugging and JMX support
-  - this will also create a private key on the fly, used for testing and development purposes. See 'docker-build/add-ons/local/loginbuddy.sh' for details
+  - this will launch a container, configured for remote debugging and JMX support
+  - this will also create a private key on the fly, used for testing and development purposes. See *docker-build/add-ons/local/loginbuddy.sh* for details
   - the private key's subject is **CN=local.loginbuddy.net**. The subject alternative name is **server.loginbuddy.net** to simulate a provider
   - this will use ports 80 (http), 443 (https), 8000 (debugging), 9010 (jmx)
 - Open a browser
@@ -75,15 +75,15 @@ That's it! In a real life scenario the 'fake' image would be replaced by images 
 
 ## Configuring 'real' OpenID Providers
 
-Loginbuddy is able to communicate with any OpenID Provider. The only requirements are these:
+Loginbuddy is able to communicate with any OpenID Provider (OP). The only requirements are these:
 
 - you need to register loginbuddy as an OAuth client at desired providers
-- use **https://local.loginbuddy.net/callback** as redirect_uri (reply_url) to make your life simple, at least, during your first steps with loginbuddy
+- use **https://local.loginbuddy.net/callback** as redirect_uri (reply_url) to make your life simple, at least during your first steps with loginbuddy
 
 Once registered, you only need to add a JSON based configuration as shown below:
 
 1. **loginbuddy**: this is the root key
-2. **clients**: this is an array of your clients (applications) that may use loginbuddy. Each client has a 'client_uri' and a 'redirect_uri'
+2. **clients**: this is an array of your clients (applications) that may use loginbuddy. Each client has a 'client_id', 'client_uri' and a 'redirect_uri'
 3. **providers**: an array of OpenID Providers (OP)
 
 The document looks like this:
@@ -91,6 +91,7 @@ The document looks like this:
 {
 	"loginbuddy": {
 		"clients": [{
+			"client_id": "...",
 			"client_uri": "...",
 			"redirect_uri": "..."
 		}],
@@ -114,7 +115,7 @@ The document looks like this:
  
 The required configuration is simpler if the target system supports [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
 
-The overview below displays the JSON configuration keys. Depending on the support for OpenID Connect Discovery some may not be required:
+The overview below displays the JSON configuration keys within 'providers'. Depending on the support for OpenID Connect Discovery some keys may not be required:
 
 - X: required
 - O: optional
@@ -122,7 +123,7 @@ The overview below displays the JSON configuration keys. Depending on the suppor
 
 | keys                     | w/ OpenID Discovery | w/o OpenID Discovery   | Note  |
 | ------------------------ |:-------------------:| :--------------------: | --- |
-| provider                 | X                   | X                      | Loginbuddy uses this value to identify the desired provider |
+| provider                 | X                   | X                      | Loginbuddy uses this value (i.e. 'google') to identify the desired provider |
 | issuer                   | X                   | X                      | This must be optained from the OP|
 | client_id                | X                   | X                      | This must be obtained from the OP|
 | client_secret            | X                   | X                      | This must be obtained from the OP. Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token |
@@ -191,10 +192,12 @@ Loginbuddy provides exactly one API to initialize the flow. This must be called 
 - Method: POST/ GET
 - Content-Type: application-x-www-form-urlencoded
 - Parameters:
-  * *redirect_uri*: this must match one of the values configured in **config.json[loginbuddy.clients]**
+  * *client_id*: this must match one of the values configured in **config.json[loginbuddy.clients]**
+  * *redirect_uri*: this must be configured for the matching client_id value configured in **config.json[loginbuddy.clients]**
   * *state*: a state value, opaque to loginbuddy but used for session handling
   * *provider* (optional): if provided, it must match one of the values configured at **config.json[loginbuddy.providers]**. If 
-  this value is provided loginbuddy will skip the **provider-selection-screen**. Otherwise an HTML page will be presented to the resource_owner.
+  this value is provided loginbuddy will skip the **provider-selection-screen**.
+  * *code_challenge* and *code_challenge_method* to leverage PKCE (optional). **NOTE:** only 'code_challenge_method=S256' is supported!
 
 **OAuth dance between loginbuddy, resource_owner and OpenID Provider**
 
@@ -211,6 +214,7 @@ Loginbuddy provides exactly one API to initialize the flow. This must be called 
 - Content-Type: application/x-www-form-urlencoded
 - Parameters:
   * *code*: This parameter contains the issued code that was received via the redirect_uri
+  * *code_verifier*: This is required if the initial flow was initiated leveraging PKCE
   
 **Response**
 

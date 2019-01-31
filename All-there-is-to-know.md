@@ -55,7 +55,7 @@ I have only used loginbuddy on a MacBook, if you run it on Windows, some instruc
 - Preparation
   - modify your hosts file, add **127.0.0.1 local.loginbuddy.net server.loginbuddy.net**
   - for MacBooks this would be done at ```sudo /etc/hosts```
-- Run ```mvn package```
+- Run ```mvn clean package```
   - this will compile all sources and it will copy the content of **./web** to **./docker-build/add-ons/web**
   - that web content is used when the docker image is built
 - Run ```docker-compose -f docker-compose-dev.yml build --no-cache```

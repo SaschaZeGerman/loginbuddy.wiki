@@ -68,7 +68,7 @@ $ ufw allow 80/tcp // opens port 80
 **Run certbot-auto:**
 
 The command below *simulates* the process. Use this option '--staging' while you are testing with certbot. Otherwise 
-you will run into ratelimit issues and BOOOOOMMM you are banned for some time!
+you will run into rate limit issues and BOOOOOMMM you are banned for some time!
 
 The command below executes certbot in a non-interactive mode. The signed certificate will be placed at */opt/certs/signed.pem*. 
 
@@ -159,4 +159,4 @@ $ docker-compose up -d
 
 **NOTE:** It may take a few minutes for Loginbuddy to start up! Be patient, we have chosen the cheapest droplet!
 
-Open a browser and open Loginbuddy at **http://your-hostname**.
+Open a browser and open Loginbuddy at **https://your-hostname**.

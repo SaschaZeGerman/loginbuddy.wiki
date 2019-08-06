@@ -113,7 +113,7 @@ To configure loginbuddy three files are used:
 - **./net.loginbuddy.service/src/main/resources/discovery.json**
   - configure loginbuddys endpoints as specified in [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
   - logibuddy uses this by itself and publishes it via its own **/.well-known/openid-configuration** API
-- **./docker-build/add-ons/server/catalina.policycatalina.policy**
+- **./docker-build/add-ons/server/catalina.policy**
   - this file handles permissions including SocketPermissions
   - loginbuddy only connects to domains that are specified in this file
  

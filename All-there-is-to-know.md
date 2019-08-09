@@ -9,7 +9,7 @@ to implement your application against multiple providers but against loginbuddy 
 
 # How it's implemented
 
-Loginbuddy is a simple java web application running in tomcat. The Docker image is based on tomcat:alpine. The Dockerfile shows all details.
+Loginbuddy is a java web application running in tomcat. The Docker image is based on tomcat:alpine. The Dockerfile shows all details.
 
 It uses no database, only an internal cache. It runs with a security manager. All default tomcat applications are removed, only loginbuddy is installed.
 
@@ -19,9 +19,8 @@ To make it easy for developers to leverage loginbuddy it supports the authorizat
 
 It also uses the authorization_code flow when communicating with OpenID Connect providers. However, that part is transparent to your client.
 
-The token response that loginbuddy produces matches the the specification as found in RFC 6749 (OAuth 2.0). Nevertheless, it adds more claims that represent one of its benefits.
-
-Here is a typical response as produced by an OAuth/ OpenID Connect provider: 
+The token response that loginbuddy produces contains the original response of the selected provider. In most cases it should match the specification as found in RFC 6749 (OAuth 2.0). 
+Nevertheless, loginbuddy adds more claims that represent one of its benefits. Here is a typical response as produced by an OAuth/ OpenID Connect provider: 
 
     {"access_token":"...", "refresh_token", "id_token":"...", scope":"...", "token_type":"Bearer", "expires_in": 3600}
     
@@ -35,20 +34,19 @@ These added claims allow your application to extract user details without any fu
 
 Loginbuddy is made to follow best practices for OAuth and OpenID Connect. For that reason, loginbuddy always follows this pattern:
 
-### Provider authorization request
+### Provider authorization request (loginbuddy to provider)
 
-- **openid-configuration**: if configured, it uses only endpoints that have been specified in a referenced openid-configuration. Otherwise it will only connect to the ones manually specified in the provider configuration
 - **response_type=code**: never using an implicit flow
 - **nonce** and **state**: always uses these parameters to manage sessions and to verify that an id_token was made for it
 - **PKCE (RFC 7636)**: always leverages PKCE
 
-### Provider token exchange
+### Provider token exchange (loginbuddy to provider)
 
 - **PKCE**: completes the flow using PKCE
 - **TLS/SSL**: only accepts https connections, does not communicate with servers that have self-signed certificates
 - **id_token validation**: validates any received id_token (signature, nonce, iss, exp, aud, alg)
 
-### Client authorization request
+### Client authorization request (client to loginbuddy)
 
 Your client needs to execute an OAuth authorization request. Loginbuddy acts as an OAuth server and is implemented as such. Loginbuddy supports these parameters:
 
@@ -60,11 +58,11 @@ All of those parameters are used by loginbuddy. In addition, the following param
 
 This should give your client great control over the flow.
 
-### Client token exchange
+### Client token exchange (client to loginbuddy)
 
 Loginbuddy will issue an authorization_code and expects your client to use it in exchange for the final response. Your client may send these parameters:
 
-- **client_id, client_secret, redirect_uri, grant_type, code_Verifier, code**
+- **client_id, client_secret, redirect_uri, grant_type, code_verifier, code**
 
 # Getting started with Loginbuddy development
 
@@ -95,11 +93,11 @@ I have only used loginbuddy on a MacBook, if you run it on Windows, some instruc
   - the screen displays some info, click *Demo Client* (**NOTE**: you will have to confirm SSL violations 3 times since 3 systems are simulated!)
   - the next screen displays parameters that client would usually send. Simply click *Submit*
   - the following screen will display an image saying *fake* which is the demo provider. Just click it ... 
-    - the demo takes your through the (simulated) typical authentication/ authorization flow
+    - the demo takes you through the (simulated) typical authentication/ authorization flow
   - on the *EMail address* screen type an email address
   - on the *Password* screen type any sentence
   - confirm the consent screen
-  - the response at the end is completely fake but it represents the type of content that can be expected by your client
+  - the response at the end is completely fake but it represents the type of message structure that can be expected by your client
 
 That's it! In a real life scenario the *fake* image would be replaced by images of real providers!
 
@@ -119,7 +117,7 @@ To configure loginbuddy three files are used:
  
 ## Adding an OpenID Provider
 
-Loginbuddy is able to communicate with any OpenID Provider (OP). To enable any those threes steps are required:
+Loginbuddy is able to communicate with any OpenID Provider (OP). To enable any of those three steps are required:
 
 - update loginbuddies client/ provider configuration
 - register domains that will be used
@@ -129,59 +127,59 @@ To get started, I recommend to extend the demosetup!
 
 ### Step 1: Provider configuration
 
-- you need to register loginbuddy as an OAuth client at desired providers
-  - where appropriate, register a *web application*. In OAuth terms, loginbuddy is a *confidential* client
+- you need to register loginbuddy as an OAuth client at desired providers. Registration at a provider includes these steps:
+  - register a *web application*. In OAuth terms, loginbuddy is a *confidential* client
   - note the created **client_id, client_secret**
   - register **https://local.loginbuddy.net/callback** as redirect_uri (reply_url) to make your life simple while you are getting started, at least during your first steps with loginbuddy
-    - I own the domain **loginbuddy.net** and **democlient.loginbuddy.net, demoserver.loginbuddy.net, local.loginbuddy.net** are not registered but free for use for development
+    - I own the domain **loginbuddy.net**. I have not registered the subdomains **democlient.loginbuddy.net, demoserver.loginbuddy.net, local.loginbuddy.net** so they are safe to use for testing/ development purposes
 
-Once registered update this file: ```./docker-build/add-ons/demosetup/config.json```. It has two main sections:
+Once registered, update this file: ```./docker-build/add-ons/demosetup/config.json```. It has two main sections:
 
-1. **loginbuddy/clients**: this is an array of your clients (applications) that may use loginbuddy (client -- loginbuddy). Each client has a 'client_id', 'client_uri' and a 'redirect_uri'
-2. **loginbuddy/providers**: an array of OpenID Providers (OP) (loginbuddy -- provider)
+1. **loginbuddy/clients**: this is an array of your clients (applications) that may use loginbuddy (client to loginbuddy)
+2. **loginbuddy/providers**: an array of OpenID Providers (OP) (loginbuddy to provider). This section required the values of the provider
 
 The complete document looks like this:
 
 ```
 {
-	"loginbuddy": {
-		"clients": [{
-			"client_id": "...",
-			"client_secret": "...",
-			"client_type": "...",
-			"client_uri": "...",
-			"redirect_uri": "...",
-			"providers": ["..."]
-		}],
-		"providers": [{
-			"provider": "provider",
-			"issuer": "https://......",
-			"client_id": "...",
-			"client_secret": "...",
-			"redirect_uri": "...",
-			"response_type": "code",
-			"scope": "...",
-			"openid_configuration_uri": "https://..."
-			"authorization_endpoint": "https://...",
-			"token_endpoint": "https://...",
-			"userinfo_endpoint": "https://...",
-			"jwks_uri": "https://...",
-			"mappings": {
-        "name": "...",
-        "given_name": "...",
-        "family_name": "...",
-        "picture": "...",
-        "email": "...",
-        "email_verified": "...",
-        "provider": "...",
-        "sub": "..."
+  "loginbuddy": {
+    "clients": [{
+        "client_id": "...",
+        "client_secret": "...",
+        "client_type": "...",
+        "client_uri": "...",
+        "redirect_uri": "...",
+        "providers": ["..."]
+    }],
+    "providers": [{
+        "provider": "provider",
+        "issuer": "https://......",
+        "client_id": "...",
+        "client_secret": "...",
+        "redirect_uri": "...",
+        "response_type": "code",
+        "scope": "...",
+        "openid_configuration_uri": "https://..."
+        "authorization_endpoint": "https://...",
+        "token_endpoint": "https://...",
+        "userinfo_endpoint": "https://...",
+        "jwks_uri": "https://...",
+        "mappings": {
+            "name": "...",
+            "given_name": "...",
+            "family_name": "...",
+            "picture": "...",
+            "email": "...",
+            "email_verified": "...",
+            "provider": "...",
+            "sub": "..."
       }
-		}]
-	}
+	}]
+  }
 }
 ```
 
-The required configuration depends on teh use case, the type of client and the type of provider (OpenID Connect compliant or not).
+The required configuration depends on the use case, the type of client and the type of provider (OpenID Connect compliant or not).
 
 The overview below displays the JSON configuration keys within **loginbuddy/clients**.
 
@@ -194,9 +192,9 @@ The overview below displays the JSON configuration keys within **loginbuddy/clie
 | client_id                | X        | The value your application will use to identify itself (typically a UUID)|
 | client_type              | X        | This MUST specify if your client is 'public' or 'confidential'|
 | redirect_uri             | X        | This MUST poing to your application! Loginbuddy will send responses to that API. This is a [,; ] separated list of values| 
+| client_uri               | O        | Currently not in use. It should be the 'homepage' of the client|
 | client_secret            | O        | This MUST be specified if your 'client_type=confidential', i.e.: your application is running on a web server and is able to keep a secret (typically a UUID)|
 | providers                | O        | A an array of providers. If specified, this client is only able to use provides listed here|
-| client_uri               | O        | Currently not in use|
 
 The overview below displays the JSON configuration keys within **loginbuddy/providers**. Depending on the support for [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html) some keys may not be required:
 
@@ -207,7 +205,7 @@ The overview below displays the JSON configuration keys within **loginbuddy/prov
 | keys                     | w/ OpenID Discovery | w/o OpenID Discovery   | Note  |
 | ------------------------ |:-------------------:| :--------------------: | --- |
 | provider                 | X                   | X                      | Loginbuddy uses this value (i.e. 'google') to identify the desired provider. MUST be unique within the file|
-| issuer                   | X                   | X                      | This MUST be optained from the OP (This should match the value found within the OpenID Configuration file|
+| issuer                   | X                   | X                      | This MUST be obtained from the OP (This should match the value found within the OpenID Configuration file)|
 | client_id                | X                   | X                      | This MUST be obtained from the OP (Loginbuddy uses this to identity itself at the provider)|
 | client_secret            | X                   | X                      | This MUST be obtained from the OP. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token) |
 | redirect_uri             | X                   | X                      | This MUST point to loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this API |
@@ -229,8 +227,8 @@ This can be compensated with simple mappings. The JSON key **config.providers[x]
 
 Loginbuddy uses this method: *normalizeDetails(String provider, JSON mappings, JSON userinfo)*. Generally, a mapping works like this:
 
-- set the value in **mappings.key** to **userinfo.key.value**
-- the name **mappings.key** will later be available as **details_normalized.mappinks.key**
+- set **mappings.key.value** to **userinfo.key.value**
+- the name **mappings.key** will later be available as **details_normalized.mappings.key**
 
 To get started, here is an example mapping with GitHubs userinfo response. Whatever is shown in the 'value' field references a key in the userinfo response:
 
@@ -250,11 +248,11 @@ To get started, here is an example mapping with GitHubs userinfo response. Whate
 
 That example shows all possible mapping rules:
 
-- **key**: loginbuddy find the value *userinfo.key.value* and uses that
+- **key**: loginbuddy finds the value *userinfo.key.value* and uses that
 - **key[index]**: loginbuddy splits the value, found for key, by space (' ') and uses the part found as index (starting by zero)
 - **asis:value**: we advise loginbuddy to use *value* literally, as-is with no translation. USe this for hard coded values
 
-**Note**: all values are translated to string! If your application need other datatypes, it has to parse the value to that.
+**Note**: all values are translated to strings! If your application needs other datatypes, it has to parse the value to that.
 
 To make life simple, the key *details_normalized* is always included in loginbuddys token response and supports a default mapping.
 
@@ -272,11 +270,11 @@ SocketPermission as done already in that section. If you try it without, you wil
 
 To keep things simple, loginbuddy looks up provider images by name.
 
-For each provider (as named in the config.json file) create an image with this name: **{config.json.PROVIDER}.{png}**. Place the image here: **web/images**.
+For each provider (as named in the config.json file) create an image with this name: **{config.json.PROVIDER}.png**. Place the image here: **net.loginbuddy.service/web/images**.
 
 For example: provider=awesome_provider. Create an image: ./web/images/awesome_provider.png.
 
-With that, **Rebuilt loginbuddy as shown above** and give it a try!
+With that, **rebuilt loginbuddy as shown above** and give it a try!
 
 ### Debugging
 
@@ -323,21 +321,22 @@ Loginbuddy implements an authorization endpoint that adheres to OAuth 2.0 and Op
 - Content-Type: application/x-www-form-urlencoded
 - Parameters:
   * *client_id*: this MUST match one of the values configured in **config.json[loginbuddy.clients.client_id]**
-  * *response_type*: this MUST match one of the values configured in **discovery.json** (**Note**: only 'code' is supported right now, any other value configured in the discovery document will create problems)
+  * *response_type*: this MUST match one of the values configured in **discovery.json** (**Note**: only 'code' is supported right now, any other value will create problems)
   * *redirect_uri*: this is required for *public* clients, optional otherwise. The value MUST match one redirect_uri as configured in **config.json[loginbuddy.clients.redirect_uri]**
   * *state*: (optional) opaque to loginbuddy. Loginbuddy will attach the value as-is to any responses via a redirect_uri
   * *code_challenge* and *code_challenge_method* (optional but recommended) support for PKCE. **NOTE:** only 'code_challenge_method=S256' is supported!
-  * *scope*: (optional) required for public clients. A [,; ] separated list of values (or a subset) as configured in the **discovery.json**. Valid values will be forwarded to the selected provider
+  * *scope*: (optional) required for public clients. A [,; ] separated list of values (or a subset) as configured in the **discovery.json**. (currently validated but ignored)
   * *nonce*: (optional) if provided, it will be placed in loginbuddys response and found in the id_token issued by the selected provider
   * *prompt*: (optional) this will be passed on to the selected provider
   * *login_hint* (optional) this will be passed on to the selected provider
   * *id_token_hint* (optional) this will be passed on to the selected provider
   * *provider* (optional): if provided, it must match one of the values configured at **config.json[loginbuddy.providers]**. If 
-  this value is provided loginbuddy will skip the **provider-selection-screen**. **TIP**: use this feature if your client displays the screen of available providers
+  this value is provided loginbuddy will skip the **provider-selection-screen**. **TIP**: use this feature if your client displays the screen of available providers itself. Forward the selected value as *provider* to loginbuddy
 
 **OAuth dance between loginbuddy, resource_owner and OpenID Provider**
 
 - there is nothing your application has to do. Just sit and wait
+- once loginbuddy completes the flow with the provider it continues
 
 **Response** to your redirect_uri of your application, after the login process has finished
 
@@ -364,37 +363,37 @@ Loginbuddy implements an authorization endpoint that adheres to OAuth 2.0 and Op
 
 ```
 {
-	"access_token": "provider-access-token",
-	"refresh_token": "provider-refresh-token",
-	"scope": "provider-granted-scope",
-	"expires_in": 3600,
-	"token_type": "Bearer",
-	"id_token": "provider-id-token",
-	"details_provider": {
-		"id_token_payload": {
-			"all-claims": "content-of-validated-id-token"  // empty if no id_token was issued or if the validation failed
-		},
-		"userinfo": {
-			"all-claims": "content-of-userinfo-response"
-		},
-    "provider": "chosen-provider"
-	},
-	"details_loginbuddy":{
-    "iss": "loginbuddy-instance-as-cofigured-in-discovery.json",
-    "nonce": "given-nonce",  // as given by your client. A login generated value otherwise
-    "iat": 1234567890,
-    "aud": "given-client-id"
-	},
-	"details_normalized": {
-	  "name": "...",
-    "given_name": "...",
-    "family_name": "...",
-    "picture": "...",
-    "email": "...",
-    "email_verified": "...",
-    "provider": "...",
-    "sub": "..."
-	}
+    "access_token": "provider-access-token",
+    "refresh_token": "provider-refresh-token",
+    "scope": "provider-granted-scope",
+    "expires_in": 3600,
+    "token_type": "Bearer",
+    "id_token": "provider-id-token",
+    "details_provider": {
+        "id_token_payload": {
+            "all-claims": "content-of-validated-id-token"  // empty if no id_token was issued or if the validation failed
+        },
+        "userinfo": {
+            "all-claims": "content-of-userinfo-response"
+        },
+        "provider": "chosen-provider"
+    },
+    "details_loginbuddy":{
+        "iss": "loginbuddy-instance-as-cofigured-in-discovery.json",
+        "nonce": "given-nonce",  // as given by your client. A login generated value otherwise
+        "iat": 1234567890,
+        "aud": "given-client-id"
+    },
+    "details_normalized": {
+        "name": "...",
+        "given_name": "...",
+        "family_name": "...",
+        "picture": "...",
+        "email": "...",
+        "email_verified": "...",
+        "provider": "...",
+        "sub": "..."
+    }
 }
 ```
 

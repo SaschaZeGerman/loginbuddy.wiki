@@ -1,8 +1,13 @@
 # Welcome to the loginbuddy wiki!
 
-These pages explains all aspects of Loginbuddy!
+These pages explain all aspects of Loginbuddy!
 
-Always make sure to do this:
+If this is your first visit, please try out the demosetup as described on the main README page.
+
+If you want to know more, please find these pages:
+
+- **Deployment:** suggested scenarios for deploying and using loginbuddy
+- **Configuration:** configuration of clients and OpenID Providers (OP)
 
 - Have a look at the main page of this repository (README.md)
 - Have a look at the page **All there is to know** (which contains mostly everything)

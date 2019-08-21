@@ -5,10 +5,10 @@ to reduce the number of invalid requests that are being send to OpenID Providers
 only supports https and runs with a security manager. By default, Loginuddy will not connect to any https endpoint whatsoever.
 
 Loginbuddy requires four items to be configured:
-1. OpenID Providers that you want Loginbuddy to support
-2. Clients it should accept requests from (that would be your web application or single-page app (SPA) or any other client that you want to support)
-3. Https endpoints you want it to connect to (this would be endpoints of supported providers)
-4. An OpenID Connect Discovery document. Loginbuddy itself provider a **/.well-known/openid-configuration** endpoint and needs to for its own configuration
+1. **OpenID Providers** that you want Loginbuddy to support
+2. **Clients** it should accept requests from (that would be your web application or single-page app (SPA) or any other client that you want to support)
+3. **Https endpoints** you want it to connect to (this would be endpoints of supported providers)
+4. An **OpenID Connect Discovery** document. Loginbuddy itself provider a **/.well-known/openid-configuration** endpoint and needs to for its own configuration
 
 **Note:** Clients and providers are configured within the same file. It is called *config.json* and has this structure:
 
@@ -28,27 +28,27 @@ Before you can configure anything in this section you need to sign up at provide
 you need to register Loginbuddy as an OAuth client. There are some values you need to provide and others you will receive:
 
 **You have to provide**
-- redirect_uri: use *https://local.loginbuddy.net/callback* if you are using the demo setup. Otherwise, provide the value that matches your environment
-- client_type: confidential (most providers categorize this as *web application*)
-- requested features: at each OpenID Provider, find the location where *openid connect* is enabled!
-- response_type: usually not a question, but, if you get to it, opt-in for *response_type=code* and *grant_type=authorization_code*. Sometimes this is also called *three-legged flow*
-- client authentication methods: the is even more rarely but if you are asked how Loginbuddy authenticates itself at the OpenID Providers token endpoint configure *client_secret_post* 
+- **redirect_uri:** use *https://local.loginbuddy.net/callback* if you are using the demo setup. Otherwise, provide the value that matches your environment
+- **client_type:** confidential (most providers categorize this as *web application*)
+- **response_type:** usually not a question, but, if you get to it, opt-in for *response_type=code* and *grant_type=authorization_code*. Sometimes this is also called *three-legged flow*
+- **requested features:** at each OpenID Provider, find the location where *openid connect* is enabled!
+- **client authentication methods:** the is even more rarely but if you are asked how Loginbuddy authenticates itself at the OpenID Providers token endpoint configure *client_secret_post* 
   - this setting is called *token_endpoint_auth_methods_supported* in OpenID Connect terms
 
 **You will receive**
-- client_id: this is the identifier which Loginbuddy uses to identify itself at the OpenID Provider
-- client_secret: since Loginbuddy is a confidential client it will receive a client_secret which it uses when exchanging an authorization_code for a token exchange
+- **client_id:** this is the identifier which Loginbuddy uses to identify itself at the OpenID Provider
+- **client_secret:** since Loginbuddy is a confidential client it will receive a client_secret which it uses when exchanging an authorization_code for a token exchange
 
 If the OpenID Provider supports OpenID Connect Discovery you will get:
-- OpenID Configuration endpoint: this endpoint always ends in */.well-known/openid-configuration*. This is not always available, unfortunately
+- **OpenID Configuration endpoint:** this endpoint always ends in */.well-known/openid-configuration*. This is not always available, unfortunately
   - here is the example of google: *[https://accounts.google.com/.well-known/openid-configuratio]([https://accounts.google.com/.well-known/openid-configuration)*
 
 If OpenID Connect Discovery is not supported you need to find:
-- issuer: the value the OpeID Provider uses to identify itself
-- authorization_endpoint: Loginbuddy uses this to initiate the authorization_code flow
-- token_endpoint: Loginbuddy uses this to exchange an authorization_code for a token response
-- userinfo_endpoint: Loginbuddy sends a request here to retrieve user details
-- jwks_uri: Logibuddy sends a request here to retrieve JSON Web Keys in order to validate received id_token
+- **issuer:** the value the OpeID Provider uses to identify itself
+- **authorization_endpoint:** Loginbuddy uses this to initiate the authorization_code flow
+- **token_endpoint:** Loginbuddy uses this to exchange an authorization_code for a token response
+- **userinfo_endpoint:** Loginbuddy sends a request here to retrieve user details
+- **jwks_uri:** Logibuddy sends a request here to retrieve JSON Web Keys in order to validate received id_token
   - if this is not available 1. the provider either does not issue id_token anyways or 2. Loginbuddy is not able to validate received id_token
 
 Now that you have registered Loginbuddy at the OpenID Provider you can finally configure the file *config.json*. 
@@ -65,7 +65,7 @@ The overview below displays the JSON configuration keys within **loginbuddy/prov
 | issuer                   | X                   | X                      | This MUST be obtained from the OP (This should match the value found within the OpenID Configuration file)|
 | client_id                | X                   | X                      | This MUST be obtained from the OP (Loginbuddy uses this to identity itself at the provider)|
 | client_secret            | X                   | X                      | This MUST be obtained from the OP. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token) |
-| redirect_uri             | X                   | X                      | This MUST point to loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this API |
+| redirect_uri             | X                   | X                      | This MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this API |
 | openid_configuration_uri | X                   | ---                    | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration | 
 | response_type            | O                   | O                      | Loginbuddy always uses 'code'. Any configuration here is ignored and meant for future purposes only. For those reasons this is optional |
 | scope                    | O                   | O                      | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values) |
@@ -82,8 +82,8 @@ This is required for inbound connections, as in a Loginbuddy receiving requests 
 As an OpenID Connect proxy Loginbuddy follows the specifications. The table below shows which values are required for each client to enable communication with Loginbuddy.
 
 Note, here are guide lines for the value of *client_type*:
-- client_type=confidential: use this only if your application is a web application or otherwise able to secure the client_secret!
-- client_type=public: use this for any client that is as open as a book, i.e.: SPA, mobile apps, any other types of JavaScript clients  
+- **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
+- **client_type=public:** use this for any client that is as open as a book, i.e.: SPA, mobile apps, any other types of JavaScript clients  
 
 The overview below displays the JSON configuration keys within **loginbuddy/clients**.
 
@@ -270,16 +270,16 @@ To get started, here is an example mapping with GitHubs userinfo response. Whate
   "picture": "",                   // Github does not provide a pictureURL, nothing to map
   "email": "login",                // email          = userinfo.login.value  -- The field 'email' has always been empty during my tests. Therefore we set the value to 'login' and let the app handle the fact that the value is not an email
   "email_verified": "asis:true",   // email_verified = true -- GitHub does not provide a value. We tell mapping to use 'true' as-is, no translation
-  "provider": "asis:github",       // provider       = github -- this is loginbuddy specific. We tell mapping to use 'github' as-is, no translation
+  "provider": "asis:github",       // provider       = github -- this is Loginbuddy specific. We tell mapping to use 'github' as-is, no translation
   "sub": "id"                      // sub            = userinfo.id.value
 }
 ```
 
 That example shows all possible mapping rules:
 
-- **key**: loginbuddy finds the value *userinfo.key.value* and uses that
-- **key[index]**: loginbuddy splits the value, found for key, by space (' ') and uses the part found as index (starting by zero)
-- **asis:value**: we advise loginbuddy to use *value* literally, as-is with no translation. USe this for hard coded values
+- **key**: Loginbuddy finds the value *userinfo.key.value* and uses that
+- **key[index]**: Loginbuddy splits the value, found for key, by space (' ') and uses the part found as index (starting by zero)
+- **asis:value**: we advise Loginbuddy to use *value* literally, as-is with no translation. USe this for hard coded values
 
 **Note**: all values are translated to strings! If your application needs other data types, it has to parse the value to that.
 
@@ -304,6 +304,5 @@ Loginbuddy will now pick-up that image the next time the web site is shown (afte
 
 For more details on how to map files via volumes, how to configure *config.json, discovery.json, permissions.json* check out
  the demo configuration found at:
- - **./docker-build/add-ons/demosetup**
  
- in the project!
+ - **./docker-build/add-ons/demosetup**

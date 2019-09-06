@@ -9,6 +9,7 @@ If this is your first visit
 
 If you want to know more right now, please find these pages:
 
+- **Latest and Greatest:** a list of the newest additions
 - **Configuration:** configuration of clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy
 - **Development:** tips on how to start developing with Loginbuddy

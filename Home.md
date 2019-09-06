@@ -5,14 +5,14 @@ These pages explain all aspects of Loginbuddy!
 If this is your first visit
 - please try out the demosetup as described on the main README page
 - try this website: [latest.loginbuddy.net](https://latest.loginbuddy.net) (this may be down while I am testing and trying new stuff)
-- check the **project** page for the current status and for what is plannded
+- check the **project** page for the current status and for what is planed
 
 If you want to know more right now, please find these pages:
 
 - **Configuration:** configuration of clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy
 - **Development:** tips on how to start developing with Loginbuddy
-- **Protocols:** explanations of protocols that are supported
+- **Protocols:** explanations of protocols that are supported and which endpoints are used how (inbound/ outbound)
 - **TLS in public** a suggestion on how to leverage *Let's encrypt* for receiving a valid TLS certificate
 
 Thank you for looking at Loginbuddy ... and your contributions!

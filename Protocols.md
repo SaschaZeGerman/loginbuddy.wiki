@@ -4,8 +4,9 @@ This guide explains how Loginbuddy supports inbound and outbound traffic.
 
 All together, these specifications are referenced:
 - [OAuth 2.0](https://tools.ietf.org/html/rfc6749)
-- [OpenID Connect core](https://openid.net/specs/openid-connect-core-1_0.html)
-- [OpenID Connect discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
+- [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
+- [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 - [PKCE](https://tools.ietf.org/html/rfc7636)
 
 ## Message flows

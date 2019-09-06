@@ -28,7 +28,7 @@ Before you can configure anything in this section you need to sign up at provide
 you need to register Loginbuddy as an OAuth client. There are some values you need to provide and others you will receive:
 
 **You have to provide**
-- **redirect_uri:** use *https://local.loginbuddy.net/callback* if you are using the demo setup. Otherwise, provide the value that matches your environment
+- **redirect_uri:** use *https://local.loginbuddy.net/callback* if you are using the demo setup. Otherwise, provide the value that matches your environment (https://{your-domain}/callback})
 - **client_type:** confidential (most providers categorize this as *web application*)
 - **response_type:** usually not a question, but, if you get to it, opt-in for *response_type=code* and *grant_type=authorization_code*. Sometimes this is also called *three-legged flow*
 - **requested features:** at each provider, find the location where *openid connect* is enabled!
@@ -41,7 +41,7 @@ you need to register Loginbuddy as an OAuth client. There are some values you ne
 
 If the provider supports OpenID Connect Discovery you will get:
 - **OpenID Configuration endpoint:** this endpoint always ends in */.well-known/openid-configuration*. This is not always available, unfortunately
-  - here is the example of google: *[https://accounts.google.com/.well-known/openid-configuratio]([https://accounts.google.com/.well-known/openid-configuration)*
+  - here is the example of google: *[https://accounts.google.com/.well-known/openid-configuration]([https://accounts.google.com/.well-known/openid-configuration)*
 
 If OpenID Connect Discovery is not supported you need to find:
 - **issuer:** the value the OpenID Provider uses to identify itself. This is also used by Loginbuddy when validating id_token
@@ -63,10 +63,10 @@ The overview below displays the JSON configuration keys within **loginbuddy/prov
 | ------------------------ |:-------------------:| :--------------------: | --- |
 | provider                 | X                   | X                      | Loginbuddy uses this value (i.e. 'google') to identify the desired provider. MUST be unique within the file|
 | issuer                   | X                   | X                      | MUST be obtained from the OP (This should match the value found within the OpenID Configuration file)|
+| openid_configuration_uri | X                   | ---                    | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration | 
 | client_id                | X                   | X                      | MUST be obtained from the OP (Loginbuddy uses this to identity itself at the provider)|
 | client_secret            | X                   | X                      | MUST be obtained from the OP. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token) |
 | redirect_uri             | X                   | X                      | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this API |
-| openid_configuration_uri | X                   | ---                    | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration | 
 | response_type            | O                   | O                      | Loginbuddy always uses 'code'. Any configuration here is ignored and meant for future purposes only. For those reasons this is optional |
 | scope                    | O                   | O                      | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values) |
 | authorization_endpoint   | ---                 | X                      | Absolute URI of the authorization endpoint |
@@ -74,6 +74,10 @@ The overview below displays the JSON configuration keys within **loginbuddy/prov
 | userinfo_endpoint        | ---                 | X                      | Absolute URI of the userinfo endpoint |
 | jwks_uri                 | ---                 | X                      | Absolute URI of the jwks_uri for id_token (JWT) validations |
 | mappings                 | O                   | O                      | Map claims of a provider response to default claims in Loginbuddy. This is useful for non-OpenID Connect compliant providers|
+
+**TIP:** You can also leverage [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html). If the target OpenID Provider supports this 
+specification, you only need to configure these three values for that provider:
+- **provider, issuer, openid_configuration_uri**
 
 ## Client Configuration
 
@@ -99,6 +103,7 @@ The overview below displays the JSON configuration keys within **loginbuddy/clie
 | client_uri               | O        | Currently not in use. It should be the 'homepage' of the client|
 | client_secret            | O        | MUST be specified if your 'client_type=confidential', i.e.: your application is running on a web server and is able to keep a secret|
 | providers                | O        | An array of providers. If specified, this client is only able to use provides listed here|
+| accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
 
 ## OpenID Connect Discovery
 
@@ -116,7 +121,7 @@ The file is called *discovery.json*.
 
 | keys                     |  usage   | Note|
 | ------------------------ |:--------:| --- |
-| issuer                   | X        | The schema, domain and port where Loginbuddy is available|
+| issuer                   | X        | The scheme, domain and port where Loginbuddy is available|
 | response_types_supported | X        | MUST be 'code'|
 | grant_types_supported    | X        | MUST be 'authorization_code'| 
 | authorization_endpoint   | X        | MUST be the combination of {issuer}/authorization|
@@ -172,7 +177,7 @@ In addition, of course, Loginbuddy will not connect to any endpoint that uses se
 - confidential client
 - with provider restrictions
 - without provider restrictions
-- with support for OpenID Connect Discovery 
+- without support for OpenID Connect Discovery 
 - with support for OpenID Connect Discovery
  
         {
@@ -189,7 +194,8 @@ In addition, of course, Loginbuddy will not connect to any endpoint that uses se
                         "client_secret": "myFancyAndSecureClientSecret",
                         "client_type": "confidential",
                         "client_uri": "https://democlient.loginbuddy.net",
-                        "redirect_uri": "https://democlient.loginbuddy.net/callback"
+                        "redirect_uri": "https://democlient.loginbuddy.net/callback",
+                        "accept_dynamic_providers": true
                     }
                 ],
                 "providers": [{
@@ -234,10 +240,11 @@ In addition, of course, Loginbuddy will not connect to any endpoint that uses se
         }
 
 ### permissions.policy
-- support for demoserver.loginbuddy.net, google, GitHub
+- support for demoserver.loginbuddy.net, loginbuddy-selfissued, google, GitHub
 
         grant codeBase "file:${catalina.home}/webapps/ROOT/-" {
             permission java.net.SocketPermission "demoserver.loginbuddy.net", "connect,resolve";
+            permission java.net.SocketPermission "loginbuddy-selfissued", "connect,resolve";
             permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
             permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
             permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";
@@ -279,7 +286,7 @@ That example shows all possible mapping rules:
 
 - **key**: Loginbuddy finds the value *userinfo.key.value* and uses that
 - **key[index]**: Loginbuddy splits the value, found for key, by space (' ') and uses the part found as index (starting by zero)
-- **asis:value**: we advise Loginbuddy to use *value* literally, as-is with no translation. USe this for hard coded values
+- **asis:value**: we advise Loginbuddy to use *value* literally, as-is with no translation. Use this for hard coded values
 
 **Note**: all values are translated to strings! If your application needs other data types, it has to parse the value to that.
 

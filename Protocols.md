@@ -33,7 +33,7 @@ Legend:
 |client_id    | X     |MUST be one of the values registered in *config.json*|
 |response_type| X     |MUST be 'code'. Other response types may be supported in the future|
 |redirect_uri | O     |Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise|
-|scope        | O     |MUST match at least one value as configued in *discovery.json*|   
+|scope        | O     |MUST match at least one value as configured in *discovery.json*|   
 |nonce        | O     |Will be forwarded to the selected provider. If omitted, Loginbuddy will create one|
 |prompt       | O     |will be forwarded to the selected provider|
 |login_hint   | O     |will be forwarded to the selected provider|

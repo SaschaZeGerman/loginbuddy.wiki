@@ -9,6 +9,7 @@ If this is your first visit
 
 If you want to know more right now, please find these pages:
 
+- **Quick Start:** add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
 - **Latest and Greatest:** a list of the newest additions
 - **Configuration:** configuration of clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy

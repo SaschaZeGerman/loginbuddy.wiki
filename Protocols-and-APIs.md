@@ -1,4 +1,4 @@
-# Supported protocols
+# Supported Protocols and APIs
 
 This guide explains how Loginbuddy supports inbound and outbound traffic.
 

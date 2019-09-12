@@ -1,4 +1,4 @@
-# Welcome to the loginbuddy wiki!
+# Welcome to the Loginbuddy wiki!
 
 These pages explain all aspects of Loginbuddy!
 
@@ -17,3 +17,7 @@ If you want to know more right now, please find these pages:
 - **TLS in public** a suggestion on how to leverage *Let's encrypt* for receiving a valid TLS certificate
 
 Thank you for looking at Loginbuddy ... and your contributions!
+
+## Acknowledgements
+
+The development of Loginbuddy is greatly supported by Jetbrains [IntelliJ IDEA ![alt - IntelliJ IDEA](doc/intellij-logo.png)](https://www.jetbrains.com/?from=loginbuddy)

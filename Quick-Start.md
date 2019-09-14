@@ -2,7 +2,7 @@
 
 ## A new OpenID Provider
 
-This is the short version of **Configuration** document. Here you go:
+This is the short version of the **Configuration** document. Here you go:
 
 - Create a developer account at your target OpenID Provider (try google for a start)
 - Register an OAuth application using these details:

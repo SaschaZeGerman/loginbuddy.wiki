@@ -4,6 +4,12 @@ This is a list of added features over time. The newest ones are at the top!
 
 ### September 2019
 
+#### Proxy /userinfo
+
+Clients can now call Loginbuddys /userinfo endpoint to proxy a call to the provider that has issued the access_token. The /userinfo result is given to the 
+client anyways. But, if it is an existing client, it may be implemented to receive an access_token and make the /userinfo call directly after that. 
+This will now still work with no changes on the client.
+
 #### [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 
 This specification is now supported in two variations:

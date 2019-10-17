@@ -2,6 +2,13 @@
 
 This is a list of added features over time. The newest ones are at the top!
 
+### October 2019
+
+#### feature/properties
+
+As of now Loginbuddy uses a properties file to configure values such as authorization_code lifetime. This should make it easier to configure it 
+for different use cases.
+
 ### September 2019
 
 #### Proxy /userinfo

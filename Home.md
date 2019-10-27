@@ -4,12 +4,12 @@ These pages explain all aspects of Loginbuddy!
 
 If this is your first visit
 - please try out the demosetup as described on the main README page
-- try this website: [latest.loginbuddy.net](https://latest.loginbuddy.net) (this may be down while I am testing and trying new stuff)
+- try this website: [https://democlient.loginbuddy.net](https://democlient.loginbuddy.net) (this may be down while I am testing and trying new stuff)
 - check the **project** page for the current status and for what is planed
 
 If you want to know more right now, please find these pages:
 
-- **Quick Start:** add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
+- **Quick Start:** get the demo setup running locally, add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
 - **Latest and Greatest:** a list of the newest additions
 - **Configuration:** configuration of clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy

@@ -7,7 +7,7 @@ only supports https and runs with a security manager. By default, Loginuddy will
 Loginbuddy requires four items to be configured:
 1. **OpenID Providers:** Providers that you want Loginbuddy to support
 2. **Clients:** Clients of Loginbuddy (that would be your web application or single-page app (SPA) or any other client that you want to support)
-3. **Https endpoints:** Endpoints you want Loginbuddy to connect to (this would be endpoints of supported providers)
+3. **Permissions:** Endpoints you want Loginbuddy to connect to (this would be endpoints of supported providers) have to be registered (exception: self-issued servers)
 4. **OpenID Connect Discovery:** Loginbuddy itself provides a **/.well-known/openid-configuration** endpoint and needs it for its own configuration
 
 **Note:** Clients and providers are configured within the same file. It is called *config.json* and has this structure:
@@ -37,23 +37,23 @@ you need to register Loginbuddy as an OAuth client. There are some values you ne
 
 **You will receive**
 - **client_id:** this is the identifier which Loginbuddy uses to identify itself at the provider
-- **client_secret:** since Loginbuddy is a confidential client it will receive a client_secret which it uses when exchanging an authorization_code for a token exchange
+- **client_secret:** since Loginbuddy is a confidential client it will receive a client_secret which it uses when exchanging an authorization_code for a token
 
 If the provider supports OpenID Connect Discovery you will get:
 - **OpenID Configuration endpoint:** this endpoint always ends in */.well-known/openid-configuration*. This is not always available, unfortunately
-  - here is the example of google: *[https://accounts.google.com/.well-known/openid-configuration]([https://accounts.google.com/.well-known/openid-configuration)*
+  - here is the example of googles endpoint: *[https://accounts.google.com/.well-known/openid-configuration]([https://accounts.google.com/.well-known/openid-configuration)*
 
 If OpenID Connect Discovery is not supported you need to find:
 - **issuer:** the value the OpenID Provider uses to identify itself. This is also used by Loginbuddy when validating id_token
 - **authorization_endpoint:** Loginbuddy uses this to initiate the authorization_code flow
 - **token_endpoint:** Loginbuddy uses this to exchange an authorization_code for a token response
-- **userinfo_endpoint:** Loginbuddy sends a request here to retrieve user details
+- **userinfo_endpoint:** Loginbuddy sends a request here to retrieve user details. If this is not available, well, that info will not be retrieved
 - **jwks_uri:** Logibuddy sends a request here to retrieve JSON Web Keys in order to validate id_token
   - if this is not available 1.) the provider either does not issue id_token or 2.) Loginbuddy is not able to validate received id_token
 
-Now that you have registered Loginbuddy at the provider you can finally configure the file *config.json*. 
+Now that you have registered Loginbuddy at the provider you can finally start configuring the file *config.json*. 
 
-The overview below displays the JSON configuration keys within **loginbuddy/providers**.
+The overview below displays the JSON configuration keys within the section **loginbuddy/providers**.
 
 - X: required
 - O: optional
@@ -66,13 +66,14 @@ The overview below displays the JSON configuration keys within **loginbuddy/prov
 | openid_configuration_uri | X                   | ---                    | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration | 
 | client_id                | X                   | X                      | MUST be obtained from the OP (Loginbuddy uses this to identity itself at the provider)|
 | client_secret            | X                   | X                      | MUST be obtained from the OP. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token) |
-| redirect_uri             | X                   | X                      | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this API |
+| redirect_uri             | X                   | X                      | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The OP will send all responses to this endpoint |
 | response_type            | O                   | O                      | Loginbuddy always uses 'code'. Any configuration here is ignored and meant for future purposes only. For those reasons this is optional |
 | scope                    | O                   | O                      | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values) |
 | authorization_endpoint   | ---                 | X                      | Absolute URI of the authorization endpoint |
 | token_endpoint           | ---                 | X                      | Absolute URI of the token endpoint |
 | userinfo_endpoint        | ---                 | X                      | Absolute URI of the userinfo endpoint |
 | jwks_uri                 | ---                 | X                      | Absolute URI of the jwks_uri for id_token (JWT) validations |
+| response_mode            | O                   | O                      | This can take on 'query' or 'from_post'. This can be skipped in most cases, however, 'response_mode=form_post' is required for Sing In With Apple |
 | mappings                 | O                   | O                      | Map claims of a provider response to default claims in Loginbuddy. This is useful for non-OpenID Connect compliant providers|
 
 **TIP:** You can also leverage [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html). If the target OpenID Provider supports this 
@@ -89,7 +90,7 @@ Note, here are guidelines for the value of *client_type*:
 - **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
 - **client_type=public:** use this for any client that is as open as a book, i.e.: SPA, mobile apps, any other types of JavaScript clients  
 
-The overview below displays the JSON configuration keys within **loginbuddy/clients**.
+The overview below displays the JSON configuration keys within the section **loginbuddy/clients**.
 
 - X: required
 - O: optional
@@ -122,18 +123,18 @@ The file is called *discovery.json*.
 | keys                     |  usage   | Note|
 | ------------------------ |:--------:| --- |
 | issuer                   | X        | The scheme, domain and port where Loginbuddy is available|
-| response_types_supported | X        | MUST be 'code'|
-| grant_types_supported    | X        | MUST be 'authorization_code'| 
+| response_types_supported | X        | MUST be 'code' as only value in a JSON array|
+| grant_types_supported    | X        | MUST be 'authorization_code' as only value in a JSON array| 
 | authorization_endpoint   | X        | MUST be the combination of {issuer}/authorization|
-| token_endpoint_auth_methods_supported | X        | One or both of 'client_secret_post','client_secret_basic'. Relevant for 'client_type=confidential'|
+| token_endpoint_auth_methods_supported | X        | One or both of 'client_secret_post','client_secret_basic'. Relevant for 'client_type=confidential' in a JSON array|
 | token_endpoint           | O        | MUST be the combination of {issuer}/token|
-| scopes_supported         | O        | MUST be the ones your client should be able to use. In most cases 'openid email profile'|
+| scopes_supported         | O        | MUST be the ones your client should be able to use. In most cases 'openid email profile' as a JSON array|
 | code_challenge_methods_supported      | O        | MUST be 'S256'. Loginbuddy supports [PKCE](https://tools.ietf.org/html/rfc7636) but not algorithm 'NONE'|
 | service_documentation    | O        | Provide an endpoint where clients can take a user for further documentations|
 | id_token_signing_alg_values_supported | --- | Loginbuddy is not issuing JWT yet|
 | subject_types_supported  | ---        | Loginbuddy does not manage users therefor this is not relevant|
 | jwks_uri                 | ---        | An endpoint is provided at {issuer}/jwks_uri but is not implemented|
-| userinfo_endpoint        | ---        | An endpoint is provided at {issuer}/userinfo but is not implemented|
+| userinfo_endpoint        | O          | Loginbuddy will forward a request to the provider that issued the given access_token. NOTE: only right after the access_token was given by the provider|
 
 ## Permissions
 
@@ -169,6 +170,11 @@ The matching permissions.policy file looks like this:
     };  
 
 In addition, of course, Loginbuddy will not connect to any endpoint that uses self-signed certificates (by default)!
+
+## Loginbuddy properties
+
+Loginbuddy uses a proeprties file for configurations such as authorization_code lifetimes. There is no need to modify this file by default. If you want to configure it,
+ the file is called **loginbuddy.properties**. 
 
 ## Examples
 

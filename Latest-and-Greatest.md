@@ -4,6 +4,11 @@ This is a list of added features over time. The newest ones are at the top!
 
 ### October 2019
 
+#### feature/siwa
+
+Loginbuddy is now prepared to support *Sign In With Apple*. There is not really something special required but a config.json example is not available. In addition,
+ the parameter *response_mode* is now supported.
+
 #### feature/properties
 
 As of now Loginbuddy uses a properties file to configure values such as authorization_code lifetime. This should make it easier to configure it 

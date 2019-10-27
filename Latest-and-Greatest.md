@@ -6,7 +6,7 @@ This is a list of added features over time. The newest ones are at the top!
 
 #### feature/siwa
 
-Loginbuddy is now prepared to support *Sign In With Apple*. There is not really something special required but a config.json example is not available. In addition,
+Loginbuddy is now prepared to support *Sign In With Apple*. There is not really something special required but a config.json example is now available. In addition,
  the parameter *response_mode* is now supported.
 
 #### feature/properties

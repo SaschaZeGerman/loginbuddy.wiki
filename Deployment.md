@@ -75,36 +75,36 @@ Figure 02 displays this setup
 **TIP:** I manage the web site [oauth.blog](https://oauth.blog). If you select the Login or Sign-Up menu you get to see a list of supported OpenID Providers. That page is created by oauth.blog. But,
 as soon as you select an OpenID Provider Loginbuddy takes over *behind the scenes*. The final result with user details is based on the response returned to oauth.blog by Loginbuddy. The 'sidecar' deployment is used
 
-## Self-Issued
+## OpenID Connect Dynamic Registration
 
 Loginbuddy may be configured to support [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html). In this scenario users
 are able to either choose an OpenID Provider of the shown list that was configured, or paste the OpenID Configuration URL of their own provider.
 
 The big advantage is that users are not limited by the provided list, the disadvantage may be that you do not know which provider is used. Nevertheless, 
-this setup is supported using the **Standalone** but also the **Sidecar** deployment. In both cases, an additional container need to be launched.
+this setup is supported using the **Standalone** but also the **Sidecar** deployment. In both cases, an additional container needs to be launched.
 
 Figure 03 shows the addition to the described design:
 
-![alt Loginbuddy-selfissued](doc/figure_03.png)
+![alt loginbuddy-oidcdr](doc/figure_03.png)
 
-*Figure 03:* Loginbuddy deployed with support for self-issued scenarios
+*Figure 03:* Loginbuddy deployed with support for dynamic registration scenarios
 
 **Details on Figure 03**
 - **1**:
   - Loginbuddy (or Loginbuddy Sidecar) will delegate all requests to the dynamically registered OpenID Provider
 - **2**:
-  - Loginbuddy Self-Issued communicates with the OpenID Provider
+  - Loginbuddy OIDCDR communicates with the OpenID Provider
   
 **Reasons for this separation**
-- Loginbuddy Self-Issued is running without security manager. Otherwise a connection would not be possible
-- This way only Loginbuddy Self-Issued will be compromised in case of a rogue OpenID Provider
+- Loginbuddy OIDCDR is running without security manager. Otherwise a connection would not be possible
+- This way only Loginbuddy OIDCDR will be compromised in case of a rogue OpenID Provider
 
 In order to enable this scenario three steps are required:
 - **1**:
-  - The container (Loginbuddy/ Loginbuddy Sidecar) needs to be started with the environment variable **SUPPORT_SELFISSUED=true**
+  - The container (Loginbuddy/ Loginbuddy Sidecar) needs to be started with the environment variable **SUPPORT_OIDCDR=true**
   - this is the *master switch* to turn on support globally
 - **2**:
-  - The permissions file needs to include an entry for a SockerPermission to **loginbuddy-selfissued**
+  - The permissions file needs to include an entry for a SockerPermission to **loginbuddy-oidcdr**
 - **3**:
   - The client needs to be configured with **accept_dynamic_provider=true**
   - for Loginbuddy this is done in config.json

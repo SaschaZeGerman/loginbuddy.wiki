@@ -3,7 +3,7 @@
 To get going fast, make sure Docker and Docker-Compose are supported on your development machine. These instructions have been used on a MacBook, so, 
 adjustments for Windows machines may be required.
 
-## Launch the demo setup (includes support for SelfIssued OpenID providers)
+## Launch the demo setup
 
 The demosetup includes a democlient and a demoserver. To get it up and running do this:
 
@@ -21,9 +21,9 @@ The demosetup includes a democlient and a demoserver. To get it up and running d
               - "80:80"
               - "443:443"
             environment:
-              - "SUPPORT_SELFISSUED=true"
-          loginbuddy-selfissued:
-            image: saschazegerman/loginbuddy:latest-selfissued
+              - "SUPPORT_OIDCDR=true"
+          loginbuddy-oidcdr:
+            image: saschazegerman/loginbuddy:latest-oidcdr
             restart: always
 
 - in a terminal, cd into the directory where you have created the docker-compose.yml file and run this command:
@@ -31,25 +31,27 @@ The demosetup includes a democlient and a demoserver. To get it up and running d
   - this will use ports 80 and 443
 - open a browser:
   - https://democlient.loginbuddy.net
-  - you will have to confirm SSL warnings. Loginbuddy produces self-signed certs on the fly since it only support HTTPS
+  - you will have to confirm SSL warnings. Loginbuddy produces self-signed certs on the fly since it only supports HTTPS
 
-When following the screens, at some point you can choose the **FAKE** provider. But, instead, you can use your own, too! Simply provide your OpenID provider issuer.
+When following the screens, at some point you can choose the **FAKE** provider. But, instead, you can use yor own by leveraging OpenID Connect Dynamic Registration.
 
-When everything went well, you will get to a (still small) screen that displays the result Loginbuddy has received (and produced).
+When everything went well, you will get to a page that contains a small window that displays the data that Loginbuddy has received from the OpenID Provider.
 
-To use Loginbuddy as part of your own application, please refer to **Deployment**, **Development** and ***Configuration** in this WIKI.
+It also contains data that Loginbuddy has produced, but that is explained on that page.
 
-## A new OpenID Provider
+If you are not sure what Loginbuddy can do for you, please refer to **Deployment**, **Development** and ***Configuration** in this WIKI.
+
+## Add a new OpenID Provider
 
 This is the short version of the **Configuration** document. Here you go:
 
 - Create a developer account at your target OpenID Provider (try google for a start)
 - Register an OAuth application using these details:
   - **redirect_uri:** *https://local.loginbuddy.net/callback*
-- Note these values:
+- Note these values that google generates:
    - **client_id**
    - **client_secret**
-- Open this file:
+- Open this file in the Loginbuddy project:
   -  ./docker-build/add-ons/demosetup/**config.json**
   - search for the **google** section and configure the **client_id** and **client_secret**
 - Open this file:
@@ -59,17 +61,17 @@ This is the short version of the **Configuration** document. Here you go:
           permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
           permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";
           permission java.net.SocketPermission "www.googleapis.com", "connect,resolve";
+- add this line to your hosts file:
+  - **127.0.0.1 local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net**
 - run ```mvn clean install```
 - run ```make build_all```
 - run ```make docker_run_demo```
-- add this line to your hosts file:
-  - **127.0.0.1 local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net**
 - Open a browser at **https://democlient.loginbuddy.net**
 - Click **Democlient**
 - Click **Submit**
 - Select **google** (it has no logo but shows the text)
 
-In the final screen, copy the received content and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
+In the final screen, copy the received content of the small text field and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
 see what data was received and created. That document would be send to your application!
 
 For more info, look into the [Configuration](Configuration) document.

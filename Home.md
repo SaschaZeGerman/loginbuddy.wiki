@@ -15,7 +15,7 @@ If you want to know more right now, please find these pages:
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy
 - **Development:** tips on how to start developing with Loginbuddy
 - **Protocols:** explanations of protocols that are supported and which endpoints are used how (inbound/ outbound)
-- **TLS in public** a suggestion on how to leverage *Let's encrypt* for receiving a valid TLS certificate
+- **Loginbuddy and Lets Encrypt** a suggestion on how to leverage *Let's encrypt* for receiving a valid TLS certificate
 
 Thank you for looking at Loginbuddy ... and your contributions!
 

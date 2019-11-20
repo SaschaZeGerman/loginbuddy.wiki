@@ -7,7 +7,7 @@ only supports https and runs with a security manager. By default, Loginuddy will
 Loginbuddy requires four items to be configured:
 1. **OpenID Providers:** Providers that you want Loginbuddy to support
 2. **Clients:** Clients of Loginbuddy (that would be your web application or single-page app (SPA) or any other client that you want to support)
-3. **Permissions:** Endpoints you want Loginbuddy to connect to (this would be endpoints of supported providers) have to be registered (exception: self-issued servers)
+3. **Permissions:** Endpoints you want Loginbuddy to connect to (this would be endpoints of supported providers) have to be registered (exception: dynamically registered providers)
 4. **OpenID Connect Discovery:** Loginbuddy itself provides a **/.well-known/openid-configuration** endpoint and needs it for its own configuration
 
 **Note:** Clients and providers are configured within the same file. It is called *config.json* and has this structure:
@@ -18,7 +18,7 @@ Below we will discuss the *providers* and *client* section separately. At the en
 
 For everything listed you'll find examples. It really isn't that hard!
 
-## Provider Configuration
+## Provider Configuration (Loginbuddy as Relying Party (RP))
 
 This is required for outbound connections, as in Loginbuddy connecting to OpenID Providers.
 
@@ -31,7 +31,7 @@ you need to register Loginbuddy as an OAuth client. There are some values you ne
 - **redirect_uri:** use *https://local.loginbuddy.net/callback* if you are using the demo setup. Otherwise, provide the value that matches your environment (https://{your-domain}/callback})
 - **client_type:** confidential (most providers categorize this as *web application*)
 - **response_type:** usually not a question, but, if you get to it, opt-in for *response_type=code* and *grant_type=authorization_code*. Sometimes this is also called *three-legged flow*
-- **requested features:** at each provider, find the location where *openid connect* is enabled!
+- **requested features:** at each provider, find the location where *openid connect* gets enabled!
 - **client authentication methods:** this is even more rarely, but if you are asked how Loginbuddy authenticates itself at the providers token endpoint configure *client_secret_post* 
   - this setting is called *token_endpoint_auth_methods_supported* in OpenID Connect terms
 
@@ -246,11 +246,11 @@ Loginbuddy uses a proeprties file for configurations such as authorization_code 
         }
 
 ### permissions.policy
-- support for demoserver.loginbuddy.net, loginbuddy-selfissued, google, GitHub
+- support for demoserver.loginbuddy.net, loginbuddy-oidcdr, google, GitHub
 
         grant codeBase "file:${catalina.home}/webapps/ROOT/-" {
             permission java.net.SocketPermission "demoserver.loginbuddy.net", "connect,resolve";
-            permission java.net.SocketPermission "loginbuddy-selfissued", "connect,resolve";
+            permission java.net.SocketPermission "loginbuddy-oidcdr", "connect,resolve";
             permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
             permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
             permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";

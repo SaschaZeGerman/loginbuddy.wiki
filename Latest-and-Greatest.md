@@ -2,6 +2,18 @@
 
 This is a list of added features over time. The newest ones are at the top!
 
+### November 2019
+
+**19. November 2019**
+- Enhanced support for Self-Issued OpenID Providers
+- Renamed the project module **loginbuddy-selfissued** to **loginbuddy-oidcdr** (oidcdr = OpenID Connect Dynamic Registration)
+- The environment variable *SUPPORT_SELFISSUED* is not named *SUPPORT_OIDCDR*)
+- Tagged Loginbuddy to v0.3.0 and pushed Docker images with matching tags
+  -  this version still uses the names such as *loginbuddy-selfissued* 
+- Added the project module **loginbuddy-test** for testing purposes
+- Added support for **response_type=id_token** between Loginbuddy and the OpenID Provider
+  - this was mainly required to support Self-Issued providers
+
 ### October 2019
 
 #### feature/siwa

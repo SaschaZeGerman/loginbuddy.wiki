@@ -11,14 +11,15 @@ All together, these specifications are referenced:
 
 ## Message flows
 
-- **inbound:** authorization_code flow, optionally with PKCE
-- **outbound:** authorization_code flow, always with PKCE
+- **inbound:** response_type=code, grant_type=authorization_code, optionally with PKCE
+- **outbound:** response_type=code, response_type=id_token, grant_type=authorization_code, by default with PKCE
 
-## Endpoints (inbound)
+## Endpoints (inbound, client to Loginbuddy)
 
 **Notes:**
 - any parameter can be provided once only. If a parameter is provided multiple times Loginbuddy will fail the request!
 - only *response_type=code* and *grant_type=authorization_code* are supported
+- if Loginbuddy is deployed as a sidecar the inbound section is different, it does not use OAuth. Please refer to the **Configuration** guide
 
 ### /authorize
 
@@ -33,7 +34,7 @@ Legend:
 |client_id    | X     |MUST be one of the values registered in *config.json*|
 |response_type| X     |MUST be 'code'. Other response types may be supported in the future|
 |redirect_uri | O     |Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise|
-|scope        | O     |MUST match at least one value as configured in *discovery.json*|   
+|scope        | O     |Required for public clients. MUST match at least one value as configured in *discovery.json*|   
 |nonce        | O     |Will be forwarded to the selected provider. If omitted, Loginbuddy will create one|
 |prompt       | O     |will be forwarded to the selected provider|
 |login_hint   | O     |will be forwarded to the selected provider|
@@ -71,7 +72,7 @@ Legend:
 
 Loginbuddy conveyes the providers token response as-is to the client. However, Loginbuddy adds content:
 
-- *details_provider*: the id_token payload, the userinfo payload, the chosen provider  
+- *details_provider*: the id_token payload (if the id_token validation was successful), the userinfo payload, the chosen provider  
 - *details_loginbuddy:* specifics about the Loginbuddy instance such as the *issuer*'
 - *details_normalized:* in cases where providers do not provide OpenID Connect compliant claims, a normalized version can be found here
 
@@ -85,13 +86,14 @@ The response is of *content-type=application/json* and contains the configured d
 
 ### /userinfo
 
-Loginbuddy exposes this endpoint but only returns a *not yet implemented* message. Just for fun, call it and check the HTTP status code!
+Loginbuddy exposes this endpoint to forward the request to the OpenID Provider that has issued the used access_token
+  - the feature is only active for a configured time
 
 ### /jwks_uri
 
 Loginbuddy exposes this endpoint but only returns a *not yet implemented* message. Just for fun, call it and check the HTTP status code!
 
-## Endpoints (outbound)
+## Endpoints (outbound, Loginbuddy to OpenID Provider)
 
 ### /authorize
 
@@ -102,13 +104,14 @@ Loginbuddy uses the same parameters, always:
 |client_id     | X     |As configured in *config.json* for the selected provider|
 |redirect_uri  | X     |As configured in *config.json* for the selected provider|
 |scope         | X     |As configured in *config.json* for the selected provider. 'openid email profile' if left empty|   
-|response_type | X     |'code'|
+|response_type | X     |As configured in **config.json**, 'code' or 'id_token'|
 |nonce         | X     |Used from the incoming clients request. A generated value otherwise|
-|prompt        | X     |As given by the client. Empty otherwise|
-|login_hint    | X     |As given by the client. Empty otherwise|
-|id_token_hint | X     |As given by the client. Empty otherwise|
+|prompt        | O     |As given by the client. Empty otherwise|
+|response_mode | O     |As configured in **config.json**. Skipped if not configured|
+|login_hint    | O     |As given by the client. Empty otherwise|
+|id_token_hint | O     |As given by the client. Empty otherwise|
 |state         | X     |Generated per authorization request|
-|code_challenge| X     |Generated per authorization request|
+|code_challenge| X     |Generated per authorization request. Can be disabled using 'pkce=false' in **config.json**|
 |code_challenge_method | X |'S256'|
 
 ### /token
@@ -124,10 +127,20 @@ Loginbuddy uses the same parameters, always:
 
 ### /jwks_uri
 
-Loginbuddy downloads the JSON Web Keys in order to validate issued id_token. Loginbuddy will send a request only if an id_token has been issued.
-Loginbuddy does not accept id_token that were signed with *alg=none*.
+- Loginbuddy downloads the JSON Web Keys in order to validate issued id_token. Loginbuddy will send a request only if an id_token has been issued.
+- Loginbuddy does not accept id_token that were signed with *alg=none*.
+- For Self-Issued OpenID Providers Loginbuddy used the JWK that is included in the issued id_token
 
 ### /userinfo
 
 Loginbuddy uses an issued access_token to retrieve the response of the providers /userinfo endpoint. This will be part of 
 Loginbuddys response to the requesting client.
+
+### /registration
+
+If Loginbuddy is configured to support OpenID Connect Dynamic Registration it will register itself after requesting the OpenID Configuration document.
+
+For the registration Loginbuddy creates a JSON document that includes:
+
+- **redirect_uris**: a JSON array with one endpoint (ending in */callback*)
+- **token_endpoint_auth_method**: *client_secret_post*

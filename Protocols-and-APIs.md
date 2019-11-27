@@ -3,6 +3,7 @@
 This guide explains how Loginbuddy supports inbound and outbound traffic.
 
 All together, these specifications are referenced:
+
 - [OAuth 2.0](https://tools.ietf.org/html/rfc6749)
 - [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
 - [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
@@ -17,6 +18,7 @@ All together, these specifications are referenced:
 ## Endpoints (inbound, client to Loginbuddy)
 
 **Notes:**
+
 - any parameter can be provided once only. If a parameter is provided multiple times Loginbuddy will fail the request!
 - only *response_type=code* and *grant_type=authorization_code* are supported
 - if Loginbuddy is deployed as a sidecar the inbound section is different, it does not use OAuth. Please refer to the **Configuration** guide
@@ -26,6 +28,7 @@ All together, these specifications are referenced:
 This endpoint can be used with *GET* or *POST*.
 
 Legend:
+
 - X: required
 - O: optional
 

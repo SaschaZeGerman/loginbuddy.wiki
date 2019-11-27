@@ -1,0 +1,50 @@
+# Breaking changes
+
+Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
+of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
+
+### November 2019
+
+### feature/mapping
+
+To ignore changes:
+ 
+- Open all files named **docker-compose....yml**:
+  - update the referenced image labels from **:latest** to **:0.3.0**
+  - updates will not be picked up after a restart of the docker containers
+
+To adopt the changes:
+ 
+- Open all files named **config.json** and search for **mappings**. Here are updates needed for these providers:
+- **github**
+  - **"sub":"id"** to **"sub":"$.details_provider.userinfo.id"** 
+  - **"name":"name"** to **"name":"$.details_provider.userinfo.name"** 
+  - **"given_name":"name[0]"** to **"given_name":"$.details_provider.userinfo.name:[0]"** 
+  - **"family_name":"name[1]"** to **"family_name":"$.details_provider.userinfo.name:[1]"** 
+  - **"email":"login"** to **"email":"$.details_provider.userinfo.login"**
+  - **"provider":"asis:github"** to **"provider":"$.details_provider.provider"**
+- **linkedin**
+  - **"sub":"$.id"** to **"sub":"$.details_provider.userinfo.id"** 
+  - **"given_name":"$.localizedFirstName"** to **"given_name":"$.details_provider.userinfo.localizedFirstName"** 
+  - **"family_name":"$.localizedLastName"** to **"family_name":"$.details_provider.userinfo.localizedLastName"** 
+  - **"picture":"$.profilePicture.displayImage~.elements[0].identifiers[0].identifier"** to **"picture":"$.details_provider.userinfo.profilePicture.displayImage~.elements[0].identifiers[0].identifier"**
+  - **"provider":"asis:loginbuddy"** to **"provider":"$.details_provider.provider"**
+- **apple**
+  - **"sub":"$.sub"** to **"sub":"$.details_provider.id_token_payload.sub"** 
+- **self-issued**
+  - **"sub":"$.sub"** to **"sub":"$.details_provider.id_token_payload.sub"**  
+
+### feature/selfissued-enhancement
+
+To ignore changes:
+ 
+- Open all files named **docker-compose....yml**:
+  - update the references image labels from **:latest** to **:0.3.0**
+  
+To adopt the changes:
+ 
+- Open all files named **docker-compose....yml**
+  - search for and replace environment variables **SUPPORT_SELFISSUED** with **SUPPORT_OIDCDR**
+  - search for and replace service names **loginbuddy-selfissued** to **loginbuddy-oidcdr**
+- Open all files named **permissions.policy**
+  - search for and replace socket permissions **loginbuddy-selfissued** to **loginbuddy-oidcdr**

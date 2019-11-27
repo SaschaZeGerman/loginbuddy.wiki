@@ -2,17 +2,30 @@
 
 This is a list of added features over time. The newest ones are at the top!
 
+**Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
+However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
+
 ### November 2019
 
-**19. November 2019**
-- Enhanced support for Self-Issued OpenID Providers
+### feature/mapping
+
+- Enhanced support for attribute mapping (breaking)
+  - attributes of any parts of the provider response can now be the source for mapping values into *details_normalized*
+  - see the *Configuration* document for details on mappings
+  - this comes with breaking changes for the mapping section in **config.json**
+  
+*Tip:* continue to use Docker tag 0.3.0 and GitHub tag v0.3.0 to avoid these changes but plan to use them in the future
+
+### feature/selfissued-enhancement
+
+- The environment variable *SUPPORT_SELFISSUED* is now named *SUPPORT_OIDCDR* (breaking)
 - Renamed the project module **loginbuddy-selfissued** to **loginbuddy-oidcdr** (oidcdr = OpenID Connect Dynamic Registration)
-- The environment variable *SUPPORT_SELFISSUED* is not named *SUPPORT_OIDCDR*)
-- Tagged Loginbuddy to v0.3.0 and pushed Docker images with matching tags
-  -  this version still uses the names such as *loginbuddy-selfissued* 
-- Added the project module **loginbuddy-test** for testing purposes
+- Enhanced support for Self-Issued OpenID Providers
 - Added support for **response_type=id_token** between Loginbuddy and the OpenID Provider
   - this was mainly required to support Self-Issued providers
+- Added the project module **loginbuddy-test** for testing purposes
+
+*Tip:* use Docker tag 0.3.0 and GitHub tag v0.3.0 to avoid these changes but plan to use them in the future
 
 ### October 2019
 

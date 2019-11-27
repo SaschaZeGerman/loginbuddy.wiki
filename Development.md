@@ -112,7 +112,7 @@ To configure Loginbuddy three files are used:
   - configure Loginbuddys endpoints as specified in [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
   - Loginbuddy uses this by itself and publishes it via its own **/.well-known/openid-configuration** API
 - **./net.loginbuddy.service/src/main/resources/permissions.policy**
-  - this file handles so callded *SocketPermissions*
+  - this file handles so called *SocketPermissions*
   - Loginbuddy only connects to domains that are specified in this file
  
 ### Debugging

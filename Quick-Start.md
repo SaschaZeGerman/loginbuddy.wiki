@@ -74,4 +74,4 @@ This is the short version of the **Configuration** document. Here you go:
 In the final screen, copy the received content of the small text field and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
 see what data was received and created. That document would be send to your application!
 
-For more info, look into the [Configuration](Configuration) document.
+For more info, look into the [Configuration](Configuration.md) document.

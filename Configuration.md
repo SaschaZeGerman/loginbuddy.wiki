@@ -291,7 +291,7 @@ To get started, here is an example mapping with GitHubs. Whatever is shown in th
   "target-claim": "source-claim",                           // example        = generally, select a target-claim to be set to a source-claim       
   "name": "$.details_provider.userinfo.name",               // name           = userinfo.name.value
   "given_name": "$.details_provider.userinfo.name:[0]",     // given_name     = userinfo.name.value.split(" ")[0] -- GitHub does not provide a specific value for 'first_name'. We split 'name' by space (' ') and use the first part
-  "family_name": "$.details_provider.userinfo.name:[0]",    // family_name    = userinfo.name.value.split(" ")[1] -- GitHub does not provide a specific value for 'last_name'. We split 'name' by space (' ') and use the second part
+  "family_name": "$.details_provider.userinfo.name:[1]",    // family_name    = userinfo.name.value.split(" ")[1] -- GitHub does not provide a specific value for 'last_name'. We split 'name' by space (' ') and use the second part
   "picture": "",                                            // Github does not provide a pictureURL, nothing to map
   "email": "$.details_provider.userinfo.login",             // email          = userinfo.login.value  -- The field 'email' has always been empty during my tests. Therefore we set the value to 'login' and let the app handle the fact that the value is not an email
   "email_verified": "asis:true",                            // email_verified = true -- GitHub does not provide a value. We tell mapping to use 'true' as-is, no translation

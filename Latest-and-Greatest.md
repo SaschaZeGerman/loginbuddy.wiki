@@ -5,6 +5,8 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## December 2019
+
 ### feature/jwks
 
 - Loginbuddy can now be configured to return its response as signed JWT (JWS)
@@ -24,7 +26,7 @@ However, this page notes what these changes are and the document *Breaking Chang
     };
   ``` 
 
-### November 2019
+## November 2019
 
 ### feature/mapping
 
@@ -46,27 +48,27 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 *Tip:* use Docker tag 0.3.0 and GitHub tag v0.3.0 to avoid these changes but plan to use them in the future
 
-### October 2019
+## October 2019
 
-#### feature/siwa
+### feature/siwa
 
 Loginbuddy is now prepared to support *Sign In With Apple*. There is not really something special required but a config.json example is now available. In addition,
  the parameter *response_mode* is now supported.
 
-#### feature/properties
+### feature/properties
 
 As of now Loginbuddy uses a properties file to configure values such as authorization_code lifetime. This should make it easier to configure it 
 for different use cases.
 
-### September 2019
+## September 2019
 
-#### Proxy /userinfo
+### Proxy /userinfo
 
 Clients can now call Loginbuddys /userinfo endpoint to proxy a call to the provider that has issued the access_token. The /userinfo result is given to the 
 client anyways. But, if it is an existing client, it may be implemented to receive an access_token and make the /userinfo call directly after that. 
 This will now still work with no changes on the client.
 
-#### [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
+### [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 
 This specification is now supported in two variations:
 

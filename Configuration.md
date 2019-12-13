@@ -111,6 +111,7 @@ The overview below displays the JSON configuration keys within the section **log
 | client_secret            | O        | MUST be specified if your 'client_type=confidential', i.e.: your application is running on a web server and is able to keep a secret|
 | providers                | O        | An array of providers. If specified, this client is only able to use provides listed here|
 | accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
+| signed_response_alg      | O        | If set to 'RS256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
 
 ## OpenID Connect Discovery
 
@@ -141,6 +142,7 @@ The file is called *discovery.json*.
 | subject_types_supported  | ---        | Loginbuddy does not manage users therefor this is not relevant|
 | jwks_uri                 | ---        | An endpoint is provided at {issuer}/jwks_uri but is not implemented|
 | userinfo_endpoint        | O          | Loginbuddy will forward a request to the provider that issued the given access_token. NOTE: only right after the access_token was given by the provider|
+| signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 is the only supported|
 
 ## Permissions
 
@@ -210,18 +212,19 @@ Loginbuddy uses a properties file for configurations such as authorization_code 
                         "client_type": "confidential",
                         "client_uri": "https://democlient.loginbuddy.net",
                         "redirect_uri": "https://democlient.loginbuddy.net/callback",
-                        "accept_dynamic_providers": true
+                        "accept_dynamic_providers": true,
+                        "signed_response_alg": "RS256"
                     }
                 ],
                 "providers": [{
                         "provider": "server_loginbuddy",
-                        "issuer": "https://demoserver.loginbuddy.com/server",
+                        "issuer": "https://demoserver.loginbuddy.net",
                         "client_id": "loginbuddy_demoId",
                         "client_secret": "loginbuddy_demoSecret",
                         "authorization_endpoint": "https://demoserver.loginbuddy.net/authorize",
                         "token_endpoint": "https://demoserver.loginbuddy.net/token",
                         "userinfo_endpoint": "https://demoserver.loginbuddy.net/userinfo",
-                        "jwks_uri": "https://demoserver.loginbuddy.net/jwks.json",
+                        "jwks_uri": "https://demoserver.loginbuddy.net/jwks",
                         "scope": "openid profile email",
                         "response_type": "code",
                         "redirect_uri": "https://local.loginbuddy.net/callback"
@@ -253,6 +256,7 @@ Loginbuddy uses a properties file for configurations such as authorization_code 
           "token_endpoint": "https://{your-domain}/token",
           "service_documentation": "https://github.com/SaschaZeGerman/loginbuddy",
           "code_challenge_methods_supported": ["S256"],
+          "signing_alg_values_supported": ["RS256"]
         }
 
 ### permissions.policy

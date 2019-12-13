@@ -94,7 +94,8 @@ Loginbuddy exposes this endpoint to forward the request to the OpenID Provider t
 
 ### /jwks_uri
 
-Loginbuddy exposes this endpoint but only returns a *not yet implemented* message. Just for fun, call it and check the HTTP status code!
+Loginbuddy exposes this endpoint to be used if Loginbuddy created a response as a signed JWT
+  - to receive a signed JWT configured **"signed_response_alg": "RS256"** for the desired client in **config.json** 
 
 ## Endpoints (outbound, Loginbuddy to OpenID Provider)
 

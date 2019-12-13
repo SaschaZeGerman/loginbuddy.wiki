@@ -5,6 +5,25 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+### feature/jwks
+
+- Loginbuddy can now be configured to return its response as signed JWT (JWS)
+- For validation purposes it provides a JWKS endpoint (/jwks)
+- The signed response can be enabled per client:
+  - In **config.json** the value 'signed_response_alg' can now be specified
+  - if set to 'RS256' Loginbuddys response will be a signed JWT using RS256. For now, other values will be ignored and the response is plain JSON
+  - if the response is a signed JWT, the content-type will be set to **application/jwt**
+- The demo test client can display this capability
+- The demo server now issues its own id_token using this new capability if creating a JWT
+  - the demo server now needs permissions to read the environment variable HOSTNAME_LOGINBUDDY_DEMOSERVER
+  ```
+    // [Loginbuddy_DEMOSERVER]: adding permissions for loginbuddy-demoserver
+    grant codeBase "file:${catalina.home}/webapps/demoserver/-" {
+        permission java.util.PropertyPermission "org.jose4j.jws.default-allow-none", "read";
+        permission java.lang.RuntimePermission "getenv.HOSTNAME_LOGINBUDDY_DEMOSERVER", "read";
+    };
+  ``` 
+
 ### November 2019
 
 ### feature/mapping

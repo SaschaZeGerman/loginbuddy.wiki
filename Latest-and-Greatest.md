@@ -7,6 +7,12 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## December 2019
 
+### feature/hidetoken
+
+- A client of loginbuddy can indicate the access_token and refresh_token, issued by a provider, should be returned as obfuscated values
+  - This is useful if a client of Loginbuddy should not get its hand onto the real token but the response message needs to be complete
+  - The test client now provides a UI where users can check this option. Loginbuddy will use the issued access_token to make a request to the providers /userinfo endpoint, will forget about the token, will not pass it back to the client
+
 ### feature/jwks
 
 - Loginbuddy can now be configured to return its response as signed JWT (JWS)

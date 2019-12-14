@@ -48,6 +48,7 @@ Legend:
 |code_challenge_method| O |Required if 'code_challenge' is used. Only 'S256' is supported|
 ||||
 |provider| O     |If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one|
+|obfuscate_token | O |If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will set fake values|
 
 ### /token
 

@@ -5,6 +5,16 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## March 2020
+
+### feature/oauth-par
+
+- Added support for inbound OAuth Pushed Authorization Requests (PAR) (https://tools.ietf.org/html/draft-ietf-oauth-par-01)
+  - refactored a method for client authentication into the new class  *net/loginbuddy/service/server/ClientAuthenticator.java* which is used by /token and /pauthorize
+- Added the new endpoint /pauthorize which handles initial PAR requests
+- Added 'pushed_authorization_request_endpoint' to the discovery document/ endpoint
+- Fixed typos in net/loginbuddy/service/server/Authorize.java
+
 ## December 2019
 
 ### feature/hidetoken

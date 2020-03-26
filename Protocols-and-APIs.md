@@ -8,7 +8,7 @@ All together, these specifications are referenced:
 - [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
 - [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
 - [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
-- [PKCE](https://tools.ietf.org/html/rfc7636)
+- [OAuth 2.0 Pushed Authorization Requests](https://tools.ietf.org/html/draft-ietf-oauth-par-01)
 
 ## Message flows
 
@@ -49,6 +49,21 @@ Legend:
 ||||
 |provider| O     |If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one|
 |obfuscate_token | O |If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will set fake values|
+
+### /pauthorize
+
+This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests. At this time (March 2020) it is in an early stage but promising and therefore being supported.
+The incoming request may be created as for **/authorize** but only with POST as a backend call. The response includes this message:
+
+```
+{
+    "request_uri": "urn:example:bwc4JK-ESC0w8acc191e-Y1LTC2",
+    "expires_in": 90
+}
+```
+
+The requesting client should use the given **request_uri** to call **GET /authorize?request_uri={given_value}**. The response will be as expected from a default authorization request.
+
 
 ### /token
 

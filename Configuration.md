@@ -143,6 +143,7 @@ The file is called *discovery.json*.
 | jwks_uri                 | ---        | An endpoint is provided at {issuer}/jwks_uri but is not implemented|
 | userinfo_endpoint        | O          | Loginbuddy will forward a request to the provider that issued the given access_token. NOTE: only right after the access_token was given by the provider|
 | signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 is the only supported|
+| pushed_authorization_request_endpoint | O | The endpoint that supports oauth pushed authorization requests. This is the combination of {issuer}/pauthorize|
 
 ## Permissions
 
@@ -256,7 +257,8 @@ Loginbuddy uses a properties file for configurations such as authorization_code 
           "token_endpoint": "https://{your-domain}/token",
           "service_documentation": "https://github.com/SaschaZeGerman/loginbuddy",
           "code_challenge_methods_supported": ["S256"],
-          "signing_alg_values_supported": ["RS256"]
+          "signing_alg_values_supported": ["RS256"],
+          "pushed_authorization_request_endpoint": "https://{your-domain}/pauthorize"
         }
 
 ### permissions.policy

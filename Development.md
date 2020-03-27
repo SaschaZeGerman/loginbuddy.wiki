@@ -34,9 +34,9 @@ Loginbuddy is made to follow best practices for OAuth and OpenID Connect. For th
 
 ### Provider authorization request (loginbuddy to provider)
 
-- **response_type=code**: never using an implicit flow
+- **response_type=code** or **response_type=id_token**: never using an implicit flow that return a token
 - **nonce** and **state**: always uses these parameters to manage sessions and to verify that an id_token was made for it
-- **PKCE (RFC 7636)**: always leverages PKCE
+- **PKCE (RFC 7636)**: always leverages PKCE (unless turned off explicitly)
 
 ### Provider token exchange (loginbuddy to provider)
 

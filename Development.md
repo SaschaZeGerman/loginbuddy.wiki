@@ -90,14 +90,16 @@ I have only used Loginbuddy on a MacBook, if you run it on Windows, some instruc
   - go to **https://democlient.loginbuddy.net**
   - the screen displays some info, click *Demo Client* (**NOTE**: you will have to confirm SSL violations 3 times since 3 systems are simulated!)
   - the next screen displays parameters that client would usually send. Simply click *Submit*
-  - the following screen will display an image saying *fake* which is the demo provider. Just click it ... 
+  - the following screen will display an image saying *FAKE* which is the demo provider. Just click it ... 
     - the demo takes you through the (simulated) typical authentication/ authorization flow
   - on the *EMail address* screen type an email address
   - on the *Password* screen type any sentence
   - confirm the consent screen
   - the response at the end is completely fake but it represents the type of message structure that can be expected by your client
 
-That's it! In a real life scenario the *fake* image would be replaced by images of real providers!
+That's it! In a real life scenario the *FAKE* image would be replaced by images of real providers!
+
+**Tip**: if you build docker images often, run this command from time to time to remove *dangling* images: ```docker rmi $(docker images -f "dangling=true" -q)```
 
 ## Loginbuddy configuration
 

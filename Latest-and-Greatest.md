@@ -7,6 +7,11 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## March 2020
 
+### feature/spa-demo
+
+- Added a simple SPA (Single Page App) demo client to the democlient package
+- Updated Loginbuddys 'web.xml' to support CORS for /token endpoint using method 'POST'
+
 ### feature/oauth-par
 
 - Added support for inbound OAuth Pushed Authorization Requests (PAR) (https://tools.ietf.org/html/draft-ietf-oauth-par-01)

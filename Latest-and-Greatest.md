@@ -9,7 +9,7 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ### feature/private-demand
 
-- The demo setup can now leverage a once created private key (created on-demand). Until now Loginbuddy always generated a private key on the fly. Each tiem the demo setup got launched, 
+- The demo setup can now leverage a once created private key (created on-demand). Until now Loginbuddy always generated a private key on the fly. Each time the demo setup got launched, 
 developers had to confirm SSL errors when using Loginbuddy through a browser
 - Now, the script `sh initialize-dev-environment.sh` or `make initialize_dev` generates a private key and a secret for it. Once this has been executed, the 
 demo setup will leverage this private key over and over again. This should simplify the development quite a bit

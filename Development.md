@@ -70,36 +70,37 @@ To build Loginbuddy you need these tools:
 - maven
 - docker
 - docker-compose
+- make // this is for you convenience. If not available its commands can be run manually
 
 ## Building and using the development container of Loginbuddy:
 
 I have only used Loginbuddy on a MacBook, if you run it on Windows, some instructions may need to be adjusted!
 
-- Preparation
-  - modify your hosts file, add **127.0.0.1 democlient.loginbuddy.net demoserver.loginbuddy.net local.loginbuddy.net**
-  - for MacBooks this would be done at ```sudo /etc/hosts```
-- Run ```mvn clean install```
-  - this will compile all sources
-- Run ```docker-compose -f docker-compose-demosetup-dev.yml build --no-cache```
-  - this will simply build the docker image (without a tag)
-- Run ```docker-compose -f docker-compose-demosetup-dev.yml up```
-  - this will launch a container, configured for remote debugging and JMX support
-  - this will also create a private key within the container, on the fly, used for testing and development purposes. See 'docker-build/add-ons/demosetup/loginbuddy.sh' for details
-  - this will use ports 80 (http), 443 (https), 8000 (remote debugging), 9010 (jmx)
-- Open a browser
-  - go to **https://democlient.loginbuddy.net**
-  - the screen displays some info, click *Demo Client* (**NOTE**: you will have to confirm SSL violations 3 times since 3 systems are simulated!)
-  - the next screen displays parameters that client would usually send. Simply click *Submit*
-  - the following screen will display an image saying *FAKE* which is the demo provider. Just click it ... 
-    - the demo takes you through the (simulated) typical authentication/ authorization flow
-  - on the *EMail address* screen type an email address
-  - on the *Password* screen type any sentence
-  - confirm the consent screen
-  - the response at the end is completely fake but it represents the type of message structure that can be expected by your client
+* Preparation
+	* Clone the Loginbuddy repo:  `git clone https://github.com/SaschaZeGerman/loginbuddy.git` 
+	* Modify your hosts file, add **127.0.0.1 democlient.loginbuddy.net demoserver.loginbuddy.net local.loginbuddy.net**
+	* For MacBooks this would be done at `sudo /etc/hosts`
+* Run `make initialize_dev`
+    * This will create a private key for development purposes
+* Run `make build_all`
+	* This will compile all sources and build new versions of Loginbuddy images
+* Run `docker-compose -f docker-compose-demosetup.yml up`
+	* This will launch the demo setup including Loginbuddy, the demo client and demo openID Provider
+	* This will use ports 80 (http), 443 (https)
+* Open a browser
+	* Go to `https://democlient.loginbuddy.net`
+	* The screen displays some info, select one of the *Demo Client* options (**NOTE: through out the flow you will have to confirm SSL violations 3 times since 3 systems are simulated!**)
+	* The next screen displays a *Submit* button which initializes the authorization flow
+	* The following screen will display an image saying *FAKE* which is the demo provider. Just click it ...
+		* The demo takes you through the (simulated) typical authentication/ authorization flow
+	* On the *EMail* address screen type an email address
+	* On the *Password* screen type any sentence
+	* Confirm the consent screen
+	* The response at the end is completely fake but it represents the type of message structure that can be expected by your client
 
 That's it! In a real life scenario the *FAKE* image would be replaced by images of real providers!
 
-**Tip**: if you build docker images often, run this command from time to time to remove *dangling* images: ```docker rmi $(docker images -f "dangling=true" -q)```
+**Tip**: if you build docker images often, run this command from time to time to remove dangling images: `docker rmi $(docker images -f "dangling=true" -q)`
 
 ## Loginbuddy configuration
 

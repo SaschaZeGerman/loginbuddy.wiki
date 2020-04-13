@@ -7,6 +7,12 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## April 2020
 
+### feature/simulate-registration
+
+- The demoserver now supports OpenID Dynamic Registration. It does not really persist any values but it enables Loginbuddy to go through that flow for demo purposes
+- The OpenID provider selection page now has a second *FAKE* provider button which is based on the dynamic registration
+- Developers can now see how short a provider configuration can be if the target provider supports that protocol
+
 ### feature/private-demand
 
 - The demo setup can now leverage a once created private key (created on-demand). Until now Loginbuddy always generated a private key on the fly. Each time the demo setup got launched, 

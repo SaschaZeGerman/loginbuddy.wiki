@@ -7,6 +7,12 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## April 2020
 
+### feature/config
+
+- Management of configurations via an oauth protected API
+  - `/management/configuration`
+- Loginbuddy can now be configured via an OAuth protected API. This requires a bootstrap configuration but no configuration for consuming clients or referenced OpenID providers
+
 ### feature/simulate-registration
 
 - The demoserver now supports OpenID Dynamic Registration. It does not really persist any values but it enables Loginbuddy to go through that flow for demo purposes

@@ -10,6 +10,8 @@ All together, these specifications are referenced:
 - [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 - [OAuth 2.0 Pushed Authorization Requests](https://tools.ietf.org/html/draft-ietf-oauth-par-01)
 
+Loginbuddy also provides internal management APIs. These are explained further down.
+
 ## Message flows
 
 - **inbound:** response_type=code, grant_type=authorization_code, optionally with PKCE
@@ -64,7 +66,6 @@ The incoming request may be created as for **/authorize** but only with POST as 
 
 The requesting client should use the given **request_uri** to call **GET /authorize?request_uri={given_value}**. The response will be as expected from a default authorization request.
 
-
 ### /token
 
 This endpoint can be used with *POST* and *content-type=application/x-www-form-urlencoded*.
@@ -110,6 +111,8 @@ Loginbuddy exposes this endpoint to forward the request to the OpenID Provider t
 
 ### /jwks_uri
 
+This endpoint can be used with *GET*.
+
 Loginbuddy exposes this endpoint to be used if Loginbuddy created a response as a signed JWT
   - to receive a signed JWT configured **"signed_response_alg": "RS256"** for the desired client in **config.json** 
 
@@ -118,6 +121,10 @@ Loginbuddy exposes this endpoint to be used if Loginbuddy created a response as 
 ### /authorize
 
 Loginbuddy uses the same parameters, always:
+
+Legend:
+- X: required
+- O: optional
 
 |Parameter     |Usage  |Comment|
 |--------------|-------|-------|
@@ -135,6 +142,10 @@ Loginbuddy uses the same parameters, always:
 |code_challenge_method | X |'S256'|
 
 ### /token
+
+Legend:
+- X: required
+- O: optional
 
 |Parameter    |Usage  |Comment|
 |-------------|-------|-------|
@@ -164,3 +175,28 @@ For the registration Loginbuddy creates a JSON document that includes:
 
 - **redirect_uris**: a JSON array with one endpoint (ending in */callback*)
 - **token_endpoint_auth_method**: *client_secret_post*
+
+## Management Endpoints (inbound)
+
+Loginbuddy is an ephemeral container. The idea is to launch a new container to apply updated configurations. Nevertheless, for longer running instances 
+a management API is provided that allows updates at runtime.
+
+### /management/configuration
+
+This endpoint can be used with *GET*.
+
+Legend:
+- X: required
+- O: optional
+
+|Parameter     |Usage  |Comment|
+|--------------|-------|-------|
+|type          | X     |Valid values are 'client' and 'provider' and 'discovery' and 'properties'. The matching type of configuration will be returned in success responses|
+|client_id     | X     |MUST with 'type=client'. As configured in *config.json*. The details of this client will be returned as JSON document|
+|provider      | X     |MUST with 'type=provider'. As configured in *config.json*. The details of this provider will be returned as JSON document|
+
+Examples:
+- `GET /management/configuration?type=client&client_id=clientIdForTestingPurposes`
+- `GET /management/configuration?type=provider&provider=server_loginbuddy`
+- `GET /management/configuration?type=discovery`
+- `GET /management/configuration?type=properties`

@@ -178,10 +178,12 @@ For the registration Loginbuddy creates a JSON document that includes:
 
 ## Management Endpoints (inbound)
 
-Loginbuddy is an ephemeral container. The idea is to launch a new container to apply updated configurations. Nevertheless, for longer running instances 
+Loginbuddy is an ephemeral container having the idea to launch a new container to apply updated configurations. Nevertheless, for longer running instances 
 a management API is provided that allows updates at runtime.
 
-### /management/configuration
+All management APIs are OAuth protected and need a valid access_token!
+
+### /management/configuration/{type}
 
 This endpoint can be used with *GET*.
 
@@ -189,14 +191,16 @@ Legend:
 - X: required
 - O: optional
 
-|Parameter     |Usage  |Comment|
-|--------------|-------|-------|
-|type          | X     |Valid values are 'client' and 'provider' and 'discovery' and 'properties'. The matching type of configuration will be returned in success responses|
-|client_id     | X     |MUST with 'type=client'. As configured in *config.json*. The details of this client will be returned as JSON document|
-|provider      | X     |MUST with 'type=provider'. As configured in *config.json*. The details of this provider will be returned as JSON document|
+|URL path parameter|Usage  |Comment|
+|------------------|-------|-------|
+|type              | X     |indicated the type of configuration. Valid values are: clients, providers, discovery, properties|
+|client_id         | X     |a client_id as configured in *config.json*. The details of this client will be returned as JSON document|
+|provider          | X     |a provider as configured in *config.json*. The details of this provider will be returned as JSON document|
 
 Examples:
-- `GET /management/configuration?type=client&client_id=clientIdForTestingPurposes`
-- `GET /management/configuration?type=provider&provider=server_loginbuddy`
-- `GET /management/configuration?type=discovery`
-- `GET /management/configuration?type=properties`
+- `GET /management/configuration/{type}/{client_id}`
+    - `GET /management/configuration/client/myClientId`
+- `GET /management/configuration/{type}/{provider}`
+    - `GET /management/configuration/providers/server_loginbuddy`
+- `GET /management/configuration/discovery`
+- `GET /management/configuration/properties`

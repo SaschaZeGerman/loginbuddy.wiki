@@ -11,7 +11,10 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 - Management of configurations via an oauth protected API
   - `/management/configuration`
-- Loginbuddy can now be configured via an OAuth protected API. This requires a bootstrap configuration but no configuration for consuming clients or referenced OpenID providers
+- Loginbuddy can now be configured via an OAuth protected API. This requires a bootstrap client configuration but no configuration of referenced OpenID providers
+- The managed entities include `clients`, `providers`, `properties` (read-only), `discovery` (read-only)
+- See *Protocols and APIs* in the section *Management Endpoints* for details
+- If you have been coding in Loginbuddy please see 'Breaking-Changes' since a few interfaces have changed
 
 ### feature/simulate-registration
 

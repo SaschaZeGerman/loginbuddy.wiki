@@ -3,6 +3,19 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## April 2020
+
+### feature/config
+
+These changes are relevant if you have been developing code of Loginbuddy:
+
+- **net.loginbuddy.common.util.Jwt**
+  - this is now an enumeration
+  - replace usages of *new Jwt()* with *Jwt.DEFAULT*
+- **net.loginbuddy.service.config.LoginbuddyConfig**
+  - this is now an enumeration
+  - replace *LoginbuddyConfig.getInstance()* with *LoginbuddyConfig.CONFIGS*
+
 ### November 2019
 
 ### feature/mapping

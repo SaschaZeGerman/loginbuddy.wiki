@@ -183,9 +183,56 @@ a management API is provided that allows updates at runtime.
 
 All management APIs are OAuth protected and need a valid access_token!
 
+### /management/token
+
+This endpoint issues access_token that can be used to access the configuration endpoints. This endpoint supports *POST*.
+
+In order to retrieve an access_token a client needs to be registered in *config.json* first:
+
+```
+{
+    "client_id": "configure-me",  // specify your client_id
+    "client_secret": "configure-me",  // specify your client_secret
+    "client_type": "confidential",  // the client has to be confidential
+    "client_uri": "https://local.loginbuddy.net", // not used but required. Update the domain only
+    "redirect_uri": "https://local.loginbuddy.net/management/callback", // not used but required. Update the domain only
+    "providers": ["loginbuddy"] // 'loginbuddy' MUST be configured as the one and only provider. A provider configuration itself is not required
+}
+```
+
+This client can now request a token using these values:
+
+```
+Method:POST
+Path: /management/token
+Headers:
+  Authorization: Basic base64(client_id:client_secret)  // practically a basic authorization header 
+  Content-Type: application/x-www-form-urlencoded
+Body: (linebreaks for readability only)
+scope={loginbuddy-scopes}&  // a space-separated list of values. Valid values are listeed further down
+resource=https://{domain-loginbuddy}/management/configuration&
+nonce={nonce}&
+grant_type=client_credentials
+```
+
+The response is a default OAuth 2.0 response:
+
+```
+{
+  "access_token":"a-jwt-based-access-token",
+  "token_type":"Bearer",
+  "expires_in":"300",  // this is a lifetime of 5 minutes
+  "scope":"list-of-granted-scopes",
+}
+```
+
 ### /management/configuration/{type}
 
-This endpoint can be used with *GET*.
+This endpoint can be used with *GET*. All requests require a valid access_token specified in the authorization header:
+
+`Authorization: Bearer {access_token}`
+
+The used token must have been granted for the required scope and for the resource */management/configuration*.
 
 Legend:
 - X: required
@@ -193,7 +240,7 @@ Legend:
 
 |URL path parameter|Usage  |Comment|
 |------------------|-------|-------|
-|type              | X     |indicated the type of configuration. Valid values are: clients, providers, discovery, properties|
+|type              | X     |indicates the type of configuration. Valid values are: clients, providers, discovery, properties|
 |client_id         | X     |a client_id as configured in *config.json*. The details of this client will be returned as JSON document|
 |provider          | X     |a provider as configured in *config.json*. The details of this provider will be returned as JSON document|
 
@@ -204,3 +251,31 @@ Examples:
     - `GET /management/configuration/providers/server_loginbuddy`
 - `GET /management/configuration/discovery`
 - `GET /management/configuration/properties`
+
+### Loginbuddy scopes
+
+To handle management requests Loginbuddy now supports its own scope values. Scopes are hierachical and therefore support very broad but also very narrow use cases in regards to the management tasks.
+
+These first scopes are made to support the configuration endpoints and therefore they are pretty straight forward:
+
+|SCOPE|Description|Note|
+|-----|-----------|----|
+|management|access to any management APIs||
+|management.configuration|access to configuration management APIs||
+|management.configuration.read|access to any read-only configuration APIs||
+|management.configuration.read.clients|access to read-only client configuration APIs||
+|management.configuration.read.providers|access to read-only providers configuration APIs||
+|management.configuration.read.properties|access to read-only properties configuration APIs||
+|management.configuration.read.discovery|access to read-only discovery configuration APIs||
+|management.configuration.write|access to any write-only configuration APIs||
+|management.configuration.write.clients|access to write-only client configuration APIs||
+|management.configuration.write.providers|access to write-only providers configuration APIs||
+|management.configuration.write.properties|access to write-only properties configuration APIs|Currently not supported|
+|management.configuration.write.discovery|access to write-only discovery configuration APIs|Currently not supported|
+
+Examples:
+
+- `scope=management`  // a client having granted this scope can execute any supported management operation
+- `scope=management.configuration.read`  // a client having granted this scope can execute any configuration read operation
+- `scope=management.configuration.write.clients`  // a client having granted this scope can only execute write operation of clients 
+- `scope=management.configuration.write scope=management.configuration.read`  // a client having granted these scopes can execute any read and write operation 

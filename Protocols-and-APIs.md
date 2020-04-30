@@ -200,7 +200,7 @@ In order to retrieve an access_token a client needs to be registered in *config.
 }
 ```
 
-This client can now request a token using these values:
+This client can now request a token using the OAuth client_credentials flow:
 
 ```
 Method:POST
@@ -208,12 +208,10 @@ Path: /management/token
 Headers:
   Authorization: Basic base64(client_id:client_secret)  // practically a basic authorization header 
   Content-Type: application/x-www-form-urlencoded
-Body: (linebreaks for readability only)
-scope={loginbuddy-scopes}&  // a space-separated list of values. Valid values are listeed further down
-resource=https://{domain-loginbuddy}/management/configuration&
-nonce={nonce}&
-grant_type=client_credentials
+Body:
+scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/configuration&grant_type=client_credentials
 ```
+**Note**: 'scope' is a space-separated list of values. Valid values are listed further down.
 
 The response is a default OAuth 2.0 response:
 
@@ -232,7 +230,7 @@ This endpoint can be used with *GET*. All requests require a valid access_token 
 
 `Authorization: Bearer {access_token}`
 
-The used token must have been granted for the required scope and for the resource */management/configuration*.
+The used token must have been granted for the required scope and for the resource *.../management/configuration*.
 
 Legend:
 - X: required
@@ -254,9 +252,9 @@ Examples:
 
 ### Loginbuddy scopes
 
-To handle management requests Loginbuddy now supports its own scope values. Scopes are hierachical and therefore support very broad but also very narrow use cases in regards to the management tasks.
+To handle management requests Loginbuddy now supports its own scope values. Scopes are hierarchical and therefore support very broad but also very narrow use cases in regards to the management tasks.
 
-These first scopes are made to support the configuration endpoints and therefore they are pretty straight forward:
+These first scopes were created to support the configuration endpoints and therefore they are pretty straight forward:
 
 |SCOPE|Description|Note|
 |-----|-----------|----|

@@ -5,7 +5,7 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
-## April 2020
+## May 2020
 
 ### feature/config
 
@@ -15,6 +15,8 @@ However, this page notes what these changes are and the document *Breaking Chang
 - The managed entities include `clients`, `providers`, `properties` (read-only), `discovery` (read-only)
 - See *Protocols and APIs* in the section *Management Endpoints* for details
 - If you have been coding in Loginbuddy please see 'Breaking-Changes' since a few interfaces have changed
+
+## April 2020
 
 ### feature/simulate-registration
 

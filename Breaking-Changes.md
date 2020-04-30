@@ -3,7 +3,7 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
-## April 2020
+## May 2020
 
 ### feature/config
 
@@ -15,6 +15,9 @@ These changes are relevant if you have been developing code of Loginbuddy:
 - **net.loginbuddy.service.config.LoginbuddyConfig**
   - this is now an enumeration
   - replace *LoginbuddyConfig.getInstance()* with *LoginbuddyConfig.CONFIGS*
+- **net.loginbuddy.common.config.Constants.BEARER**
+  - the text value changed from 'Bearer ' to 'Bearer'
+  - where it was referenced, add the now missing space character (' ') manually
 
 ### November 2019
 

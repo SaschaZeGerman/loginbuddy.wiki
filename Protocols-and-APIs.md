@@ -285,11 +285,11 @@ These first scopes were created to support the configuration endpoints and there
 |management.configuration.read.providers|access to read-only providers configuration APIs||
 |management.configuration.read.properties|access to read-only properties configuration APIs||
 |management.configuration.read.discovery|access to read-only discovery configuration APIs||
-|management.configuration.write|access to any write-only configuration APIs|Currently not supported|
-|management.configuration.write.clients|access to write-only client configuration APIs|Currently not supported|
-|management.configuration.write.providers|access to write-only providers configuration APIs|Currently not supported|
-|management.configuration.write.properties|access to write-only properties configuration APIs|Currently not supported|
-|management.configuration.write.discovery|access to write-only discovery configuration APIs|Currently not supported|
+|management.configuration.write|access to any write-only configuration APIs||
+|management.configuration.write.clients|access to write-only client configuration APIs||
+|management.configuration.write.providers|access to write-only providers configuration APIs||
+|management.configuration.write.properties|access to write-only properties configuration APIs||
+|management.configuration.write.discovery|access to write-only discovery configuration APIs||
 
 Examples:
 

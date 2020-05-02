@@ -178,6 +178,8 @@ For the registration Loginbuddy creates a JSON document that includes:
 
 ## Management Endpoints (inbound)
 
+**NOTE:** at this time only GET is supported
+
 Loginbuddy is an ephemeral container having the idea to launch a new container to apply updated configurations. Nevertheless, for longer running instances 
 a management API is provided that allows updates at runtime.
 
@@ -209,9 +211,11 @@ Headers:
   Authorization: Basic base64(client_id:client_secret)  // practically a basic authorization header 
   Content-Type: application/x-www-form-urlencoded
 Body:
-scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/configuration&grant_type=client_credentials
+scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/configuration&grant_type=client_credentials&nonce={nonce-is-an-optional-value}
 ```
-**Note**: 'scope' is a space-separated list of values. Valid values are listed further down.
+**Notes**:
+- 'scope' is a space-separated list of values. Valid values are listed further down. This parameter is required
+- 'authorization': body parameters 'client_id' and 'client_secret' may be used *instead* of the authorization header
 
 The response is a default OAuth 2.0 response:
 
@@ -221,6 +225,22 @@ The response is a default OAuth 2.0 response:
   "token_type":"Bearer",
   "expires_in":"300",  // this is a lifetime of 5 minutes
   "scope":"list-of-granted-scopes",
+}
+```
+
+The access_token contains these claims:
+
+```
+{
+  "iss": "https://local.loginbuddy.net",
+  "sub": "clientIdForTestingLoginbuddyManagement",
+  "aud": "https://local.loginbuddy.net",
+  "exp": 1588394909,
+  "iat": 1588394609,
+  "jti": "FWc5J1m0Sqev-8IH0m1lWQ",
+  "nbf": 1588394489,
+  "resource": "https://local.loginbuddy.net/management/configuration",
+  "scope": "management.configuration.read.clients management.configuration.read.providers management.configuration.read.discovery management.configuration.read.properties"
 }
 ```
 

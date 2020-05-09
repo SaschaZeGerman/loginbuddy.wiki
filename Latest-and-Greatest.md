@@ -7,6 +7,11 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## May 2020
 
+### maintenance/jwt
+
+- Uddated the JWT validation to leverage more features of the jose4j library that is in use
+- If you have been coding in Loginbuddy please see 'Breaking-Changes' since error messages have changed
+
 ### feature/config
 
 - Management of configurations via an oauth protected API

@@ -5,6 +5,15 @@ of what these changes are and advises on how to adopt these changes. The headlin
 
 ## May 2020
 
+### maintenance/jwt
+
+These changes are relevant if you have been developing code of Loginbuddy: 
+
+- **net.loginbuddy.common.util.Jwt**
+  - error messages have changed. If you depend on certain error text messages to be returned please review your implementation
+  - compare the unit test for JWT to find the differences (net.loginbuddy.common.util.testJwt)
+  - method 'validateJwt' has been deprecated in favour for 'validateIdToken'
+
 ### feature/config
 
 These changes are relevant if you have been developing code of Loginbuddy:

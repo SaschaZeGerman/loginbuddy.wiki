@@ -1,5 +1,7 @@
 # Loginbuddy in public
 
+**NOTE:** This needs to be reviewed!
+
 To use loginbuddy as part of a real system, it needs to have a valid SSL certificate. Achieving this is quite simple. 
 [Let's Encrypt](https://letsencrypt.org) is a Certificate Authority (CA) that issues certificates for free! The signed certificates are valid for 3 months and can 
 be renewed as often as needed.

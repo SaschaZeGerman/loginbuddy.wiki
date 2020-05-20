@@ -7,7 +7,7 @@ adjustments for Windows machines may be required.
 
 The demosetup includes a democlient and a demoserver. To get it up and running do this:
 
-- update your local hosts file, add hostnames:
+- update your local hosts file, add this line:
   - 127.0.0.1 democlient.loginbuddy.net demoserver.loginbuddy.net local.loginbuddy.net
 - copy the below content into a file that you name **docker-compose.yml**:
   - be sure to preserve the format, yaml is very picky!
@@ -33,11 +33,13 @@ The demosetup includes a democlient and a demoserver. To get it up and running d
   - https://democlient.loginbuddy.net
   - you will have to confirm SSL warnings. Loginbuddy produces self-signed certificates on the fly since it only supports HTTPS
 
-When following the screens, at some point you can choose the **FAKE** provider. But, instead, you can use your own by leveraging OpenID Connect Dynamic Registration.
+On the first screen you chose to use a webapplication or a single page app (SPA). Those are the two provided demo clients.
+ 
+When following the screens, at some point you can choose the **FAKE** provider. If you have an OpenID provider that supports OpenID Connect Dynamic Registration available, you can choose that instead!
 
-When everything went well, you will get to a page that contains a small window that displays the data that Loginbuddy has received from the OpenID Provider.
+When everything went well, you will get to a page that contains a window that displays the data that Loginbuddy has received from the OpenID Provider. It also contains data that Loginbuddy has produced.
 
-It also contains data that Loginbuddy has produced, but that is explained on that page. That is the response your application would get!
+That is the response your application would get!
 
 If you are not sure what Loginbuddy can do for you, please refer to **Deployment**, **Development** and ***Configuration** in this WIKI.
 
@@ -51,6 +53,7 @@ This is the short version of the **Configuration** document. Here you go:
 
 - Create a developer account at your target OpenID Provider (try google for a start)
 - Register an OAuth application using these details:
+  - **client type:** *confidential* or *web application*
   - **redirect_uri:** *https://local.loginbuddy.net/callback*
 - Note these values that google generates:
    - **client_id**
@@ -62,7 +65,7 @@ You need to update a few files:
 
 - **{loginbuddy-project}/docker-build/add-ons/demosetup/config.json**
   - go to **loginbuddy.clients\[0].providers** which is a JSONArray. Next to **"server_loginbuddy"** add **, "google"**
-  - go to **loginbuddy.providers.provider.google**. Configure the **client_id** and **client_secret** that was given to you by your provider
+  - go to **loginbuddy.providers\[2].provider.google**. Configure the **client_id** and **client_secret** that you noted earlier
 - **{loginbuddy-project}/docker-build/add-ons/demosetup/permissions.policy**
   - Uncomment these lines:
     -     permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
@@ -77,12 +80,14 @@ You need to update a few files:
   - ```make build_all```  // this builds the Loginbuddy containers
   - ```make docker_run_demo```  // this will launch the demo environment
 - Open a browser at **https://democlient.loginbuddy.net**
-- Click **Democlient**
+- Click **Demo Client** // two are available, choose one
 - Click **Submit**
 - Select **google** (it has no logo but a default placeholder icon is shown)
 - follow the prompts
 
-In the final screen, copy the received content of the small text field and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
-see what data was received and created by Loginbuddy. That document would be send to your application!
+In the final screen, copy the received content of the text field (if you have chosen *Demo client - Web Application*) and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
+see what data was received and created by Loginbuddy. That document would be received by your application!
+
+When using Loginbuddy, your client application will always get the same response structure, no matter which provider was chosen by your users. This simplifies the development of your client. 
 
 For more info, look into the [Configuration](Configuration.md) document.

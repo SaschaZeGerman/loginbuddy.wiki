@@ -7,9 +7,21 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## May 2020
 
+### feature/config-update
+
+- Loginbuddys main configuration (config.json) has been simplified. The root key *loginbuddy* is not required
+- Loginbuddy now has an extended management API which allows for:
+  - retrieving and updating client configurations
+  - retrieving and updating provider configurations
+  - retrieving the discovery configurations
+  - retrieving Loginbuddy properties
+- Loginbuddy provides a Java interface (Loader) that may be leveraged to configure Loginbuddy via a database or other configuration locations
+- More info at **[Protocols and APIs](Protocols-and-APIs.md)**
+- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes.md)**
+
 ### maintenance/jwt
 
-- Uddated the JWT validation to leverage more features of the jose4j library that is in use
+- Updated the JWT validation to leverage more features of the jose4j library that is in use
 - If you have been coding in Loginbuddy please see 'Breaking-Changes' since error messages have changed
 
 ### feature/config

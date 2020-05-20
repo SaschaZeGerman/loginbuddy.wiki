@@ -1,22 +1,35 @@
 # Welcome to the Loginbuddy wiki!
 
+Loginbuddy is meant to take on all OAuth and OpenID Connect related tasks that are needed to build and application that leverages social login.
+
 These pages explain all aspects of Loginbuddy!
 
 If this is your first visit
+- try this website: [https://client.loginbuddy.net](https://client.loginbuddy.net) (if it is down I am testing and trying new stuff)
 - please try out the demosetup as described on the main README page
-- try this website: [https://client.loginbuddy.net](https://client.loginbuddy.net) (this may be down while I am testing and trying new stuff)
 - check the **project** page for the current status and for what is planed
 
 If you want to know more right now, please find these pages:
 
 - **Quick Start:** get the demo setup running locally, add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
 - **Latest and Greatest:** a list of the newest additions
-- **Configuration:** configuration of clients and OpenID Providers (OP)
+- **Configuration:** configuration guide for clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy
 - **Development:** tips on how to start developing with Loginbuddy
-- **Protocols:** explanations of protocols that are supported and which endpoints are used how (inbound/ outbound)
-- **Loginbuddy and Lets Encrypt** a suggestion on how to leverage *Let's encrypt* for receiving a valid TLS certificate
-- **Breaking Changes** if new features break existing features this document shows how they can be adopted or ignored
+- **Protocols:** explanation of supported protocols and endpoints (inbound/ outbound)
+- **Loginbuddy and Lets Encrypt** a suggestion on how to leverage *Let's Encrypt* for receiving a valid TLS certificate
+- **Breaking Changes** if new features break existing behavior this document shows how they can be adopted or ignored
+
+Loginbuddys demo setup includes configuration templates for these providers:
+
+- Google
+- GitHub
+- LinkedIn
+- Sign In with Apple
+- self-issued
+- OpenID Dynamic registration
+
+You can add support for other OpenID compliant (and almost compliant) providers through configurations in just a few minutes, no coding required!
 
 Thank you for looking at Loginbuddy ... and your contributions!
 

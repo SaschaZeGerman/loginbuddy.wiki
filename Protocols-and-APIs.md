@@ -9,13 +9,50 @@ All together, these specifications are referenced:
 - [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
 - [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
 - [OAuth 2.0 Pushed Authorization Requests](https://tools.ietf.org/html/draft-ietf-oauth-par-01)
+- [Proof Key for Code Exchange by OAuth Public Clients (PKCE)](https://tools.ietf.org/html/rfc7636)
 
 Loginbuddy also provides internal management APIs. These are explained further down.
 
-## Message flows
+Loginbuddy supports OAuth 2.0, authorization_code flow for incoming requests. It uses *response_type=code*  or *response_type=id_token* when communicating with OpenID Connect providers.
 
-- **inbound:** response_type=code, grant_type=authorization_code, optionally with PKCE
-- **outbound:** response_type=code, response_type=id_token, grant_type=authorization_code, by default with PKCE
+The token response that Loginbuddy produces contains the original response of the selected provider. In most cases it should match the specification as found in RFC 6749 (OAuth 2.0). 
+However, Loginbuddy adds more claims that represent one of its benefits. Here is a typical response as produced by an OAuth/ OpenID Connect provider: 
+
+    {"access_token":"...", "refresh_token", "id_token":"...", scope":"...", "token_type":"Bearer", "expires_in": 3600}
+    
+As an added value, Loginbuddy generates these claims (more explanations further down):
+
+    { ... "details_provider": {...}, "details_loginbuddy": {...}, "details_normalized": {...} ... }
+    
+These added claims allow your application to extract user details without any further validations or API requests. Loginbuddy has done that for you already!    
+
+## Token validation and security
+
+Loginbuddy is made to follow best practices for OAuth and OpenID Connect. For that reason, Loginbuddy always follows this pattern:
+
+### Provider requests (Loginbuddy to provider)
+
+- **response_type=code** or **response_type=id_token**: never using an implicit flow that returns an access_token
+- **nonce** and **state**: uses these parameters to manage sessions and to verify id_token
+- **PKCE (RFC 7636)**: supports PKCE inbound and outbound
+- **TLS/SSL**: only accepts https connections, does not communicate with servers that have self-signed certificates
+- **id_token validation**: validates any received id_token (signature, nonce, iss, exp, aud, alg)
+
+### Client authorization request (Client to Loginbuddy)
+
+Your client needs to execute an OAuth authorization request. Loginbuddy acts as an OAuth server and is implemented as such. Loginbuddy supports these parameters:
+
+- **client_id, scope, response_type, code_challenge, code_challenge_method, redirect_uri, state, nonce**
+- **id_token_hint, login_hint, prompt** // forwarded to the target provider without further processing
+- **provider, obfuscate_token** // Loginbuddy specific
+
+This should give your client great control over the flow.
+
+### Client token exchange (Client to Loginbuddy)
+
+Loginbuddy will issue an authorization_code and expects your client to use it in exchange for the final response. Your client may send these parameters:
+
+- **client_id, client_secret, redirect_uri, grant_type, code_verifier, code**
 
 ## Endpoints (inbound, client to Loginbuddy)
 
@@ -27,7 +64,7 @@ Loginbuddy also provides internal management APIs. These are explained further d
 
 ### /authorize
 
-This endpoint can be used with *GET* or *POST*.
+This endpoint can be used with *GET* or *POST* with *content-type=application/x-www-form-urlencoded*.
 
 Legend:
 
@@ -54,12 +91,12 @@ Legend:
 
 ### /pauthorize
 
-This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests. At this time (March 2020) it is in an early stage but promising and therefore being supported.
-The incoming request may be created as for **/authorize** but only with POST as a backend call. The response includes this message:
+This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests. At this time (March 2020) it is in an early stage but promising RFC draft and therefore being supported.
+The incoming request may be created as for **/authorize** but only with POST as a back-channel request. The response has this structure:
 
 ```
 {
-    "request_uri": "urn:example:bwc4JK-ESC0w8acc191e-Y1LTC2",
+    "request_uri": "urn:loginbuddy:bwc4JK-ESC0w8acc191e-Y1LTC2",
     "expires_in": 90
 }
 ```
@@ -100,21 +137,21 @@ More details on responses can be found in the *Configuration* document.
 
 ### /discovery
 
-This endpoint can be used with *GET* and does not require any incoming parameters.
+This endpoint can be used with *GET* or *POST* and does not require any incoming parameters.
 
 The response is of *content-type=application/json* and contains the configured discovery document (*discovery.json*)
 
 ### /userinfo
 
-Loginbuddy exposes this endpoint to forward the request to the OpenID Provider that has issued the used access_token
+Loginbuddy exposes this endpoint to forward requests to the OpenID Provider that has issued the used access_token. It can be used with *GET* or *POST*.
   - the feature is only active for a configured time
 
 ### /jwks_uri
 
-This endpoint can be used with *GET*.
+This endpoint can be used with *GET* or *POST*.
 
-Loginbuddy exposes this endpoint to be used if Loginbuddy created a response as a signed JWT
-  - to receive a signed JWT configured **"signed_response_alg": "RS256"** for the desired client in **config.json** 
+Loginbuddy exposes public keys used to validate signed responses or access_token that were issued for management tasks
+  - a signed response is returned for clients that were configured with **"signed_response_alg": "RS256"** in **config.json** 
 
 ## Endpoints (outbound, Loginbuddy to OpenID Provider)
 
@@ -138,7 +175,7 @@ Legend:
 |login_hint    | O     |As given by the client. Empty otherwise|
 |id_token_hint | O     |As given by the client. Empty otherwise|
 |state         | X     |Generated per authorization request|
-|code_challenge| X     |Generated per authorization request. Can be disabled using 'pkce=false' in **config.json**|
+|code_challenge| X     |Generated per authorization request. Can be disabled using 'pkce=false' in **config.json** per provider|
 |code_challenge_method | X |'S256'|
 
 ### /token
@@ -160,11 +197,11 @@ Legend:
 
 - Loginbuddy downloads the JSON Web Keys in order to validate issued id_token. Loginbuddy will send a request only if an id_token has been issued.
 - Loginbuddy does not accept id_token that were signed with *alg=none*.
-- For Self-Issued OpenID Providers Loginbuddy used the JWK that is included in the issued id_token
+- For Self-Issued OpenID Providers Loginbuddy uses the JWK that is included in the issued id_token
 
 ### /userinfo
 
-Loginbuddy uses an issued access_token to retrieve the response of the providers /userinfo endpoint. This will be part of 
+Loginbuddy uses a provider issued access_token to retrieve the response of the providers /userinfo endpoint. This will be part of 
 Loginbuddys response to the requesting client.
 
 ### /registration
@@ -178,18 +215,22 @@ For the registration Loginbuddy creates a JSON document that includes:
 
 ## Management Endpoints (inbound)
 
-**NOTE:** at this time only GET is supported
-
 Loginbuddy is an ephemeral container having the idea to launch a new container to apply updated configurations. Nevertheless, for longer running instances 
 a management API is provided that allows updates at runtime.
 
-All management APIs are OAuth protected and need a valid access_token!
+All management APIs are OAuth protected and need a valid access_token provided in the authorization header:
+
+`Authorization: Bearer {access_token}`
+
+**NOTE:** The management APIs are only supported if they are exposed via *discovery.json*! See {loginbuddy}/net.loginbuddy.service/src/main/resources/discovery.json.
 
 ### /management/token
 
-This endpoint issues access_token that can be used to access the configuration endpoints. This endpoint supports *POST*.
+This endpoint issues access_token that can be used to access the configuration endpoints.
 
-In order to retrieve an access_token a client needs to be registered in *config.json* first:
+This endpoint supports *POST*.
+
+In order to retrieve an access_token a client needs to be registered in *config.json*:
 
 ```
 {
@@ -198,7 +239,7 @@ In order to retrieve an access_token a client needs to be registered in *config.
     "client_type": "confidential",  // the client has to be confidential
     "client_uri": "https://local.loginbuddy.net", // not used but required. Update the domain only
     "redirect_uri": "https://local.loginbuddy.net/management/callback", // not used but required. Update the domain only
-    "providers": ["loginbuddy"] // 'loginbuddy' MUST be configured as the one and only provider. A provider configuration itself is not required
+    "providers": ["loginbuddy"] // 'loginbuddy' MUST be configured as the one and only provider. That provider configuration itself is not required
 }
 ```
 
@@ -213,9 +254,13 @@ Headers:
 Body:
 scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/configuration&grant_type=client_credentials&nonce={nonce-is-an-optional-value}
 ```
+
 **Notes**:
-- 'scope' is a space-separated list of values. Valid values are listed further down. This parameter is required
 - 'authorization': body parameters 'client_id' and 'client_secret' may be used *instead* of the authorization header
+- 'scope' (required) is a space-separated list of values. Valid values are listed further down
+- 'resource' (required) identifies the resources for which this token is meant
+- 'grant_type' (required) must be 'client_credentials'
+- 'nonce' (optional) is a unique value which will be included in the issued access_token
 
 The response is a default OAuth 2.0 response:
 
@@ -239,18 +284,23 @@ The access_token contains these claims:
   "iat": 1588394609,
   "jti": "FWc5J1m0Sqev-8IH0m1lWQ",
   "nbf": 1588394489,
+  "nonce": "the-optionally-given-value",
   "resource": "https://local.loginbuddy.net/management/configuration",
   "scope": "management.configuration.read.clients management.configuration.read.providers management.configuration.read.discovery management.configuration.read.properties"
 }
 ```
 
-### /management/configuration/{type}
+When requesting the access_token for management purposes these resources may be requested:
 
-This endpoint can be used with *GET*. All requests require a valid access_token specified in the authorization header:
+|Resource|Usage  |Comment|
+|------------------|-------|-------|
+| /management/configuration | the resource to manage configurations |the resource must be specified in the discovery document|
 
-`Authorization: Bearer {access_token}`
+### /management/configuration/{type}/{selector}
 
-The used token must have been granted for the required scope and for the resource *.../management/configuration*.
+The access_token must be granted for the required scope and for the resource */management/configuration*.
+
+- Retrieving data using **GET**
 
 Legend:
 - X: required
@@ -259,8 +309,7 @@ Legend:
 |URL path parameter|Usage  |Comment|
 |------------------|-------|-------|
 |type              | X     |indicates the type of configuration. Valid values are: clients, providers, discovery, properties|
-|client_id         | X     |a client_id as configured in *config.json*. The details of this client will be returned as JSON document|
-|provider          | X     |a provider as configured in *config.json*. The details of this provider will be returned as JSON document|
+|selector          | X     |required to retrieve a client or provider. Either a 'client_id' or a 'provider. Not required for 'discovery' or 'properties'|
 
 Examples:
 - `GET /management/configuration/{type}/{client_id}`
@@ -270,9 +319,16 @@ Examples:
 - `GET /management/configuration/discovery`
 - `GET /management/configuration/properties`
 
+- Replacing data using **POST**
+
+For this method no {selector} is required. It allows a client to replace and update clients and providers with the given new list of values.
+**NOTE:** in order to prevent accidental 'damage' Loginbuddy will not replace the client that was used for this request!
+**NOTE:** Loginbuddy does not support POST out of the box. To enable it, a custom configuration loader is required. This loader can be specified as **loginbuddy.property**. To help 
+develop a custom loader the module *net.loginbuddy.test* includes an example. This example is also used when running api tests.
+
 ### Loginbuddy scopes
 
-To handle management requests Loginbuddy now supports its own scope values. Scopes are hierarchical and therefore support very broad but also very narrow use cases in regards to the management tasks.
+To handle management requests Loginbuddy supports its own scope values. Scopes are hierarchical and therefore support very broad but also very narrow use cases in regards to the management tasks.
 
 These first scopes were created to support the configuration endpoints and therefore they are pretty straight forward:
 

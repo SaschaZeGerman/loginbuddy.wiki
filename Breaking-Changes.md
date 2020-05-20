@@ -5,6 +5,25 @@ of what these changes are and advises on how to adopt these changes. The headlin
 
 ## May 2020
 
+### feature/config-update
+
+These changes are relevant if you have been using Loginbuddy:
+
+- **config.json** // listed FYI, but still a major change
+  - the main client and provider configuration file has changed. The root key (loginbuddy) has been removed
+  - the structure now adheres to `{"clients":[{...}], "providers": [{...}]}`
+  - to match this format remove "loginbuddy" from your configuration "config.json"
+  - **NOTE:** the existing *config.json* files are still supported, but migrate them when you get to it!
+
+These changes are relevant if you have been developing code of Loginbuddy:
+
+- Configuration classes have been reorganized:
+  - all classes are located in **net.loginbuddy.service.config.{type}**
+  - to access the **discovery** document use **DiscoveryUtil.UTIL.{method}**
+  - to access **properties** use **PropertiesUtil.UTIL.{method}**
+  - to access **clients** use **LoginbuddyUtil.UTIL.getLoginbuddy().getClients().{method}**
+  - to access **clients** use **LoginbuddyUtil.UTIL.getLoginbuddy().getPoviders().{method}**
+
 ### maintenance/jwt
 
 These changes are relevant if you have been developing code of Loginbuddy: 

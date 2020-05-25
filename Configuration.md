@@ -1,11 +1,8 @@
 # Configuration
 
-**Note**: Anything here is only required if you would like to add an OpenID provider to Loginbuddy. For just trying out Loginbuddy, please follow the Quick Start guide!
+**Note**:
 
-**Info:**
-
-Loginbuddy tries to validate requests as strict as possible in order to reduce the number of invalid requests that are being send to providers. It is also built 
-to be secure and therefore only supports https and runs with a security manager. By default, Loginbuddy will not connect to any endpoint whatsoever!
+Everything here is only required if you would like to add an OpenID provider to Loginbuddy. For just trying out Loginbuddy it is easier to run through the Quick Start guide!
 
 Loginbuddy requires four items to be configured:
 

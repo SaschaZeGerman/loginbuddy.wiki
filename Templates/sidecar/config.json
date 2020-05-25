@@ -1,0 +1,14 @@
+{
+  "clients": [],
+  "providers": [
+    {
+      "provider": "google",
+      "issuer": "https://accounts.google.com",
+      "openid_configuration_uri": "https://accounts.google.com/.well-known/openid-configuration",
+      "client_id": "",
+      "client_secret": "",
+      "response_type": "code",
+      "redirect_uri": "https://local.loginbuddy.net/callback"
+    }
+  ]
+}

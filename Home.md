@@ -19,6 +19,8 @@ If you want to know more right now, please find these pages:
 - **Protocols:** explanation of supported protocols and endpoints (inbound/ outbound)
 - **Loginbuddy and Lets Encrypt** a suggestion on how to leverage *Let's Encrypt* for receiving a valid TLS certificate
 - **Breaking Changes** if new features break existing behavior this document shows how they can be adopted or ignored
+- **Code Examples** a list of use cases explaining which deployment model to chose when and how, reference code and configuration examples
+- **Templates** contains configuration and code examples as referenced in *Code Examples* 
 
 Loginbuddys demo setup includes configuration templates for these providers:
 

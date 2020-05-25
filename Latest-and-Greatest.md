@@ -7,6 +7,19 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## May 2020
 
+### feature/sidecar-optional-ssl
+
+- As of now the loginbuddy-sidecar container accepts http connections instead of requiring https
+- This container has no externally exposed ports and is only accessible within the docker network
+- loginbuddy-sidcar is now in its own module (net.loginbuddy.sidecar)
+- Tests have been restructured
+- Loginbuddy 'demoserver' is now also a standalone container, mainly for testing purposes
+- The configuration classes, that got introduced recently, are now in their own module 'net.loginbuddy.config'
+  - this includes configuration classes, Loginbuddy scopes, and non-API classes of the 'management' package
+- The Loginbuddy WIKI now provides code and configuration examples
+  - for the moment to demonstrate the usage of loginbuddy-sidecar
+- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes.md)**
+
 ### feature/config-update
 
 - Loginbuddys main configuration (config.json) has been simplified. The root key *loginbuddy* is not required

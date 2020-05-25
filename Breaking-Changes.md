@@ -5,6 +5,19 @@ of what these changes are and advises on how to adopt these changes. The headlin
 
 ## May 2020
 
+### feature/sidecar-optional-ssl
+
+These changes are relevant if you have been developing code of Loginbuddy
+
+- the configuration classes that were introduced are now in their own module. With that they can be accessed as such:
+  - instead of **net.loginbuddy.service.config.{type}** use **net.loginbuddy.config.{type}**
+- Loginbuddy scopes and access token have been relocated to that same module
+  - instead of **net.loginbuddy.service.management** some of those classes are now at **net.loginbuddy.config.management** and **net.loginbuddy.config.scope**
+- the class handling initial authorization requests has been moved also:
+  - instead of **net.loginbuddy.service.util.HeadOfInitialize.java** use **net.loginbuddy.config.HeadOfInitialize.java**
+
+Sorry for the inconvenience, but the goal is to build Loginbuddy so that modularization and separation of concerns are provided.
+
 ### feature/config-update
 
 These changes are relevant if you have been using Loginbuddy:

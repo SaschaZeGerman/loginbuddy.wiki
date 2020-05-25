@@ -1,0 +1,21 @@
+#
+# This docker compose file is a template to anyone starting with the loginbuddy-sidecar deployment
+#
+version: '3.4'
+services:
+
+  loginbuddy-sidecar:
+    image: saschazegerman/loginbuddy:latest-sidecar
+    restart: always
+    volumes:
+      - ./config.json:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/config.json
+      - ./discovery.json:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/discovery.json
+      - ./permissions.policy:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/permissions.policy
+
+# Add your web application or other service that will leverage loginbuddy-sidecar here!
+# Your web application and loginbuddy-sidecar have to be in the same network.
+# Your web application needs to be able to communicate with loginbuddy-sidecar via  hostname 'loginbuddy-sidecar'.
+# Do not expose ports of loginbuddy-sidecar, it accepts connections of any client that reaches it!
+
+# Example code that demonstrates how your application may communicate with loginbuddy-sidecar can be found here:
+# - SidecarClient.java

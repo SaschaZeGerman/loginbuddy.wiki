@@ -20,6 +20,8 @@ However, this page notes what these changes are and the document *Breaking Chang
   - for the moment to demonstrate the usage of loginbuddy-sidecar
 - I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes.md)**
 
+**TIP:** the latest version that does not include these updates is tagged as *v0.4.20*! A matching image is also available at hub.docker.com.
+
 ### feature/config-update
 
 - Loginbuddys main configuration (config.json) has been simplified. The root key *loginbuddy* is not required

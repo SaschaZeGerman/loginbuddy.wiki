@@ -300,7 +300,7 @@ When requesting the access_token for management purposes these resources may be 
 
 The access_token must be granted for the required scope and for the resource */management/configuration*.
 
-- Retrieving data using **GET**
+#### Retrieving data using GET
 
 Legend:
 - X: required
@@ -319,10 +319,12 @@ Examples:
 - `GET /management/configuration/discovery`
 - `GET /management/configuration/properties`
 
-- Replacing data using **POST**
+#### Replacing data using POST
 
 For this method no {selector} is required. It allows a client to replace and update clients and providers with the given new list of values.
+
 **NOTE:** in order to prevent accidental 'damage' Loginbuddy will not replace the client that was used for this request!
+
 **NOTE:** Loginbuddy does not support POST out of the box. To enable it, a custom configuration loader is required. This loader can be specified as **loginbuddy.property**. To help 
 develop a custom loader the module *net.loginbuddy.test* includes an example. This example is also used when running api tests.
 

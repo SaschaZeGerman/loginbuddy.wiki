@@ -29,6 +29,7 @@ Loginbuddys demo setup includes configuration templates for these providers:
 - LinkedIn
 - Sign In with Apple
 - self-issued
+- PingOne (Ping Identity)
 - OpenID Dynamic registration
 
 You can add support for other OpenID compliant (and almost compliant) providers through configurations in just a few minutes, no coding required!

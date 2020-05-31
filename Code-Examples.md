@@ -24,10 +24,10 @@ to loginbuddy-sidecar only!
 Use this docker image:
 - `saschazegerman/loginbuddy:latest-sidecar`
 
-Example code and prepared configuration files are here:
+Example code and prepared configuration files can be found when checking out this WIKI. As a quick example, select the files below:
 
-- **java-code**: [Templates/sidecar/SidecarClient.java](Templates/sidecar/SidecarClient.java)
-- **config-files**: [Templates/sidecar](Templates/sidecar)
+- **java-code**: [SidecarClient.java](Templates/sidecar/SidecarClient.java)
+- **config.json**: [config.json](Templates/sidecar/config.json)
 
 When configuring *config.json* remember:
 - *client_id*, *client_secret* as given by the provider

@@ -5,6 +5,13 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## June 2020
+
+### feature/setter-for-config
+
+- For some reason I left out setter methods for the different configuration in the config module. They have now been added
+- this effect the module **net.loginbuddy.config**
+
 ## May 2020
 
 ### feature/sidecar-optional-ssl

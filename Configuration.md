@@ -115,16 +115,16 @@ Loginbuddy has built in templates for common providers. If the preferred provide
 
 Templates may be used as shown in this example (using LinkedIn as a provider):
 
-- 1. check if a template is available:
+- check if a template is available:
   - open *{loginbuddy}/docker-build/add-ons/templates/configTemplates.json*
   - find the *provider* (linkedin)
   - find the values that are empty (e.g. client_id) and set them in the next step
-- 2. create a provider configuration in *config.json*
-  - "provider":"MyLinkedIn"  // choose a name you like. However, to find a *MyLinkedIn** image, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
-  - "template": "linkedin"  // choose the value that matches the *provider* value in *configTemplates.json*
-  - "client_id": "{your-client_id"  // configure the value given by LinkedIn
-  - "client_secret": "{your-client_secret"  // configure the value given by LinkedIn
-  - "redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn"  // the redirect_uri that was registered at LinkedIn. To keep things simple, register the default value at LinkedIn
+- create a provider configuration in *config.json*
+  - **"provider":"MyLinkedIn"**  // choose a name you like. However, to find a *MyLinkedIn** image, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
+  - **"template": "linkedin"**  // choose the value that matches the *provider* value in *configTemplates.json*
+  - **"client_id": "{your-client_id}"**  // configure the value given by LinkedIn
+  - **"client_secret": "{your-client_secret}"**  // configure the value given by LinkedIn
+  - **"redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn}"**  // the redirect_uri that was registered at LinkedIn. To keep things simple, register the default value at LinkedIn
 
 The provider configuration now may look as simple as this:
     
@@ -218,6 +218,10 @@ The matching permissions.policy file looks like this:
     };  
 
 In addition, of course, Loginbuddy will not connect to any endpoint that uses self-signed SSL certificates!
+
+**NOTE:**
+
+Permission templates for all provider templates can be found here: **{loginbuddy}/docker-build/add-ons/templates/permissionsTemplate.policy**
 
 ## 4. OpenID Connect Discovery
 

@@ -22,15 +22,16 @@ If you want to know more right now, please find these pages:
 - **Code Examples** a list of use cases explaining which deployment model to chose when and how, reference code and configuration examples
 - **Templates** contains configuration and code examples as referenced in *Code Examples* 
 
-Loginbuddys demo setup includes configuration templates for these providers:
+Loginbuddy includes configuration templates for these providers:
 
 - Google
 - GitHub
 - LinkedIn
 - Sign In with Apple
-- self-issued
 - PingOne (Ping Identity)
+- Amazon (Login with Amazon)
 - OpenID Dynamic registration
+- self-issued
 
 You can add support for other OpenID compliant (and almost compliant) providers through configurations in just a few minutes, no coding required!
 

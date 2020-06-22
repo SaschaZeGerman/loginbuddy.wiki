@@ -72,7 +72,7 @@ If OpenID Connect Discovery is not supported you need to find:
 This procedure has to be repeated for all providers Loginbuddy should support.
 
 **TIP:** Check the demo setup for configuration templates! It may simplify your life ({loginbuddy}/docker-build/add-ons/demosetup/config.json). If a template exists, 
-you only have to add your client_id and client_secret, otherwise values are provided!
+you only have to add your client_id and client_secret, other values are provided!
 
 ## 1. Configure OpenID Providers in Loginbuddy
 
@@ -108,6 +108,42 @@ The overview below displays the JSON configuration keys within the section **pro
 specification, you only need to configure these three values for that provider:
 
 - **provider, issuer, openid_configuration_uri**
+
+### Provider templates
+
+Loginbuddy has built in templates for common providers. If the preferred provider is available as a template only a few values need to be configured in the current configuration.
+
+Templates may be used as shown in this example (using LinkedIn as a provider):
+
+- 1. check if a template is available:
+  - open *{loginbuddy}/docker-build/add-ons/templates/configTemplates.json*
+  - find the *provider* (linkedin)
+  - find the values that are empty (e.g. client_id) and set them in the next step
+- 2. create a provider configuration in *config.json*
+  - "provider":"MyLinkedIn"  // choose a name you like. However, to find a *MyLinkedIn** image, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
+  - "template": "linkedin"  // choose the value that matches the *provider* value in *configTemplates.json*
+  - "client_id": "{your-client_id"  // configure the value given by LinkedIn
+  - "client_secret": "{your-client_secret"  // configure the value given by LinkedIn
+  - "redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn"  // the redirect_uri that was registered at LinkedIn. To keep things simple, register the default value at LinkedIn
+
+The provider configuration now may look as simple as this:
+    
+    {
+      "provider": "MyLinkedIn",
+      "template": "linkedin",
+      "client_id": "myLinkedInClientid",
+      "client_secret": "myLinkedInClientid"
+    }
+
+That's it, the provider is configured! Please find more examples in the demosetup. Overwrite any value of the template in *config.json*.
+
+**NOTE**: Loginbuddy processes templates and configurations in this order:
+
+- load config.json
+- load configTemplate.json
+- for each provider in config.json that references a template the template values are overwritten with values found in config.json
+- each provider in config.json that does not reference a template is used as configured
+- apply default values (i.e.: scope, pkce (true/false))
 
 ## 2. Configure Clients in Loginbuddy
 

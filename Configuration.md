@@ -254,7 +254,7 @@ The file is called *discovery.json*. If you are using the demo setup this is at 
 | userinfo_endpoint        | O          | MUST be {issuer}/userinfo. Loginbuddy will proxy a request to the provider that issued the given access_token. NOTE: only within 60s after the access_token was given by the provider|
 | signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 is the only supported value|
 | pushed_authorization_request_endpoint | O | MUST be {issuer}/pauthorize. The endpoint that supports oauth pushed authorization requests |
-| management | O | This is a JSON object and contains endpoints to manage Loginbuddy. If not specified, the management APIs are not accessible. See more details in *[Protocols and APIs](./Protocols-and-APIs.md)*|
+| management | O | This is a JSON object and contains endpoints to manage Loginbuddy. If not specified, the management APIs are not accessible. See more details in *[Protocols and APIs](./Protocols-and-APIs)*|
 
 At this point everything necessary is configured. If you have updated the configuration files of the demo setup these will be picked up when launching that setup the next time!
 

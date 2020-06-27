@@ -11,9 +11,9 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 - Loginbuddy now has a list of configurations that can be used as templates
 - The docker images **loginbuddy:latest** and **loginbuddy:latest-sidecar** have these templates installed by default
-- The same docker images now also have default images for the template providers
+- The same docker images now also have default buttons for these providers
 - This update simplifies the provider configurations and makes it less confusing
-- See [Configuration](Configuration.md) for more details!
+- See [Configuration](Configuration.md) (Provider templates) for more details!
 
 - A configuration template for *Amazon* (Login with Amazon) was added
 

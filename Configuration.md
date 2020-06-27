@@ -120,11 +120,11 @@ Templates may be used as shown in this example (using LinkedIn as a provider):
   - find the *provider* (linkedin)
   - find the values that are empty (e.g. client_id) and set them in the next step
 - create a provider configuration in *config.json*
-  - **"provider":"MyLinkedIn"**  // choose a name you like. However, to find a *MyLinkedIn** image, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
+  - **"provider":"MyLinkedIn"**  // choose a name you like. However, to find a **MyLinkedIn** button, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
   - **"template": "linkedin"**  // choose the value that matches the *provider* value in *configTemplates.json*
   - **"client_id": "{your-client_id}"**  // configure the value given by LinkedIn
   - **"client_secret": "{your-client_secret}"**  // configure the value given by LinkedIn
-  - **"redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn}"**  // the redirect_uri that was registered at LinkedIn. To keep things simple, register the default value at LinkedIn
+  - **"redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn}"**  // the redirect_uri that was registered at LinkedIn. To keep things simple during development, register the default value as found in the template
 
 The provider configuration now may look as simple as this:
     
@@ -143,7 +143,7 @@ That's it, the provider is configured! Please find more examples in the demosetu
 - load configTemplate.json
 - for each provider in config.json that references a template the template values are overwritten with values found in config.json
 - each provider in config.json that does not reference a template is used as configured
-- apply default values (i.e.: scope, pkce (true/false))
+- apply default values (i.e.: scope=openid email profile, pkce=true)
 
 ## 2. Configure Clients in Loginbuddy
 

@@ -13,7 +13,7 @@ However, this page notes what these changes are and the document *Breaking Chang
 - The docker images **loginbuddy:latest** and **loginbuddy:latest-sidecar** have these templates installed by default
 - The same docker images now also have default buttons for these providers
 - This update simplifies the provider configurations and makes it less confusing
-- See [Configuration](Configuration.md) (Provider templates) for more details!
+- See [Configuration](Configuration) (Provider templates) for more details!
 
 - A configuration template for *Amazon* (Login with Amazon) was added
 
@@ -35,7 +35,7 @@ However, this page notes what these changes are and the document *Breaking Chang
   - this includes configuration classes, Loginbuddy scopes, and non-API classes of the 'management' package
 - The Loginbuddy WIKI now provides code and configuration examples
   - for the moment to demonstrate the usage of loginbuddy-sidecar
-- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes.md)**
+- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes)**
 
 **TIP:** the latest version that does not include these updates is tagged as *v0.4.20*! A matching image is also available at hub.docker.com.
 
@@ -48,8 +48,8 @@ However, this page notes what these changes are and the document *Breaking Chang
   - retrieving the discovery configurations
   - retrieving Loginbuddy properties
 - Loginbuddy provides a Java interface (Loader) that may be leveraged to configure Loginbuddy via a database or other configuration locations
-- More info at **[Protocols and APIs](Protocols-and-APIs.md)**
-- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes.md)**
+- More info at **[Protocols and APIs](Protocols-and-APIs)**
+- I you have been developing code in Loginbuddy, please visit **[Breaking Changes](Breaking-Changes)**
 
 **TIP:** the latest version that does not include these updates is tagged as *v0.4.00*! A matching image is also available at hub.docker.com.
 

@@ -90,4 +90,4 @@ see what data was received and created by Loginbuddy. That document would be rec
 
 When using Loginbuddy, your client application will always get the same response structure, no matter which provider was chosen by your users. This simplifies the development of your client. 
 
-For more info, look into the [Configuration](Configuration.md) document.
+For more info, look into the [Configuration](Configuration) document.

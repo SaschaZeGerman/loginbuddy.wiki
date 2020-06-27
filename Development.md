@@ -88,7 +88,7 @@ To find examples, have a look at the demo setup and the docker environment for A
 
 In general, when using Loginbuddy, you will only care about *config.json* to add a provider and *permissions.policy* to add socket permissions.
 
-For more details on the configuration look at document: [Configuration](Configuration.md).
+For more details on the configuration look at document: [Configuration](Configuration).
  
 ### Debugging
 

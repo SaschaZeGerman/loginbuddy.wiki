@@ -350,6 +350,8 @@ Add socket permissions in the permissions file:
 
 Other permissions are configured by default.
 
+**Note**: The demo setup cannot be deployed with Hazelcast! That would require cicular dependencies which is being avoided!
+
 ## Loginbuddy properties
 
 Loginbuddy uses a properties file for configurations such as authorization_code lifetimes. If you want to configure it, the file is called **loginbuddy.properties** 

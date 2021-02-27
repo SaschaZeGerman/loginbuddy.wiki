@@ -144,6 +144,7 @@ That's it, the provider is configured! Please find more examples in the demosetu
 - for each provider in config.json that references a template the template values are overwritten with values found in config.json
 - each provider in config.json that does not reference a template is used as configured
 - apply default values (i.e.: scope=openid email profile, pkce=true)
+- if a provider configuration references an unknown template, then it is being ignored. Loginbuddy produces a 'SEVERE' log message 
 
 ## 2. Configure Clients in Loginbuddy
 

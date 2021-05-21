@@ -328,16 +328,16 @@ At runtime, Loginbuddy uses the access_token that was issued by LinkedIn, connec
 
 ### Remote Cache
 
-By default Loginbuddy uses a local, built-in cache to manage sessions. This works great for single instances but causes problems in a case of a Loginbuddy cluster.
+By default Loginbuddy uses a local, built-in cache to manage sessions. This works great but causes problems if Loginbuddy gets restarted.
 
-To mediate that problem Loginbuddy can be configured to use [Hazelcast](https://hazelcast.org). When configured for Hazelcast all Loginbuddy instances share the 
-same remote cache and with that enable clustered setups.
+To mediate that problem Loginbuddy can be configured to use [Hazelcast](https://hazelcast.org). When configured for Hazelcast Loginbuddy keeps its state in Hazelcast and with that 
+it may be restarted without loosing session data.
 
 These configurations are required to make it work:
 
 In docker-compose configure these environment variables:
 
-- **HAZELCAST=hazelcastServer01, hazelcastServer02**
+- **HAZELCAST=hazelcastServer01,hazelcastServer02**
   - if this variable is configured, Loginbuddy tries to connect to these Hazelcast servers
   - if the Hazelcast servers cannot be reached Loginbuddy falls back to its local cache and logs a warning
   
@@ -348,14 +348,14 @@ Add socket permissions in the permissions file:
   - e.g.: permission java.net.SocketPermission "hazelcastServer01", "connect,resolve";
   - e.g.: permission java.net.SocketPermission "my.hazelcast.com", "connect,resolve";
 
-Other permissions are configured by default.
+Other permissions are pre-configured and enabled automatically when Hazelcast is enabled.
 
-**Note**: The demo setup cannot be deployed with Hazelcast! That would require cicular dependencies which is being avoided!
+**Note**: The demo setup cannot be deployed with Hazelcast! That would require circular maven dependencies!
 
 ## Loginbuddy properties
 
 Loginbuddy uses a properties file for configurations such as authorization_code lifetimes. If you want to configure it, the file is called **loginbuddy.properties** 
-and has explanatory comments with it..
+and has explanatory comments with it.
 
 ## Example configurations
 

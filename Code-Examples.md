@@ -4,7 +4,7 @@ After reading the documentation you may want to know how to get started. To make
 
 For all use cases these requirements are the same:
 
-- register yourself as a developer at the provider(s) that you would like to leverage for social login
+- register yourself as a developer at OpenID Connect provider(s) that you would like to leverage for social login
 - note the given client_id and client_secret, you will need these to configure Loginbuddy
 
 All descriptions below assume that you are using Loginbuddy docker images, you do not want to modify Loginbuddy itself!
@@ -15,8 +15,8 @@ To get started, use google as a provider (which is OpenID Connect compliant).
 
 ## Use case: I already have a web application and want to add support for social login
 
-In this scenario you need to implement little adjustments to your web application only. You do not need to handle oauth at all! Your application has to make two calls 
-to loginbuddy-sidecar only!
+In this scenario you need to implement little adjustments to your web application only. You do not need to handle oauth at all! Your application only has to make two calls 
+to loginbuddy-sidecar:
 
 1. initiate the authorization flow by providing the parameter 'provider' (plus optional ones) to loginbuddy-sidecar
 2. forward the callback from the provider to loginbuddy-sidecar
@@ -33,7 +33,7 @@ When configuring *config.json* remember:
 - *client_id*, *client_secret* as given by the provider
 - *redirect_uri* as registered at the provider. That url receives responses of the provider. Your application should receive the response and forward it to loginbuddy-sidecar as-is!
 
-The example 'docker-compose' files gives an idea how to use the image.
+The example 'docker-compose' file gives an idea how to use the image.
 
 ## Use case: I need an OAuth/ OpenID Connect proxy connecting my client with a provider
 

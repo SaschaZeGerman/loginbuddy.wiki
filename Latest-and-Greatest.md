@@ -5,12 +5,12 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
-## March 2021
+## May 2021
 
 ### feature/remoteCache
 
 - Loginbuddy now supports Hazelcast as remote cache
-- This feature enables Loginbuddy to be scaled up easily
+- This feature enables Loginbuddy to be restarted without loosing session information
 - See [Configuration](Configuration) (Remote Cache) for more details!
 
 ## June 2020

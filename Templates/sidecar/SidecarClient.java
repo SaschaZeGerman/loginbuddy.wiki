@@ -38,7 +38,7 @@ import java.util.logging.Logger;
  * Whatever happens at the providers login page, the provider will return its response as a 302, redirect. When that response is received,
  * simply forward it as-is to loginbuddy-sidecar which handles success and error responses.
  * Loginbuddy will either return a success message which includes all details as documented in 'Configuration.md#Loginbuddys response - an example' in the WIKI,
- * or an failure consisting of error and error_description (JSON).
+ * or a failure consisting of error and error_description (JSON).
  *
  */
 public class SidecarClient extends HttpServlet {
@@ -62,7 +62,7 @@ public class SidecarClient extends HttpServlet {
 //            formParameters.add(new BasicNameValuePair("prompt", "forwarded as is to the provider"));
 //            formParameters.add(new BasicNameValuePair("login_hint", "forwarded as is to the provider"));
 //            formParameters.add(new BasicNameValuePair("id_token_hint", "forwarded as is to the provider"));
-//            formParameters.add(new BasicNameValuePair("signed_response_alg", "if configured (RS256) your clients receives a JWT (signed by loginbuddy-sidecar) as response instead of a JSON document"));
+//            formParameters.add(new BasicNameValuePair("signed_response_alg", "if set to 'RS256' your client receives a JWT (signed by loginbuddy-sidecar) as response instead of a JSON document"));
 //            formParameters.add(new BasicNameValuePair("obfuscate_token", "the providers access_token and refresh_token will be obfuscated before returned to your application"));
 
 //            HttpPost initAuthRequest = new HttpPost(String.format("https://loginbuddy-sidecar:444/sidecar/initialize"));

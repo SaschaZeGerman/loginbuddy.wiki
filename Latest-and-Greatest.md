@@ -5,6 +5,14 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## June 2021
+
+### feature/runtimeMgmt
+
+- First introduction of a runtime management API
+- Use these APIs to change Loginbuddys runtime behaviour
+- More info at **[Protocols and APIs](Protocols-and-APIs)** 
+
 ## May 2021
 
 ### feature/remoteCache

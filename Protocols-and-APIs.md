@@ -258,7 +258,7 @@ scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/config
 **Notes**:
 - 'authorization': body parameters 'client_id' and 'client_secret' may be used *instead* of the authorization header
 - 'scope' (required) is a space-separated list of values. Valid values are listed further down
-- 'resource' (required) identifies the resources for which this token is meant
+- 'resource' (required) identifies the resources for which this token is meant for
 - 'grant_type' (required) must be 'client_credentials'
 - 'nonce' (optional) is a unique value which will be included in the issued access_token
 
@@ -290,11 +290,12 @@ The access_token contains these claims:
 }
 ```
 
-When requesting the access_token for management purposes these resources may be requested:
+When requesting the access_token for management purposes one of these resources may be referenced:
 
 |Resource|Usage  |Comment|
 |------------------|-------|-------|
 | /management/configuration | the resource to manage configurations |the resource must be specified in the discovery document|
+| /management/runtime | the resource to manage runtime behaviour |the resource must be specified in the discovery document|
 
 ### /management/configuration/{type}/{selector}
 
@@ -309,7 +310,7 @@ Legend:
 |URL path parameter|Usage  |Comment|
 |------------------|-------|-------|
 |type              | X     |indicates the type of configuration. Valid values are: clients, providers, discovery, properties|
-|selector          | X     |required to retrieve a client or provider. Either a 'client_id' or a 'provider. Not required for 'discovery' or 'properties'|
+|selector          | X     |required to retrieve a client or provider. Either a 'client_id' or a 'provider'. 'all' to retrieve the complete list wit GET. Not required for 'discovery' or 'properties'|
 
 Examples:
 - `GET /management/configuration/{type}/{client_id}`
@@ -327,6 +328,47 @@ For this method no {selector} is required. It allows a client to replace and upd
 
 **NOTE:** Loginbuddy does not support POST out of the box. To enable it, a custom configuration loader is required. This loader can be specified as **loginbuddy.property**. To help 
 develop a custom loader the module *net.loginbuddy.test* includes an example. This example is also used when running api tests.
+
+#### Updating data using PUT
+
+Similar to POST but no configuration will be replaced rather than updated. This may be used to add clients or providers.
+
+### /management/runtime/{type}/{selector}
+
+The access_token must be granted for the required scope and for the resource */management/runtime*.
+
+#### Updating runtime data using GET
+
+Legend:
+- X: required
+- O: optional
+
+|URL path parameter|Usage  |Comment|
+|------------------|-------|-------|
+|type              | X     |indicates the type of runtime entity|
+|selector          | X     |indicates the value for the given type|
+
+Supported types, selectors and action. 'action' is required and attached as query parameter '?action=...':
+
+|Type|Selector|Action|Comment|
+|----|--------|------|-------|
+|cache|providers|flush|Once Loginbuddy has loaded providers it won't load them again. Therefore, reloading provider configurations when using a custom loader has no effect. Use this action to flush the cache|
+
+**NOTE:** If Loginbuddy has registered itself using the Dynamic Registration protocol, it will re-register itself once the cache got flushed and a client requires a dynamic registration! 
+
+Examples:
+
+- `GET /management/runtime/cache/providers?action=flush`
+  - the next time a client sends an authorization request the provider configuration will be reloaded
+  - there may be scenarios where clients/ users have to restart an authorization flow
+  
+The response includes the number of flushed providers or -1 if the number could not be calculated. For error cases status=400 with an error message is returned.
+
+Examples:
+
+- `200 {"cache": {"providers_flushed":-1}}`
+- `200 {"cache": {"providers_flushed":3}}`
+- `400 {"invalid_request": "given selector is not supported"}`
 
 ### Loginbuddy scopes
 
@@ -348,6 +390,9 @@ These first scopes were created to support the configuration endpoints and there
 |management.configuration.write.providers|access to write-only providers configuration APIs||
 |management.configuration.write.properties|access to write-only properties configuration APIs||
 |management.configuration.write.discovery|access to write-only discovery configuration APIs||
+|management.runtime|access to runtime management APIs||
+|management.runtime.read|access to read-only runtime management APIs||
+|management.runtime.write|access to write-only runtime management APIs||
 
 Examples:
 

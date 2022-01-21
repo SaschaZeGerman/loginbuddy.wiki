@@ -172,12 +172,15 @@ The overview below displays the JSON configuration keys within the section **cli
 | providers                | O        | An array of providers. If specified, this client is only able to use providers listed here. Reference the values of 'provider' within the 'providers' section in this file|
 | accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
 | signed_response_alg      | O        | If set to 'RS256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
+| resign                   | O        | An array of OpenID Connect provider issued token that should be resigned by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
 
 **Tip**: determine the value for *client_type*:
 - **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
 - **client_type=public:** use this for any client that is as open as a book, i.e.: SPA, mobile apps, or other types of JavaScript clients
 
 **Note**: the value of **signed_response_alg** is currently ignored. If it is configured Loginbuddy will use RS256.
+
+**resign**: this is useful if your client expects any type of JWT (currently id_token) to be signed by Loginbuddy since Loginbuddy is the 'resource provider' for it. However, the clients JWT signature validation may fail since the OpenID Provider is the issuer (iss == provider but not iss == loginbuddy). Use this configuration to avoid those issues. The original JWT is made available as 'id_token_provider' 
 
 ## 3. Permissions
 

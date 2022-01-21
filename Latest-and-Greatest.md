@@ -5,6 +5,23 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## September 2021
+
+### feature/issueOnBehalfOf
+
+- enable Loginbuddy to resign the id_token content that was received by a given provider
+- Loginbuddy adds the value 'on_behalf_of' to the content and the value 'id_token_provider' to the token exchange response which contains the original id_token as received by the provider
+- this configuration is available per client
+
+### bug/userinfo
+
+- userinfo was not able to handle 'Authorization: Bearer ... ' and 'access_token=...'
+- either or can now be used
+
+### bug/customLoader
+
+- the customer loader code interpreted **null** as a string and logged an error even though no custom loader was used
+
 ## June 2021
 
 ### feature/runtimeMgmt

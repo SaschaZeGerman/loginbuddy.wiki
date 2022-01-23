@@ -19,7 +19,7 @@ However, I used this opportunity to change the images tagging structure. Other t
 - move from javax.servlet to jakarta.servlet
 - tagged current master as *jdk8*
 - tagged images as **saschazegerman/loginbuddy:jdk8**
-- changes docker images tags from <loginbuddy>:<tag-module> to <loginbuddy-module:tag>
+- changes docker images tags from \<loginbuddy\>:\<tag-module\> to \<loginbuddy-module:tag\>
   - e.g.: before: **saschazegerman/loginbuddy:latest-sidecar**, now: **saschazegerman/loginbuddy-sidecar:latest**
   - this results of loginbuddy images being deployed to their own repositories but it somehow feels to be better this way
 - executed build and launch on Apple M1

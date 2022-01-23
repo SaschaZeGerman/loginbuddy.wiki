@@ -351,7 +351,7 @@ Add socket permissions in the permissions file:
 
 Other permissions are pre-configured and enabled automatically when Hazelcast is enabled.
 
-**Note**: The demo setup cannot be deployed with Hazelcast! That would require circular maven dependencies!
+**Note**: The demo setup cannot be deployed with Hazelcast! That would require circular maven dependencies! However, the test setup may be used to evaluate this feature. 
 
 ## Loginbuddy properties
 

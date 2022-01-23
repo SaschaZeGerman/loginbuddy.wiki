@@ -5,6 +5,28 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
 
+## January 2022
+
+### Upgrading Loginbuddy
+
+This version has no feature changes but necessary code changes to accommodate requirements for using upgraded libraries.
+
+However, I used this opportunity to change the images tagging structure. Other than that, everything should work as before.
+
+- upgrade to jdk11
+- upgrade to tomcat:jdk11
+- upgrade of maven dependencies
+- move from javax.servlet to jakarta.servlet
+- tagged current master as *jdk8*
+- tagged images as **saschazegerman/loginbuddy:jdk8**
+- changes docker images tags from <loginbuddy>:<tag-module> to <loginbuddy-module:tag>
+  - e.g.: before: **saschazegerman/loginbuddy:latest-sidecar**, now: **saschazegerman/loginbuddy-sidecar:latest**
+  - this results of loginbuddy images being deployed to their own repositories but it somehow feels to be better this way
+- executed build and launch on Apple M1
+  - may require an upgrade to latest Docker Desktop
+
+To keep on using the current, jdk8 version, please see **[Breaking Changes](Breaking-Changes)**
+
 ## June 2021
 
 ### feature/runtimeMgmt

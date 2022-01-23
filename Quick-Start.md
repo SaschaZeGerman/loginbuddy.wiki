@@ -15,7 +15,7 @@ The demosetup includes a democlient and a demoserver. To get it up and running d
         version: '3.4'
         services:
           loginbuddy-demosetup:
-            image: saschazegerman/loginbuddy:latest-demo
+            image: saschazegerman/loginbuddy-demo:latest
             restart: always
             ports:
               - "80:80"
@@ -23,7 +23,7 @@ The demosetup includes a democlient and a demoserver. To get it up and running d
             environment:
               - "SUPPORT_OIDCDR=true"
           loginbuddy-oidcdr:
-            image: saschazegerman/loginbuddy:latest-oidcdr
+            image: saschazegerman/loginbuddy-oidcdr:latest
             restart: always
 
 - in a terminal, cd into the directory where you have created the docker-compose.yml file and run this command:

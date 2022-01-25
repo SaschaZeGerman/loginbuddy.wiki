@@ -3,6 +3,27 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## January 2022
+
+### Upgrading Loginbuddy
+
+If you want to use the **latest** images that now use jdk11 please update your existing docker tag names like this:
+
+|from|to|
+|----|---|
+|saschazegerman/loginbuddy:latest-demo|saschazegerman/loginbuddy-demo:latest|
+|saschazegerman/loginbuddy:latest-sidecar|saschazegerman/loginbuddy-sidecar:latest|
+|saschazegerman/loginbuddy:latest-oidcdr|saschazegerman/loginbuddy-oidcdr:latest|
+
+To keep on working with jdk8 versions use these images: 
+
+- saschazegerman/loginbuddy:jdk8
+- saschazegerman/loginbuddy:jdk8-demo
+- saschazegerman/loginbuddy:jdk8-sidecar
+- saschazegerman/loginbuddy:jdk8-oidcdr
+
+**Note:** There are no feature updates so there is no change in behaviour!
+
 ## May 2020
 
 ### feature/sidecar-optional-ssl

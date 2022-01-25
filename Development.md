@@ -7,18 +7,18 @@ There is no development required for using Loginbuddy. Clients and providers can
 
 ## How it's implemented
 
-Loginbuddy is a java web application running in apache tomcat. The Docker image is based on tomcat:alpine. The Dockerfile shows all details.
+Loginbuddy is a java web application running in apache tomcat. The Docker image is based on tomcat:jdk11-openjdk. The Dockerfile shows all details.
 
 It uses no database, only an internal cache. It runs with a security manager. All default tomcat applications are removed, only Loginbuddy is installed.
 
-**NOTE: This is a *Spring* free implementation! If your are looking for a Spring project, please search somewhere else! Loginbuddy 
+**NOTE: This is a *Spring* free implementation! If you are looking for a Spring project, please search somewhere else! Loginbuddy 
 is handcrafted, for the good and the bad!**
 
 ## Getting started with Loginbuddy development
 
 To build Loginbuddy you need these tools:
 
-- java jdk8
+- java jdk11
 - maven
 - docker
 - docker-compose
@@ -33,11 +33,11 @@ I have only used Loginbuddy on a MacBook, if you run it on Windows, some instruc
 * Preparation
 	* Clone the Loginbuddy repo:  `git clone https://github.com/SaschaZeGerman/loginbuddy.git` 
 	* Modify your hosts file, add **127.0.0.1 loginbuddy-sidecar loginbuddy-oidcdr local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net soapui.loginbuddy.net**
-	* For MacBooks this would be done at `sudo /etc/hosts`
+	* For MacBooks this would be done at `sudo vi /etc/hosts`
 * Run `make initialize_dev`
     * This will create a private key for development purposes
 * Run `make build_all`
-	* This will compile all sources and build new versions of Loginbuddy images
+	* This will compile all sources and build new versions of Loginbuddy docker images
 * Run `docker-compose -f docker-compose-demosetup.yml up`
 	* This will launch the demo setup including Loginbuddy, the demo client and demo OpenID Provider
 	* This will use ports 80 (http), 443 (https), 8000 (remote debugging), 9010 and 9011 (JMX)
@@ -53,7 +53,7 @@ I have only used Loginbuddy on a MacBook, if you run it on Windows, some instruc
 
 ### Loginbuddy configuration
 
-Loginbuddy requires four different configuration files. The json files are loaded via tomcat context, specified in *server.xml*.
+Loginbuddy requires four different configuration files. The files are loaded via tomcat context, specified in *server.xml*.
 
 The permissions file is copied to tomcat during container build time.
 

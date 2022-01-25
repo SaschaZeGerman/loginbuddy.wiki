@@ -172,15 +172,23 @@ The overview below displays the JSON configuration keys within the section **cli
 | providers                | O        | An array of providers. If specified, this client is only able to use providers listed here. Reference the values of 'provider' within the 'providers' section in this file|
 | accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
 | signed_response_alg      | O        | If set to 'RS256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
-| resign                   | O        | An array of OpenID Connect provider issued token that should be resigned by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
+| on_behalf_of             | O        | An array of OpenID Connect provider issued token types that should be re-signed by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
 
 **Tip**: determine the value for *client_type*:
 - **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
 - **client_type=public:** use this for any client that is as open as a book, i.e.: SPA, mobile apps, or other types of JavaScript clients
 
-**Note**: the value of **signed_response_alg** is currently ignored. If it is configured Loginbuddy will use RS256.
-
-**resign**: this is useful if your client expects any type of JWT (currently id_token) to be signed by Loginbuddy since Loginbuddy is the 'resource provider' for it. However, the clients JWT signature validation may fail since the OpenID Provider is the issuer (iss == provider but not iss == loginbuddy). Use this configuration to avoid those issues. The original JWT is made available as 'id_token_provider' 
+**Notes**: 
+- **signed_response_alg**
+  - no matter what value is configured, it will (currently) be ignored and Loginbuddy will use RS256
+- **on_behalf_of**:
+  - this is useful if your client expects any JWT (currently id_token) to be signed by Loginbuddy since Loginbuddy is the 'issuing authorization server' for it
+  - however, the clients JWT signature validation may fail since the OpenID Provider is the issuer (iss == provider) but not Loginbuddy
+  - use this configuration to avoid those issues
+  - the content of the re-signed id_token contains this object (*nonce* is always included even if the client did not provide one, Loginbuddy generates that):
+  ```json
+  {"on_behalf_of": {"iss":"original_issuer", "aud": "original_aud (the configured client_id to be used against that provider)", "nonce":  "nonce"}}
+  ``` 
 
 ## 3. Permissions
 
@@ -354,7 +362,7 @@ Add socket permissions in the permissions file:
 
 Other permissions are pre-configured and enabled automatically when Hazelcast is enabled.
 
-**Note**: The demo setup cannot be deployed with Hazelcast! That would require circular maven dependencies!
+**Note**: The demo setup cannot be deployed with Hazelcast! That would require circular maven dependencies! However, the test setup may be used to evaluate this feature. 
 
 ## Loginbuddy properties
 
@@ -369,6 +377,7 @@ and has explanatory comments with it.
   - with provider restrictions
 - confidential client
   - without provider restrictions
+  - on_behalf_of to have Loginbuddy re-sign the issued id_token
 - provider without support for OpenID Connect Discovery 
 - provider with support for OpenID Connect Discovery
 - provider with mappings
@@ -388,7 +397,8 @@ and has explanatory comments with it.
                     "client_uri": "https://democlient.loginbuddy.net",
                     "redirect_uri": "https://democlient.loginbuddy.net/callback",
                     "accept_dynamic_providers": true,
-                    "signed_response_alg": "RS256"
+                    "signed_response_alg": "RS256",
+                    "on_behalf_of":["id_token"]
                 }
             ],
             "providers": [{
@@ -496,7 +506,7 @@ Loginbuddy will now pick-up that image the next it launches.
     "scope": "provider-granted-scope",
     "expires_in": 3600,
     "token_type": "Bearer",
-    "id_token": "provider-id-token",
+    "id_token": "provider-id-token",  // signed by Loginbuddy if 'on_behalf_of' was configured
     "details_provider": {
         "id_token_payload": {
             "all-claims": "content-of-validated-id-token"  // empty if no id_token was issued or if the validation failed

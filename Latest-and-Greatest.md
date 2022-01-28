@@ -7,6 +7,12 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## January 2022
 
+### feature/http
+
+- Some browsers do not accept self-signed certificates with SSL. This update allows to run the demosetup with http instead of https
+- This is only valid for the demosetup, not Loginbuddy in general
+- See the **[Quick Start - Using http](Quick-Start)** for details
+
 ### feature/onbehalfof
 
 - Some clients may get validation errors if Loginbuddy is configured as provider but id_token are issued by different providers as selected by a user

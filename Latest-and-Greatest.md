@@ -3,7 +3,7 @@
 This is a list of added features over time. The newest ones are at the top!
 
 **Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
-However, this page notes what these changes are and the document *Breaking Changes* gives advise on how to merge code/ configurations!
+However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
 ## January 2022
 

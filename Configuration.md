@@ -171,8 +171,8 @@ The overview below displays the JSON configuration keys within the section **cli
 | client_secret            | O        | MUST be specified for **client_type=confidential**|
 | providers                | O        | An array of providers. If specified, this client is only able to use providers listed here. Reference the values of 'provider' within the 'providers' section in this file|
 | accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
-| signed_response_alg      | O        | If set to 'RS256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
-| on_behalf_of             | O        | An array of OpenID Connect provider issued token types that should be re-signed by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
+| signed_response_alg      | O        | If set to 'RS256' or 'ES256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
+| on_behalf_of             | O        | An array of OpenID Connect provider issued token types (and desired signing algorithms) that should be re-signed by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
 
 **Tip**: determine the value for *client_type*:
 - **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
@@ -180,11 +180,12 @@ The overview below displays the JSON configuration keys within the section **cli
 
 **Notes**: 
 - **signed_response_alg**
-  - no matter what value is configured, it will (currently) be ignored and Loginbuddy will use RS256
+  - if an unsupported algorithm was configured, Loginbuddy defaults to RS256
 - **on_behalf_of**:
   - this is useful if your client expects any JWT (currently id_token) to be signed by Loginbuddy since Loginbuddy is the 'issuing authorization server' for it
   - however, the clients JWT signature validation may fail since the OpenID Provider is the issuer (iss == provider) but not Loginbuddy
   - use this configuration to avoid those issues
+    - configuration: `"on_behalf_of": [{"token_type": "id_token"]` or `"on_behalf_of": [{"token_type": "id_token", "alg": "RS256"]`  // ES256 is also supported
   - the content of the re-signed id_token contains this object (*nonce* is always included even if the client did not provide one, Loginbuddy generates that):
   ```json
   {"on_behalf_of": {"iss":"original_issuer", "aud": "original_aud (the configured client_id to be used against that provider)", "nonce":  "nonce"}}
@@ -264,7 +265,7 @@ The file is called *discovery.json*. If you are using the demo setup this is at 
 | subject_types_supported  | ---        | Loginbuddy does not manage users therefore this is not relevant|
 | jwks_uri                 | O        | An endpoint is provided at {issuer}/jwks_uri and returns the active public JSON Web Keys|
 | userinfo_endpoint        | O          | MUST be {issuer}/userinfo. Loginbuddy will proxy a request to the provider that issued the given access_token. NOTE: only within 60s after the access_token was given by the provider|
-| signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 is the only supported value|
+| signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 and ES256 are supported|
 | pushed_authorization_request_endpoint | O | MUST be {issuer}/pauthorize. The endpoint that supports oauth pushed authorization requests |
 | management | O | This is a JSON object and contains endpoints to manage Loginbuddy. If not specified, the management APIs are not accessible. See more details in *[Protocols and APIs](./Protocols-and-APIs)*|
 
@@ -398,7 +399,7 @@ and has explanatory comments with it.
                     "redirect_uri": "https://democlient.loginbuddy.net/callback",
                     "accept_dynamic_providers": true,
                     "signed_response_alg": "RS256",
-                    "on_behalf_of":["id_token"]
+                    "on_behalf_of":[{"token_type": "id_token"}]
                 }
             ],
             "providers": [{
@@ -466,7 +467,7 @@ and has explanatory comments with it.
           "token_endpoint": "https://{your-domain}/token",
           "service_documentation": "https://github.com/SaschaZeGerman/loginbuddy",
           "code_challenge_methods_supported": ["S256"],
-          "signing_alg_values_supported": ["RS256"],
+          "signing_alg_values_supported": ["RS256", "ES256"],
           "pushed_authorization_request_endpoint": "https://{your-domain}/pauthorize"
         }
 

@@ -7,6 +7,18 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## January 2022
 
+### feature/jwt-update
+
+- Loginbuddy can now validate JWT issued with ES256
+- Loginbuddy can now issue JWT using ES256; the JWKS endpoint contains two public JWK (RSA256, ES256)
+- the client configuration **signed_response_alg** can now be set to **ES256**
+- the re-signing key **on_behalf_of** of the client configuration can now be configured to choose the desired algorithm
+  - if you have used **on_behalf_of** please visit: **[Breaking Changes](Breaking-Changes)**
+
+#### bug/obfuscate-sidecar
+
+- the sidecar module did not respect the parameter *obfuscate_token* which is now fixed
+
 ### feature/http
 
 - Some browsers do not accept self-signed certificates with SSL. This update allows to run the demosetup with http instead of https

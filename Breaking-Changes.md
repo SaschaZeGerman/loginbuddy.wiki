@@ -5,6 +5,21 @@ of what these changes are and advises on how to adopt these changes. The headlin
 
 ## January 2022
 
+### feature/jwt-update
+
+#### on_behalf_of
+
+The newly introduced client configuration key **on_behlaf_of** got extended. It is now array of objects and for each the signing algorithm can be configured. 
+
+If this was used as part of a client configuration, please update it as such:
+
+- **before:** `"on_behalf_of": ["id_token"]`
+- **after:** `"on_behalf_of": [{"token_type": "id_token"]` or `"on_behalf_of": [{"token_type": "id_token", "alg": "RS256"]` // ES256 may be used, defaults to RS256
+
+#### removal of methods
+
+The class **net.loginbuddy.common/util.Jwt.java** lost deprecated methods and does not support HS256 based anymore.   
+
 ### Upgrading Loginbuddy
 
 If you want to use the **latest** images that now use jdk11 please update your existing docker tag names like this:

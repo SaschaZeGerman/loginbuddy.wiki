@@ -151,7 +151,7 @@ Loginbuddy exposes this endpoint to forward requests to the OpenID Provider that
 This endpoint can be used with *GET* or *POST*.
 
 Loginbuddy exposes public keys used to validate signed responses or access_token that were issued for management tasks
-  - a signed response is returned for clients that were configured with **"signed_response_alg": "RS256"** in **config.json** 
+  - a signed response is returned for clients that were configured with **signed_response_alg** in **config.json** 
 
 ## Endpoints (outbound, Loginbuddy to OpenID Provider)
 

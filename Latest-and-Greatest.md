@@ -21,7 +21,7 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 #### bug/idtoken-null
 
-- if no id_token is issued, loginbuddy and sidecar create a null pointer exception and flows fail
+- if no id_token is issued, Loginbuddy and Loginbuddy-Sidecar create a null pointer exception and flows fail
 - fixed in both modules
 
 ### feature/http

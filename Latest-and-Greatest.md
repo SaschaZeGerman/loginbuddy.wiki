@@ -19,6 +19,11 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 - the sidecar module did not respect the parameter *obfuscate_token* which is now fixed
 
+#### bug/idtoken-null
+
+- if no id_token is issued, loginbuddy and sidecar create a null pointer exception and flows fail
+- fixed in both modules
+
 ### feature/http
 
 - Some browsers do not accept self-signed certificates with SSL. This update allows to run the demosetup with http instead of https

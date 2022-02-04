@@ -30,7 +30,9 @@ If you want to re-launch Loginbuddy often, create a re-usable keypair for develo
 
 - `docker-compose -f docker-compose-demosetup-http.yml up`
 - open a browser at `http://democlient.loginbuddy.net`
-- this allows you to run the demosetup using http only, but the demoed features are fewer 
+- this allows you to run the demosetup using http only, but the demoed features are fewer
+
+**Note:** When using **http**, the **SPA** democlient only simulates the usage of PKCE with fixed values since browsers do not support the creation of a sha256 value with **http**!
 
 ### If you have not cloned the repository
 

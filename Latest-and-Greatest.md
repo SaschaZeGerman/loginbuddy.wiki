@@ -2,8 +2,15 @@
 
 This is a list of added features over time. The newest ones are at the top!
 
-**Note:** in these early stages of Loginbuddy breaking changes are part of the game. The changes may be found in the behaviour or the required configurations. 
+**Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
+
+## February 2022
+
+### feature/demoupdate
+
+- Loginbuddys response is now presented as pretty JSON in the demo web app UI
+- updated **[Quick-Start](Quick-Start)** documentation
 
 ## January 2022
 

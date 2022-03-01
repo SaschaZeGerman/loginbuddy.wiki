@@ -5,65 +5,38 @@ adjustments for Windows machines may be required.
 
 ## Launch the demo setup
 
-The demosetup includes a democlient and a demoserver. Here are the steps: 
+The demosetup includes a democlient and a demoserver. Here are the instructions:
 
-### Prepare ...
+### Prepare
 
-Add this line to your hosts file: **127.0.0.1 local.loginbuddy.net demoserver.loginbuddy.net democlient.loginbuddy.net**
+Clone this project:
+- `git clone https://github.com/SaschaZeGerman/loginbuddy.git`
+- `cd` into `./loginbuddy`
+
+Add this line to your hosts file: `127.0.0.1 local.loginbuddy.net demoserver.loginbuddy.net democlient.loginbuddy.net`
 - for MacBooks this would be done at: `/etc/hosts`
 - for Windows this would be done at: `C:\Windows\System32\drivers\etc\hosts`
 
-### If you have cloned the repository
+### Run docker
 
 If you want to re-launch Loginbuddy often, create a re-usable keypair for development purposes:
-
 - `make initialize_dev`
 
 **Using https:** Open a terminal and run this command from the root of the repository (./loginbuddy):
 
 - `docker-compose -f docker-compose-demosetup.yml up`
 - open a browser at `https://democlient.loginbuddy.net`
-  - you will have to confirm SSL warnings. Loginbuddy produces self-signed certificates on the fly since it only supports HTTPS
-  - if you ran the `make` command from above these warning will only appear the first time
+  - you will have to confirm SSL warnings. Loginbuddy produces self-signed certificates on the fly
+  - if you ran the `make` command from above these warnings will only appear the first time
 
 **Using http:** If your browser does not support self-signed websites, use this:
 
 - `docker-compose -f docker-compose-demosetup-http.yml up`
 - open a browser at `http://democlient.loginbuddy.net`
-- this allows you to run the demosetup using http only, but the demoed features are fewer
+- this allows you to run the demosetup using http only
+  - the feature of **OpenID Connect Dynamic Registration** is not available since Loginbuddy would try to register with an **http://** redirect_uri which is not supported!
 
-**Note:** When using **http**, the **SPA** democlient only simulates the usage of PKCE with fixed values since browsers do not support the creation of a sha256 value with **http**!
-
-### If you have not cloned the repository
-
-- copy the below content into a file that you name **docker-compose.yml**:
-  - be sure to preserve the format, yaml is very picky!
-
-        version: '3.4'
-        services:
-          loginbuddy-demosetup:
-            image: saschazegerman/loginbuddy-demo:latest
-            restart: always
-            ports:
-              - "80:80"
-              - "443:443"
-            environment:
-              - "SUPPORT_OIDCDR=true"
-          loginbuddy-oidcdr:
-            image: saschazegerman/loginbuddy-oidcdr:latest
-            restart: always
-
-- in a terminal, cd into the directory where you have created the docker-compose.yml file and run this command:
-  - `docker-compose up`
-  - this will use ports 80 and 443
-- open a browser:
-  - `https://democlient.loginbuddy.net`
-  - you will have to confirm SSL warnings. Loginbuddy produces self-signed certificates on the fly since it only supports HTTPS
-- once you are done:
-  - `ctrl + c`
-  - `docker-compose own`
-
-**Note:** this option does not support the demosetup with **http**!
+**Note:** When using **http**, the **SPA** democlient simulates the usage of PKCE and uses a fixed code_verifier since browsers do not support the creation of a sha256 value with **http**!
 
 ## The demo flow
 
@@ -75,7 +48,7 @@ When everything went well, you will get to a page that contains a window that di
 
 That is the response your application would get!
 
-If you are not sure what Loginbuddy can do for you, please refer to **Deployment**, **Development** and ***Configuration** in this WIKI.
+If you are not sure what Loginbuddy can do for you, please refer to **Deployment**, **Development** and **Configuration** in this WIKI.
 
 ## Add a new OpenID Provider
 
@@ -110,17 +83,15 @@ You need to update a few files:
   - add the below line (if you have not already done it):
   - **127.0.0.1 local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net**
 - run the following commands at the root of Loginbuddy!
-  - ```mvn clean install```  // this compiles the project
-  - ```make build_all```  // this builds the Loginbuddy containers
-  - ```make docker_run_demo```  // this will launch the demo environment
+  - `make build_all`  // this builds the Loginbuddy containers
+  - `docker-compose -f docker-compose-demosetup.yml up`  // this will launch the demo environment
 - Open a browser at **https://democlient.loginbuddy.net**
 - Click **Demo Client** // two are available, choose one
 - Click **Submit**
-- Select **google** (it has no logo but a default placeholder icon is shown)
+- Select **google**
 - follow the prompts
 
-In the final screen, copy the received content of the text field (if you have chosen *Demo client - Web Application*) and paste it into a JSON capable editor (i.e. https://jsonlint.com). You will 
-see what data was received and created by Loginbuddy. That document would be received by your application!
+In the final screen you will see what data was received and created by Loginbuddy. That document would be available to your application!
 
 When using Loginbuddy, your client application will always get the same response structure, no matter which provider was chosen by your users. This simplifies the development of your client. 
 

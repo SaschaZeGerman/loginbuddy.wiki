@@ -94,11 +94,11 @@ The overview below displays the JSON configuration keys within the section **pro
 | client_id                | X                   | X                      | MUST be obtained from the provider (Loginbuddy uses this to identity itself at the provider)|
 | client_secret            | X                   | X                      | MUST be obtained from the provider. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token) |
 | redirect_uri             | X                   | X                      | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net/callback'. The provider will send responses to this endpoint |
-| response_type            | O                   | O                      | Loginbuddy supports 'code' and 'id_token'. 'code' is recommended and also the default if not configured |
+| response_type            | O                   | O                      | Loginbuddy supports 'code' and 'id_token'. 'code' is recommended and also the default if not or incorrectly configured|
 | scope                    | O                   | O                      | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values) |
 | authorization_endpoint   | ---                 | X                      | Absolute URI of the authorization endpoint |
-| token_endpoint           | ---                 | X                      | Absolute URI of the token endpoint |
-| userinfo_endpoint        | ---                 | O                      | Absolute URI of the userinfo endpoint. If not provided this info if simply not available |
+| token_endpoint           | ---                 | X                      | Absolute URI of the token endpoint and is only required for response_type=code |
+| userinfo_endpoint        | ---                 | O                      | Absolute URI of the userinfo endpoint. If not provided this info is simply not available |
 | jwks_uri                 | ---                 | O                      | Absolute URI of the jwks_uri for id_token (JWT) validations. If not provided id_token are not validated by Loginbuddy |
 | response_mode            | O                   | O                      | This can take on 'query' or 'form_post'. This can be skipped in most cases, however, 'response_mode=form_post' is required for Sign In with Apple |
 | pkce                     | O                   | O                      | Unfortunately, some providers fail requests if PKCE is used but not supported on their side. Set this to **false** to prevent Loginbuddy from using PKCE |
@@ -144,7 +144,7 @@ That's it, the provider is configured! Please find more examples in the demosetu
 - for each provider in config.json that references a template the template values are overwritten with values found in config.json
 - each provider in config.json that does not reference a template is used as configured
 - apply default values (i.e.: scope=openid email profile, pkce=true)
-- if a provider configuration references an unknown template, then it is being ignored. Loginbuddy produces a 'SEVERE' log message 
+- if a provider configuration references an unknown or invalid template an exception is thrown. Loginbuddy also produces a 'SEVERE' log message 
 
 ## 2. Configure Clients in Loginbuddy
 
@@ -166,13 +166,18 @@ The overview below displays the JSON configuration keys within the section **cli
 | ------------------------ |:--------:| --- |
 | client_id                | X        | MUST be unique and identifies the client. The value is a UUID|
 | client_type              | X        | MUST specify if your client is 'public' or 'confidential' (see Tip below)|
-| redirect_uri             | X        | MUST point to your application! Loginbuddy will send responses to that endpoint. This is a [,; ] separated list of values| 
+| redirect_uris            | X        | MUST, an array of redirect_uris! Any of the configured ones may be used during authorization flows| 
 | client_uri               | O        | Currently not in use. It should be the 'homepage' of the client|
 | client_secret            | O        | MUST be specified for **client_type=confidential**|
 | providers                | O        | An array of providers. If specified, this client is only able to use providers listed here. Reference the values of 'provider' within the 'providers' section in this file|
 | accept_dynamic_provider  | O        | If set to 'true' [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html) is supported for this client. Users will be able to provide their own provider *on the fly*|
 | signed_response_alg      | O        | If set to 'RS256' or 'ES256' Loginbuddy will sign its response as JWT and set the response content-type to *application/jwt*. Loginbuddys /jwks API contains the required public key to validate the JWT signature|
 | on_behalf_of             | O        | An array of OpenID Connect provider issued token types (and desired signing algorithms) that should be re-signed by Loginbuddy. Currently supported: 'id_token'. Loginbuddys /jwks API contains the required public key to validate the id_token signature|
+| client_name              | O        | SHOULD be set, it will be displayed to users on the provider selection screen. Default: client_id|
+| tos_uri                  | O        | The link to the terms and conditions of the client. This is displayed on the provider selection page|
+| policy_uri               | O        | The link to the privacy policy of the client. This is displayed on the provider selection page|
+| logo_uri                 | O        | The link to the clients logo. This is displayed on the provider selection page|
+| contacts                 | O        | And array of contacts who may be contacted for any client related concerns. There is no default use of this information|
 
 **Tip**: determine the value for *client_type*:
 - **client_type=confidential:** use this only if your application is a web application or otherwise able to secure the client_secret!
@@ -388,7 +393,7 @@ and has explanatory comments with it.
                     "client_id": "clientIdForTestingPurposes",
                     "client_type": "public",
                     "client_uri": "https://democlient.loginbuddy.net",
-                    "redirect_uri": "https://democlient.loginbuddy.net/callback,https://local.soapui.com/redirect",
+                    "redirect_uris": ["https://democlient.loginbuddy.net/callback","https://local.soapui.com/redirect"],
                     "providers": ["server_loginbuddy", "google"]
                 },
                 {
@@ -396,7 +401,7 @@ and has explanatory comments with it.
                     "client_secret": "myFancyAndSecureClientSecret",
                     "client_type": "confidential",
                     "client_uri": "https://democlient.loginbuddy.net",
-                    "redirect_uri": "https://democlient.loginbuddy.net/callback",
+                    "redirect_uris": ["https://democlient.loginbuddy.net/callback"],
                     "accept_dynamic_providers": true,
                     "signed_response_alg": "RS256",
                     "on_behalf_of":[{"token_type": "id_token"}]

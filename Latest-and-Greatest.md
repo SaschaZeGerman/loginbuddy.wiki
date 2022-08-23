@@ -5,7 +5,21 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
-## March 2022
+## August 2022
+
+### feature/clientconfig
+
+- more fields such as client_name can now be configured per client
+- `redirect_uri` as client configuration value got replaced with `redirect_uris` which is an array rather than a comma seperated string of different values
+  - existing configurations are still supported and do not need to be updated yet
+- Loginbuddy now maintains an extended ObjectMapper class to enable better configuration validations
+  - wherever `new ObjectMapper().readValue(value, Loginbuddy.class)` was used it can be replaced with `new LoginbuddyObjectMapper().readLoginbuddy(value)`
+- confidential clients now require a client secret. This was documented but is now enforced at configuration level and not only during authorization request processing
+  - Please visit: **[Breaking Changes](Breaking-Changes)**
+- provider configurations are now processed on startup, including dynamic registrations
+- the calsses **Providers** and **Clients** now have a *_meta* tag which includes an array of status
+  - if an error during the deserialization occurs it is captured within that list of status
+  - if *.getMeta().getStatus().size() == 0*, then all is good
 
 ### bug/prompt
 

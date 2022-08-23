@@ -3,6 +3,17 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## August 2022
+
+### feature/clientconfig
+
+- confidential clients now need to have a configured client secret within the configuration. The config.json validation will fail otherwise
+  - to fix this, add a client_secret to each configured confidential client in `config.json`
+- if an unknown provider template is referenced, Loginbuddy now throws an exception
+  - this should be ok since the configuration is now completely processed on startup and can be tested easily
+- The class **net.loginbuddy.config.loginbuddy.Providers** now returns *mappings* as *JSONObject* instead of *JsonNode*
+  - this should have little impact
+
 ## January 2022
 
 ### feature/jwt-update

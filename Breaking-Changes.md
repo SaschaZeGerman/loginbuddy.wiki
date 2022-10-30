@@ -3,7 +3,7 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
-## August 2022
+## October 2022
 
 ### feature/clientconfig
 

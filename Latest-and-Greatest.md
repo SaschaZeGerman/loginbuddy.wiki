@@ -21,11 +21,11 @@ However, this page notes what these changes are and the document *Breaking Chang
   - if an error during the deserialization occurs it is captured within that list of status
   - if *.getMeta().getStatus().size() == 0*, then all is good
 
-## August 2022
+## March 2022
 
 ### bug/prompt
 
-- a few request parameters (prompt, id_token_hint, login_hint) were not URLEncoded in teh generated authorizationUrl
+- a few request parameters (prompt, id_token_hint, login_hint) were not URLEncoded in the generated authorizationUrl
 
 ## February 2022
 

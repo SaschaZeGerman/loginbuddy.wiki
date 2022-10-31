@@ -39,7 +39,3 @@ Thank you for looking at Loginbuddy ... and your contributions!
 ## Project status
 
 Please check the project page to find out what is planned for the future and what has been done so far: [projects](https://github.com/SaschaZeGerman/loginbuddy/projects).
-
-## Acknowledgements
-
-The development of Loginbuddy is greatly supported by Jetbrains [IntelliJ IDEA ![alt - IntelliJ IDEA](doc/intellij-logo.png)](https://www.jetbrains.com/?from=loginbuddy)

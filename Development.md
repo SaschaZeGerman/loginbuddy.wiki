@@ -128,9 +128,9 @@ After JConsole launched it may take a moment until data is shown.
 
 ### Testing
 
-Loginbuddy certainly implements JUnit tests. But Loginbuddy also leverages API tests. These are implemented using SOAPUI. To run API tests do the following:
+Loginbuddy certainly implements JUnit tests. But Loginbuddy also leverages API tests. These are implemented using SOAPUI. To run API tests refer to this project:
 
-- Follow instructions in **{loginbuddy}/apitest/README.md**.
+- [loginbuddy-test](https://github.com/SaschaZeGerman/loginbuddy-test)**.
 
 ## Ideas for implementations
 
@@ -150,4 +150,4 @@ Your class will now be used to retrieve and update data!
 
 To test your classes you may run the api test suite. This is done using SOAPUI as documented in the instructions further up for *Testing*.
 
-**TIP:** The module *net.loginbuddy.test* implements a custom loader for testing purposes. Have a look there to see how it works!
+**TIP:** The project *loginbuddy-test* implements a custom loader for testing purposes. Have a look there to see how it works!

@@ -123,14 +123,14 @@ Legend:
 
 **Note:**
 - Instead of using parameters *client_id, client_secret* the values can also be provided as HTTP header:
-  - Authorization Basic base64(client_id:client_secret)
+  - Authorization: Basic base64encoded(client_id:client_secret)
   
 #### Token response
 
 Loginbuddy conveyes the providers token response as-is to the client. However, Loginbuddy adds content:
 
 - *details_provider*: the id_token payload (if the id_token validation was successful), the userinfo payload, the chosen provider  
-- *details_loginbuddy:* specifics about the Loginbuddy instance such as the *issuer*'
+- *details_loginbuddy:* specifics about the Loginbuddy instance such as the *issuer*
 - *details_normalized:* in cases where providers do not provide OpenID Connect compliant claims, a normalized version can be found here
 
 More details on responses can be found in the *Configuration* document.

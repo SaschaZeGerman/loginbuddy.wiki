@@ -9,4 +9,4 @@ The demosetup used to live in this repository but has now (November 2022) been m
 
 - [loginbuddy-samples](https://github.com/SaschaZeGerman/loginbuddy-samples)
 
-On a high level it comes down to a simple *docker-compose up* command.
+On a high level it comes down to a simple *make build_all* and *docker-compose up* command.

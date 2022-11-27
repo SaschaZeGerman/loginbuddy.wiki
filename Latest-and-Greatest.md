@@ -10,7 +10,7 @@ However, this page notes what these changes are and the document *Breaking Chang
 ### refactor/test
 
 - Loginbuddy API tests and all its components are now moved to [loginbuddy-test](https://github.com/SaschaZeGerman/loginbuddy-test), a separate repository
-- For testing instruction, please find the README.md within that repository
+- Loginbuddy samples and all its components are now moved to [loginbuddy-samples](https://github.com/SaschaZeGerman/loginbuddy-samples), a separate repository
 
 ## October 2022
 

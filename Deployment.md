@@ -2,7 +2,7 @@
 
 Loginbuddy is developed as Docker image based on [tomcat:jdk11-openjdk](https://hub.docker.com/_/tomcat). That makes it an image with a very small footprint.
 
-With that Loginbuddy can easily run as standalone OpenID Connect proxy server or as a sidecar container.
+With that, Loginbuddy can easily run as standalone OpenID Connect proxy server or as a sidecar container.
  
 ## Standalone OpenID Connect proxy
  

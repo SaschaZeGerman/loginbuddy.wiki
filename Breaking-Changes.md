@@ -3,6 +3,14 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## November 2022
+
+### refactor/test
+
+- in order to run tests and try out the samples, developers now have to clone and build the appropriate repositories
+- the samples can be launche as they are, but if previous configuration with external OIDC providers have been used, they need to update the redirect_uri values
+- for any instance of Loginbuddy used with 'real' application, nothing changes
+
 ## October 2022
 
 ### feature/clientconfig

@@ -24,28 +24,27 @@ To build Loginbuddy you need these tools:
 - docker-compose
 - make // this is for your convenience. If not available its commands can be run manually
 
-**TIP:** start by adding a provider using the demo setup. It allows you to get familiar with Loginbuddy without the need to code anything immediately! 
+**TIP:** start by adding a provider using the samples project. It allows you to get familiar with Loginbuddy without the need to code anything immediately! 
 
 ### Building and using the development container of Loginbuddy
 
 I have only used Loginbuddy on a MacBook, if you run it on Windows, some instructions may need to be adjusted!
 
 * Preparation
-	* Clone the Loginbuddy repo:  `git clone https://github.com/SaschaZeGerman/loginbuddy.git` 
-	* Modify your hosts file, add **127.0.0.1 loginbuddy-sidecar loginbuddy-oidcdr local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net soapui.loginbuddy.net**
-	* For MacBooks this would be done at `sudo vi /etc/hosts`
-* Run `make initialize_dev`
-    * This will create a private key for development purposes
+  * Clone the Loginbuddy repo:  `git clone https://github.com/SaschaZeGerman/loginbuddy.git` 
+  * Modify your hosts file, add **127.0.0.1 loginbuddy-sidecar loginbuddy-oidcdr local.loginbuddy.net democlient.loginbuddy.net demoserver.loginbuddy.net soapui.loginbuddy.net**
+  * For MacBooks this would be done at `sudo vi /etc/hosts`
+* Run `sh initialize-dev-environment.sh`
+  * This will create a .env file and a private key for development purposes
 * Run `make build_all`
-	* This will compile all sources and build new versions of Loginbuddy docker images
-* Run `docker-compose -f docker-compose-demosetup.yml up`
-	* This will launch the demo setup including Loginbuddy, the demo client and demo OpenID Provider
-	* This will use ports 80 (http), 443 (https), 8000 (remote debugging), 9010 and 9011 (JMX)
-* Open a browser
-	* Go to `https://democlient.loginbuddy.net`
-	* Use one of the demo clients to run through the OAuth flow
-	* If all goes well, no errors are shown, your setup is ready for development. Otherwise, check the logfile!
-* To close Loginbuddy, press *Ctrl+C* in the terminal where you launched Loginbuddy. Then run * `docker-compose -f docker-compose-demosetup.yml down`
+  * This will compile all sources and build new versions of Loginbuddy docker images
+* Run `docker-compose -f docker-compose-dev.yml up`
+  * This will launch Loginbuddy
+  * This will use ports 80 (http), 443 (https), 8000 (remote debugging), 9010 and 9011 (JMX)
+* What to do now
+  * connect to Loginbuddy using a client: `curl -ik https://local.loginbuddy.net/.well-known/openid-configuration`  // returns the discovery document
+  * any client request will fail since Loginbuddy has not been configured yet
+* To stop Loginbuddy, press *Ctrl+C* in the terminal where you launched Loginbuddy. Then run `docker-compose -f docker-compose-dev.yml down`
 
 **Tip**: when building Loginbuddy often, run this command from time to time to remove dangling images:
 
@@ -83,8 +82,8 @@ As a reminder, these are the files:
 
 To find examples, have a look at the demo setup and the docker environment for API tests:
 
-- {loginbuddy}/docker-build/add-ons/demosetup
-- {loginbuddy}/apitest/docker
+- {loginbuddy-test}/docker-build/add-ons/demosetup
+- {loginbuddy-test}/apitest/docker
 
 In general, when using Loginbuddy, you will only care about *config.json* to add a provider and *permissions.policy* to add socket permissions.
 
@@ -100,18 +99,14 @@ If you are using IntelliJ, create a Remote Debug configuration like this:
 - Host: `localhost`
 - Port: `8000`
 
-Here is an image:
-
-[IntelliJ - Debug Configuration - 01:](doc/intellij_remote_debugging.png)
-
 After you have launched the container, click the **Debug** button in IntelliJ's UI. You will now be connected and are able to 
 debug any code found in **net.loginbuddy.service/src/main/**. Repeat this process for other modules. When using other IDEs follow their guide for remote debugging.
 
 **TIP:**
 
-Debugging comes in handy after configuring a new provider which may fail. There a re typical reasons for that:
+Debugging comes in handy after configuring a new provider which may fail. There are typical reasons for that:
 
-- **missing socket permissions**: Loginbuddy connect to the provider the first time in the class `net/loginbuddy/service/client/CallbackHandlerCode.java`
+- **missing socket permissions**: Loginbuddy connects to the provider the first time in the class `net/loginbuddy/service/client/CallbackHandlerCode.java`
   - in that class, search `MsgResponse tokenResponse` (currently near line 64)
   - set a break point at that line and follow the flow
 - **unsupported parameters**: Although providers should ignore unsupported parameters, some fail. For example, when using **PKCE** with LinkedIn an error is returned
@@ -141,8 +136,8 @@ Generally, Loginbuddy does not require implementation updates for just using it.
 Loginbuddy provides a management API to retrieve and update configurations. However, by default updates are not supported. A custom configuration loader is 
 required to activate that feature. Here are the steps:
 
-1. either extend `net.loginbuddy.service.config.loginbuddy.Defaultloader` or implement `net.loginbuddy.service.config.loginbuddy.LoginbuddyLoader`
-2. update `{loginbuddy}/src/main/resources/loginbuddy.properties` and specify your classname as `config.loginbuddy.loader.default`
+1. Either extend `net.loginbuddy.service.config.loginbuddy.Defaultloader` or implement `net.loginbuddy.service.config.loginbuddy.LoginbuddyLoader`
+2. Update `{loginbuddy}/src/main/resources/loginbuddy.properties` and specify your classname as `config.loginbuddy.loader.default`
 3. Build Loginbuddy. If your class is part of the Loginbuddy module *net.loginbuddy.server* your class will be available of out the box. Otherwise add your class to the classpath
 4. When lauching Loginbuddy find this message in the logs: `Custom LoginbuddyLoader was successfully initiated! Class: '{your-classname}`. If loading the class failed an error gets logged.
 

@@ -5,6 +5,14 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## December 2022
+
+### feature/importSelfSigned
+
+- Loginbuddy now has the environment variable *SSL_TRUSTED_SERVER* which takes a comma separated list of server:port names
+- Loginbuddy attempts to connects to those servers and adds their SSL Certs as trusted certificates
+- This is useful during development cycles
+
 ## November 2022
 
 ### refactor/test

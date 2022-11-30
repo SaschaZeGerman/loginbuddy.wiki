@@ -110,3 +110,16 @@ In order to enable this scenario three steps are required:
   - for Loginbuddy Sidecar the web application needs to include the parameter **...&accept_dynamic_provider=true&...**
 
 **NOTE:** OpenID provider that use a self-signed TLS certificate are currently not supported!  
+
+## Docker Compose Environment Variables
+
+Loginbuddy can be configured via environment variables. This is the comprehensive list:
+
+|Variable| Default              | Usage                                                                                                                                                                         | Comment                                                                                                                                                               |
+|--------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|SSL_PWD | generated            | The SSL_PWD of the keystore that is used by Loginbuddy                                                                                                                        | This is generated if the development environment is configured. If not set, Loginbuddy generates a keypair and a SSL_PWD which lives as long as Loginbuddy is running |
+|SSL_PORT| 443                  | The SSL port used by Loginbuddy                                                                                                                                               ||
+|SUPPORT_OIDCDR| false                | When set to true, Loginbuddy supports OpenID Connect Dynamic Registration requests and registers itself with OpenID Authoritzation servers                                    | This requires the container loginbuddy-oidcdr to be available. In addition, each enabled client configuration needs to set accept_dynamic_provider=true               |
+|SSL_TRUSTED_SERVER| none                 | Takes a comma separated list of server:port values. Loginbuddy connects via SSL and imports the servers SSL certificate as trusted cert                                       | Should be used during development only                                                                                                                                |
+|HOSTNAME_LOGINBUDDY| local.loginbuddy.net | Loginbuddys hostname                                                                                                                                                          | Used when a key pair is generated for SSL connections                                                                                                                 |
+|HAZELCAST| none                 | Takes a comma separated list of server:port values. When configured, Loginbuddy connects to those Hazelcast servers and uses them instead of its internal cache/session store | Useful if cache/session data should be handled outside of Loginbuddy. Defaults to the internal session/cache store if the connections fails                           |

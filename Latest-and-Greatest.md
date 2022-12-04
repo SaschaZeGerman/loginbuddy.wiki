@@ -9,9 +9,10 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ### feature/importSelfSigned
 
-- Loginbuddy now has the environment variable *SSL_TRUSTED_SERVER* which takes a comma separated list of server:port names
-- Loginbuddy attempts to connects to those servers and adds their SSL Certs as trusted certificates
-- This is useful during development cycles
+- Loginbuddy now has the environment variable *SSL_TRUSTED_SERVER* which takes a comma separated list of *server:port* values
+- Loginbuddy attempts to connect to those servers and add their SSL Certs as trusted certificates
+- This is useful during development cycles since Loginbuddy does not communicate with those servers otherwise
+- See **[Deployment](Deployment) for more details
 
 ## November 2022
 

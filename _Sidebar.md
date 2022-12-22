@@ -1,5 +1,5 @@
 # Overview
-### [Quick start](./wiki/Quick-start)	 
+### [Quick start](Quick-start)	 
 ### [Latest and Greatest](Latest-and-Greatest)	 
 ### [Configuration](Configuration)	 
 ### [Deployment](Deployment)	 

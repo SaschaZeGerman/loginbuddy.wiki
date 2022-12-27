@@ -10,7 +10,7 @@ However, this page notes what these changes are and the document *Breaking Chang
 ### No java and maven required to build Loginbuddy
 
 - Loginbuddy now has an option to be built without having to install java and / or maven
-- Simply run `make build_all_non_dev` and it will create a docker image that include java and maven
+- Simply run `make build_all_non_dev` and it will create a docker image that includes java and maven
 - This is useful for someone who wants to build it once or twice but does not want to go through the hassle of installing the correct java version (11) and maven
 
 ### feature/importSelfSigned

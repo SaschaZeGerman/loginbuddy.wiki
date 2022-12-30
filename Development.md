@@ -146,13 +146,3 @@ Your class will now be used to retrieve and update data!
 To test your classes you may run the api test suite. This is done using SOAPUI as documented in the instructions further up for *Testing*.
 
 **TIP:** The project *loginbuddy-test* implements a custom loader for testing purposes. Have a look there to see how it works!
-
-## Validating messages exchanged via *loginbuddy-oidcdr*
-
-Since that container is not running in security mode, it may connect to any unknown OpenID provider. Therefore, any received messages could potentially be harmful.
-
-In order to address that, you may implement validations for responses. There are no-op implementations here that may be extended:
-
-- `net.loginbuddy.oidcdr/src/main/java/net/loginbuddy/oidcdr/oidc/validation`
-
-You will find an interface and also implementations of verifiers that are used in classes in the above package.

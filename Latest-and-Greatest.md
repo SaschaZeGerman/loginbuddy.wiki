@@ -13,6 +13,7 @@ However, this page notes what these changes are and the document *Breaking Chang
   - more info at [Configuration - Logging](https://github.com/SaschaZeGerman/loginbuddy/wiki/Configuration)
 - moved config files to reflect their location within tomcat
 - updated list of jar to be ignored at startup to remove *TLD* warning
+- Fixed the failing usage of *scope=management* with Loginbuddys management API
 
 ## December 2022
 

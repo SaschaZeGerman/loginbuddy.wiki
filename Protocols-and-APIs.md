@@ -222,7 +222,15 @@ All management APIs are OAuth protected and need a valid access_token provided i
 
 `Authorization: Bearer {access_token}`
 
-**NOTE:** The management APIs are only supported if they are exposed via *discovery.json*! See {loginbuddy}/net.loginbuddy.service/src/main/resources/discovery.json.
+**NOTE:** The management APIs are only supported if they are exposed via *discovery.json*:
+
+```
+  ...
+  "management": {
+    "configuration_endpoint": "https://local.loginbuddy.net/management/configuration",
+    "runtime_endpoint": "https://local.loginbuddy.net/management/runtime"
+  }
+```
 
 ### /management/token
 
@@ -258,7 +266,7 @@ scope={loginbuddy-scopes}&resource=https://{domain-loginbuddy}/management/config
 **Notes**:
 - 'authorization': body parameters 'client_id' and 'client_secret' may be used *instead* of the authorization header
 - 'scope' (required) is a space-separated list of values. Valid values are listed further down
-- 'resource' (required) identifies the resources for which this token is meant for
+- 'resource' (required) identifies the resource for which this token is meant for
 - 'grant_type' (required) must be 'client_credentials'
 - 'nonce' (optional) is a unique value which will be included in the issued access_token
 
@@ -292,10 +300,10 @@ The access_token contains these claims:
 
 When requesting the access_token for management purposes one of these resources may be referenced:
 
-|Resource|Usage  |Comment|
-|------------------|-------|-------|
-| /management/configuration | the resource to manage configurations |the resource must be specified in the discovery document|
-| /management/runtime | the resource to manage runtime behaviour |the resource must be specified in the discovery document|
+| Resource                       |Usage  | Comment                                                                                        |
+|--------------------------------|-------|------------------------------------------------------------------------------------------------|
+| {iss}/management/configuration | the resource to manage configurations | the resource must be specified in the discovery document. Replace {iss} with the actual value |
+| {iss}/management/runtime       | the resource to manage runtime behaviour | the resource must be specified in the discovery document. Replace {iss} with the actual value |
 
 ### /management/configuration/{type}/{selector}
 

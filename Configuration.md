@@ -543,4 +543,4 @@ Configure the log level at:
 
 - `{loginbuddy}/docker-build/add-ons/server/conf/logging.properties`
 
-Update `.level = INFO` to your desired level and rebuild Loginbuddy (or map that files as a volume) then start Loginbuddy.
+Update `.level = INFO` to your desired level and rebuild Loginbuddy (or map that file as a volume) then start Loginbuddy.

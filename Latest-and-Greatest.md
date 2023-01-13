@@ -5,6 +5,16 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## January 2023
+
+### maintenance
+
+- no more file based loggers (only console output), only console (except access_logger)
+  - more info at [Configuration - Logging](https://github.com/SaschaZeGerman/loginbuddy/wiki/Configuration)
+- moved config files to reflect their location within tomcat
+- updated list of jar to be ignored at startup to remove *TLD* warning
+- Fixed the failing usage of *scope=management* with Loginbuddys management API
+
 ## December 2022
 
 ### No java and maven required to build Loginbuddy

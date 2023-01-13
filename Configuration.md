@@ -532,3 +532,15 @@ and has explanatory comments with it.
     }
 }
 ```
+
+## Logging
+
+Loginbuddy does not log to files, only to the console. The only exception are access_logs that are generated at:
+
+- `/usr/local/tomcat/log/loginbuddy_access_log*.txt`
+
+Configure the log level at:
+
+- `{loginbuddy}/docker-build/add-ons/server/conf/logging.properties`
+
+Update `.level = INFO` to your desired level and rebuild Loginbuddy (or map that file as a volume) then start Loginbuddy.

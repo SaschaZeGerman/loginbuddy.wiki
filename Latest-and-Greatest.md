@@ -7,6 +7,11 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## January 2023
 
+### Health checks
+
+- Loginbuddy now has two health checks: *liveness*, *health*
+- Find more information at [Protocols and APIs](https://github.com/SaschaZeGerman/loginbuddy/wiki/Protocols-and-APIs)
+
 ### maintenance
 
 - no more file based loggers (only console output), only console (except access_logger)

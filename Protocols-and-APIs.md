@@ -408,3 +408,13 @@ Examples:
 - `scope=management.configuration.read`  // a client having granted this scope can execute any configuration read operation
 - `scope=management.configuration.write.clients`  // a client having granted this scope can only execute write operation of clients 
 - `scope=management.configuration.write scope=management.configuration.read`  // a client having granted these scopes can execute any read and write operation 
+
+## Health checks
+
+Loginbuddy supports two APIs to check for its status:
+
+- `GET /status/liveness`
+  - this returns 200, 'OK' as soon as Loginbuddy is able to return a reponse 
+- `GET /status/health`
+  - this returns 200, 'OK' as soon as Loginbuddy is configured and ready to serve requests
+  - this returns 500, 'Unhealthy' until the configuration is complete 

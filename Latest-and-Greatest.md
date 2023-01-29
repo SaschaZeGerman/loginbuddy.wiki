@@ -7,10 +7,16 @@ However, this page notes what these changes are and the document *Breaking Chang
 
 ## January 2023
 
+### feature/cluster
+
+- Loginbuddy can now be used behind a loadbalancer and be configured to use Hazelcast as storage engine
+- See the [Loginbuddy-Samples](https://github.com/SaschaZeGerman/loginbuddy-samples) project for setup instructions
+- The class **net.loginbuddy.common.util.Jwt** has been updated, please see [Breaking Changes](https://github.com/SaschaZeGerman/loginbuddy/wiki/Breaking-Changes)
+
 ### Health checks
 
 - Loginbuddy now has two health checks: *liveness*, *health*
-- Find more information at [Protocols and APIs](https://github.com/SaschaZeGerman/loginbuddy/wiki/Protocols-and-APIs)
+- Find more information at [Protocols and APIs - Health Checks](https://github.com/SaschaZeGerman/loginbuddy/wiki/Protocols-and-APIs)
 
 ### maintenance
 

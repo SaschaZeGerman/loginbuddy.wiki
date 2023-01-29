@@ -414,7 +414,7 @@ Examples:
 Loginbuddy supports two APIs to check for its status:
 
 - `GET /status/liveness`
-  - this returns 200, 'OK' as soon as Loginbuddy is able to return a reponse 
+  - this returns 200, 'OK' as soon as Loginbuddy is able to return a response 
 - `GET /status/health`
   - this returns 200, 'OK' as soon as Loginbuddy is configured and ready to serve requests
-  - this returns 500, 'Unhealthy' until the configuration is complete 
+  - this returns 500, 'Unhealthy' until the configuration is completely loaded and applied 

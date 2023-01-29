@@ -3,6 +3,15 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## January 2023
+
+### feature/cluster
+
+- if you are not coding in Loginbuddy, ignore this note
+- any method that used a String as algorithm in its signature, now uses *JwsAlgorithm* which got introduced and is an enum
+- instead of **RS256** or **ES256** use **JwsAlgorithm.RS256** or **JwsAlgorithm.ES256**
+- wherever a string with an unknown alg value was used, use **JwsAlgorithm.findMatchingAlg(String)** which defaults to **RS256** if an unsupported algorithm is given
+
 ## November 2022
 
 ### refactor/test

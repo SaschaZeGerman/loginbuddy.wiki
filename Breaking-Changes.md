@@ -3,6 +3,14 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## February 2023
+
+### feature/par-outbound
+
+- Loginbuddy now supports inbound PAR in its latest version. This requires to include **request_uri** AND **client_id** when sending a request to /authorize
+- This was not the case in earlier versions of the spec. but is now required
+- to fix this: after receiving the **request_uri** and when redirecting the user to **/authorize**, include **client_id** as well
+
 ## January 2023
 
 ### feature/cluster

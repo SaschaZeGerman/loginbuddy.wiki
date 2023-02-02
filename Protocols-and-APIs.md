@@ -8,12 +8,12 @@ All together, these specifications are referenced:
 - [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
 - [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
 - [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html)
-- [OAuth 2.0 Pushed Authorization Requests](https://tools.ietf.org/html/draft-ietf-oauth-par-01)
+- [OAuth 2.0 Pushed Authorization Requests](https://datatracker.ietf.org/doc/html/rfc9126)
 - [Proof Key for Code Exchange by OAuth Public Clients (PKCE)](https://tools.ietf.org/html/rfc7636)
 
 Loginbuddy also provides internal management APIs. These are explained further down.
 
-Loginbuddy supports OAuth 2.0, authorization_code flow for incoming requests. It uses *response_type=code*  or *response_type=id_token* when communicating with OpenID Connect providers.
+Loginbuddy supports OAuth 2.0, authorization_code flow for incoming requests. It uses *response_type=code* or *response_type=id_token* when communicating with OpenID Connect providers.
 
 The token response that Loginbuddy produces contains the original response of the selected provider. In most cases it should match the specification as found in RFC 6749 (OAuth 2.0). 
 However, Loginbuddy adds more claims that represent one of its benefits. Here is a typical response as produced by an OAuth/ OpenID Connect provider: 
@@ -91,7 +91,7 @@ Legend:
 
 ### /pauthorize
 
-This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests. At this time (March 2020) it is in an early stage but promising RFC draft and therefore being supported.
+This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests.
 The incoming request may be created as for **/authorize** but only with POST as a back-channel request. The response has this structure:
 
 ```
@@ -101,7 +101,7 @@ The incoming request may be created as for **/authorize** but only with POST as 
 }
 ```
 
-The requesting client should use the given **request_uri** to call **GET /authorize?request_uri={given_value}**. The response will be as expected from a default authorization request.
+The requesting client should then use the given **request_uri** and its **client_id** to call **GET /authorize?request_uri={given_value}&client_id={client_id}**. The response will be as expected from a default authorization request.
 
 ### /token
 
@@ -177,6 +177,14 @@ Legend:
 |state         | X     |Generated per authorization request|
 |code_challenge| X     |Generated per authorization request. Can be disabled using 'pkce=false' in **config.json** per provider|
 |code_challenge_method | X |'S256'|
+
+### /pauthorize (pushed authorization endpoint)
+
+Loginbuddy sends a request to the PAR endpoint and authenticates via **client_secret_post**.
+
+After receiving the response it sends a request to the authorization endpoint including the received **request_uri** and its **client_id**.
+
+If the PAR request fails, for whatever reason, Loginbuddy falls back to an *ordinary* authorization code flow.
 
 ### /token
 

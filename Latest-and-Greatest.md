@@ -5,6 +5,17 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## February 2023
+
+### feature/par-outbound
+
+- Added support for PAR outbound requests
+  - if the OpenID Discovery document includes a PAR endpoint, Loginbuddy will use that. It falls back to an *ordinary* code flow if that fails
+- Updated inbound PAR support
+- Loginbuddy now verifies that a provider can only be used if it is configured for the used client
+  - this was always enforced, however, there was an open TODO item in a later step in the flow where it was missing
+- see [Breaking Changes](https://github.com/SaschaZeGerman/loginbuddy/wiki/Breaking-Changes) for required updates
+
 ## January 2023
 
 ### feature/cluster

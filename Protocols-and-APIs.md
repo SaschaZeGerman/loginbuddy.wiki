@@ -89,6 +89,33 @@ Legend:
 |provider| O     |If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one|
 |obfuscate_token | O |If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will set fake values|
 
+### /initialize
+
+If the initial authorization request did not include a preferred provider (parameter *provider*) a page is displayed that allows users to choose a provider.
+This is where users may choose an unknown provider so that Loginbuddy registers dynamically at that provider.
+If the parameter *provider* was given initially, Loginbuddy redirects to this endpoint (302) instead of displaying a HTML form.
+
+In any case, the final response is a redirect (302) to the target provider.
+
+#### User selected a provider:
+
+*POST* /initialize
+
+| Parameter     | Usage | Comment                                                                                                              |
+|---------------|-------|----------------------------------------------------------------------------------------------------------------------|
+| provider      | X     | The name of the provider (form field 'provider')                                                                     |
+| session       | X     | The name of the provider (form field 'session')                                                                      |
+| provider      | O     | Set to 'dynamic_provider' if the user configured an 'issuer'                                                         |
+| issuer        | O     | The issuer which the user want to use                                                                                |
+| discovery_url | O     | Required if an issuer was given whose discovery URL cannot be created with {issuer}/.well-known/openid-configuration |
+
+*Note:* dynamic registrations like this are only supported:
+- if the Loginbuddy client was configured with 'accept_dynamic_provider=true'
+- if Loginbuddys container 'loginbuddy-oidcdr' is running
+- if Loginbuddy was configured with ENV: 'SUPPORT_OIDCDR=true'
+
+For more details see [Configuration](https://github.com/SaschaZeGerman/loginbuddy/wiki/Configuration) and [Deployment](https://github.com/SaschaZeGerman/loginbuddy/wiki/Deployment)
+
 ### /pauthorize
 
 This endpoint can be used with *POST*. It supports OAuth Pushed Authorization Requests.

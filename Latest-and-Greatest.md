@@ -5,6 +5,13 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## August 2023
+
+### bug/xstate
+
+- loginbuddy-sidecar did not include the header **x-state** when users cancelled the authentication/authorization flow
+- the loginbuddy-samples project was updated to fix references to development keystores
+
 ## February 2023
 
 ### feature/par-outbound

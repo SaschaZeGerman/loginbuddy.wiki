@@ -71,9 +71,6 @@ Figure 02 displays this setup
 - web application has to display a page where users can choose their favourite supported OpenID Provider
   - alternatively, if web application wants to support one provider only it can be included in requests to Loginbuddy directly
 
-**TIP:** I manage the web site [oauth.blog](https://oauth.blog). If you select the Login or Sign-Up menu you get to see a list of supported OpenID providers. That page is created by oauth.blog. But,
-as soon as you select an OpenID provider Loginbuddy takes over *behind the scenes*. The final result with user details is based on the response returned to oauth.blog by Loginbuddy. The 'sidecar' deployment is used
-
 ## OpenID Connect Dynamic Registration
 
 Loginbuddy may be configured to support [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html). In this scenario users
@@ -124,3 +121,5 @@ Loginbuddy (standalone and sidecar) can be configured via environment variables.
 | HOSTNAME_LOGINBUDDY | local.loginbuddy.net | Loginbuddys hostname                                                                                                                                                          | Used when a key pair is generated for SSL connections                                                                                                                 |
 | HAZELCAST           | none                 | Takes a comma separated list of server:port values. When configured, Loginbuddy connects to those Hazelcast servers and uses them instead of its internal cache/session store | Useful if cache/session data should be handled outside of Loginbuddy. Defaults to the internal session/cache store if the connections fails                           |
 | STORAGE             | local                | Takes a storage provider which may be used if Loginbuddy is clustered. Currently only HAZELCAST is supported, i.e.: STORAGE=HAZELCAST\[hazelcast1:5701,hazelcast2:5701\]      | This is required if Loginbuddy runs behind a loadbalancer and if there are more than one Loginbuddy nodes                                                             |
+
+**Note:** Clustering is displayed in the samples project. It is not fully documented here, yet.

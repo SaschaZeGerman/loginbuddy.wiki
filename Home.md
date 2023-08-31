@@ -1,17 +1,10 @@
 # Welcome to the Loginbuddy wiki!
 
-Loginbuddy is meant to take on all OAuth and OpenID Connect related tasks that are needed to build and application that leverages social login.
+Loginbuddy is meant to take on all OAuth and OpenID Connect related tasks that are needed to build an application that leverages OpenID Connect based logins (social login).
 
-These pages explain all aspects of Loginbuddy!
+To try out and learn all about Loginbuddy, follow these steps:
 
-If this is your first visit
-- try this website: [https://client.loginbuddy.net](https://client.loginbuddy.net) (if it is down I am testing and trying new stuff)
-- please try out the demosetup as described on the main README page
-- check the **project** page for the current status and for what is planed
-
-If you want to know more right now, please find these pages:
-
-- **Quick Start:** get the demo setup running locally, add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
+- **Quick Start:** get the samples project running locally, add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
 - **Latest and Greatest:** a list of the newest additions
 - **Configuration:** configuration guide for clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy

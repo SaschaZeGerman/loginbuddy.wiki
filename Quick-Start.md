@@ -5,8 +5,10 @@ adjustments for Windows machines may be required.
 
 ## Launch the demo setup
 
-The demosetup used to live in this repository but has now (November 2022) been moved to its own location:
+The sample project lives in its own repository:
 
-- [loginbuddy-samples](https://github.com/SaschaZeGerman/loginbuddy-samples)
+- [https://github.com/SaschaZeGerman/loginbuddy-samples](https://github.com/SaschaZeGerman/loginbuddy-samples)
 
-On a high level it comes down to a simple *make build_all* and *docker-compose up* command.
+On a high level it comes down to running *make build_all* and *docker-compose up* to start the sample.
+
+Please keep in mind that all details about Loginbuddy, including further insights on configurations, are found in this WIKI! 

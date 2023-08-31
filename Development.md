@@ -125,7 +125,7 @@ After JConsole launched it may take a moment until data is shown.
 
 Loginbuddy certainly implements JUnit tests. But Loginbuddy also leverages API tests. These are implemented using SOAPUI. To run API tests refer to this project:
 
-- [loginbuddy-test](https://github.com/SaschaZeGerman/loginbuddy-test)**.
+- [loginbuddy-test](https://github.com/SaschaZeGerman/loginbuddy-test)
 
 ## Ideas for implementations
 
@@ -136,8 +136,8 @@ Generally, Loginbuddy does not require implementation updates for just using it.
 Loginbuddy provides a management API to retrieve and update configurations. However, by default updates are not supported. A custom configuration loader is 
 required to activate that feature. Here are the steps:
 
-1. Either extend `net.loginbuddy.service.config.loginbuddy.Defaultloader` or implement `net.loginbuddy.service.config.loginbuddy.LoginbuddyLoader`
-2. Update `{loginbuddy}/src/main/resources/loginbuddy.properties` and specify your classname as `config.loginbuddy.loader.default`
+1. Either extend `net.loginbuddy.config.loginbuddy.Defaultloader` or implement `net.loginbuddy.config.loginbuddy.LoginbuddyLoader`
+2. Update `{net.loginbuddy.service}/src/main/resources/loginbuddy.properties` and specify your classname as `config.loginbuddy.loader.default`
 3. Build Loginbuddy. If your class is part of the Loginbuddy module *net.loginbuddy.server* your class will be available of out the box. Otherwise add your class to the classpath
 4. When lauching Loginbuddy find this message in the logs: `Custom LoginbuddyLoader was successfully initiated! Class: '{your-classname}`. If loading the class failed an error gets logged.
 

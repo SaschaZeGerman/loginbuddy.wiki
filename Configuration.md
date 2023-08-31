@@ -1,72 +1,23 @@
 # Configuration
 
-Loginbuddy requires four items to be configured:
+Loginbuddy's configuration is file based. Here is an overview:
 
-1. **OpenID Providers:** Providers to which Loginbuddy connects
-2. **Clients:** Clients of Loginbuddy (that would be your web application or single-page app (SPA))
-3. **Permissions:** Provider endpoints you want Loginbuddy to connect to (not required for dynamically registered providers)
-4. **OpenID Connect Discovery:** Loginbuddy itself provides a **/.well-known/openid-configuration** endpoint and needs it for its own configuration
+![alt Loginbuddy configuration files](doc/config_files.png)
+
+**Tip:** I recommend to launch the samples project (see Quick Start) and configure that for evaluation purposes!
 
 All configuration files are located here:
 
-- {loginbuddy}/net.loginbuddy.service/src/main/resources
-- these files are used when building Loginbuddy
+- {loginbuddy}/net.loginbuddy.service/src/main/resources  // standalone setup
+- {loginbuddy}/net.loginbuddy.sidecar/src/main/resources  // sidecar setup
 
-**Note:** Clients and providers are configured within the same file. It is called *config.json* and has this structure:
+**Note:** Clients and providers are configured within the same file, named *config.json*, and has this structure:
 
 ```{ "clients": [], "providers": [] }```
 
 Below we will discuss the *providers* and *clients* section separately. At the end complete examples are shown.
 
-For everything listed you will find examples at the end of this file. It really is not that hard although it may look like it!
-
-Once you got down to item **4** you can try out your configuration by launching Loginbuddy!
-
-I highly recommend that you run and may modify the samples project first (see Quick-Start guide). That way you may be done in just a few minutes!
-
-## Step one: Register Loginbuddy at an OpenID Provider (Loginbuddy as Relying Party (RP))
-
-This is required for outbound connections, as in Loginbuddy connecting to OpenID Providers.
-
-**TIP:** Whatever you do, always use Loginbuddys samples project to get started with any provider you want to support. No need to write a single line of code for your first steps!
-
-Before you can configure anything in this section you need to sign up at providers you want to support. For each provider 
-you need to register Loginbuddy as an OAuth client. There are some values you need to share and others you will receive:
-
-**You have to share with your OpenID Provider**
-
-- **redirect_uri:** use *https://local.loginbuddy.net:8444/callback* if you are using the samples project. Otherwise, provide the value that matches your environment (https://{your-domain}/callback)
-- **client_type:** confidential (most providers categorize this as *web application*)
-- **response_type:** usually not a question, but, if you get to it, opt-in for *response_type=code* and *grant_type=authorization_code*. Sometimes this is also called *three-legged flow*
-- **requested features:** at each provider, find the location where *openid connect* gets enabled!
-- **client authentication methods:** this is even more rarely, but if you are asked how Loginbuddy authenticates itself at the providers token endpoint configure *client_secret_post* 
-  - this setting is called *token_endpoint_auth_methods_supported* in OpenID Connect terms
-
-**You will receive from your OpenID Provider**
-
-- **client_id:** this is the identifier which Loginbuddy uses to identify itself at the provider
-- **client_secret:** since Loginbuddy is a confidential client it will receive a client_secret which it uses when exchanging an authorization_code for a token
-
-If the provider supports OpenID Connect Discovery you will get:
-
-- **OpenID Configuration endpoint:** this endpoint always ends in */.well-known/openid-configuration*
-  - here is the example of googles endpoint: *[https://accounts.google.com/.well-known/openid-configuration]([https://accounts.google.com/.well-known/openid-configuration)*
-
-If OpenID Connect Discovery is not supported you need to find:
-
-- **issuer:** the value the OpenID Provider uses to identify itself
-- **authorization_endpoint:** Loginbuddy uses this to initiate the authorization flow
-- **token_endpoint:** Loginbuddy uses this to exchange an authorization_code for a token response
-- **userinfo_endpoint:** Loginbuddy sends a request here to retrieve user details. If this is not available, well, that info will not be retrieved
-- **scope**: Loginbuddy will use *openid email profile* if none is specified. However, if your provider has custom values they need to be configured
-  - if different types of OAuth scopes are available, choose the ones used for social login 
-- **jwks_uri:** Loginbuddy sends a request here to retrieve JSON Web Keys in order to validate id_token
-  - if this is not available 1.) the provider either does not issue id_token or 2.) Loginbuddy is not able to validate received id_token
-
-This procedure has to be repeated for all providers Loginbuddy should support.
-
-**TIP:** Check the samples project for configuration templates! It may simplify your life ({loginbuddy-samples}/docker-build/add-ons/templates/config.json). If a template exists, 
-you only have to add your client_id and client_secret, other values are pre-configured!
+For everything listed you will find examples in the FAQ document. It really is not that hard, although it may look like it!
 
 ## 1. Configure OpenID Providers in Loginbuddy
 
@@ -119,7 +70,7 @@ Templates may be used as shown in this example (using LinkedIn as a provider):
   - **"template": "linkedin"**  // choose the value that matches the *provider* value in *configTemplates.json*
   - **"client_id": "{your-client_id}"**  // configure the value given by LinkedIn
   - **"client_secret": "{your-client_secret}"**  // configure the value given by LinkedIn
-  - **"redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn}"**  // the redirect_uri that was registered at LinkedIn. To keep things simple during development, register the default value as found in the template (or with :8444 is using the samples project)
+  - **"redirect_uri": "{your-redirect_uri-as-configured-at-LinkedIn}"**  // the redirect_uri that was registered at LinkedIn. To keep things simple during development, register the default value as found in the template (or with :8444 if using the samples project)
 
 The provider configuration now may look as simple as this:
     
@@ -130,16 +81,9 @@ The provider configuration now may look as simple as this:
       "client_secret": "myLinkedInClientid"
     }
 
-That's it, the provider is configured! Please find more examples in the samples project. Overwrite any value of the template in *config.json* (including "redirect_uri: "https://local.loginbuddy.net:8444/callback" if you are using the samples project).
+That's it, the provider is configured!
 
-**NOTE**: Loginbuddy processes templates and configurations in this order:
-
-- load config.json
-- load configTemplate.json
-- for each provider in config.json that references a template the template values are overwritten with values found in config.json
-- each provider in config.json that does not reference a template is used as configured
-- apply default values (i.e.: scope=openid email profile, pkce=true)
-- if a provider configuration references an unknown or invalid template an exception is thrown. Loginbuddy also produces a 'SEVERE' log message 
+Please find more examples in the samples project. Overwrite any value of the template in *config.json* (including *"redirect_uri": "https://local.loginbuddy.net:8444/callback"* if you are using the samples project).
 
 ## 2. Configure Clients in Loginbuddy
 
@@ -197,13 +141,13 @@ This is required for outbound connections, as in Loginbuddy connecting to provid
 
 As previously mentioned, Loginbuddy runs with an enabled security manager. For that reason it will not connect to any endpoint by default.
 
-To enable endpoints, so called *SocketPermissions* must be configured. To keep it simple all other permissions are configured out of the box.
+To enable endpoints, so called *SocketPermissions* must be configured. To keep it simple all other required permissions are configured out of the box.
 
 The file is called *permissions.policy*. If you are using the samples project this is at **./docker-build/add-ons/loginbuddy/permissions.policy**.
 
-**Tip**: for your convenience, the samples project has permissions for **google, linkedIn, github and apple** preconfigured. They just need to be uncommented!
+**Tip**: for your convenience, the samples project has permissions for **google, linkedIn, github and apple** pre-configured. They just need to be uncommented!
 
-The file format adheres to the Java policy file format. When Loginbuddy starts up that file is merged to the existing permissions file. There is nothing else you need to do 
+The file format adheres to the Java policy file format. When Loginbuddy starts up that file is merged to the main existing permissions file. There is nothing else you need to do 
 except for specifying target endpoints. 
 
 You should progress as follows:
@@ -230,11 +174,11 @@ The matching permissions.policy file looks like this:
         permission java.net.SocketPermission "www.googleapis.com", "connect,resolve";
     };  
 
-In addition, of course, Loginbuddy will not connect to any endpoint that uses self-signed SSL certificates!
+In addition, of course, by default Loginbuddy will not connect to any endpoint that uses self-signed SSL certificates!
 
 **NOTE:**
 
-Permission templates for all provider templates can be found here: **{loginbuddy}/docker-build/add-ons/templates/permissionsTemplate.policy**
+Permission templates for many providers can be found here: **{loginbuddy}/docker-build/add-ons/templates/permissionsTemplate.policy**
 
 ## 4. OpenID Connect Discovery
 
@@ -278,7 +222,7 @@ This section describes more details and optional configurations.
 ### Provider images
 
 Loginbuddy is generating a simple web site that allows users to select their favourite provider. By default, Loginbuddy will also display a
-matching image if one was provided. To enable the images do the following:
+matching image if one was provided. To use custom images do the following:
 
 - configure a name for your supported provider in *config.json*
   - ... "provider": "server_loginbuddy" ...
@@ -289,10 +233,12 @@ Loginbuddy will now pick-up that image the next time it launches.
 
 ### Mapping of claims
 
-Some providers do not adhere to the OpenID Connect specification when it comes to naming claims. That causes challenges for clients because these now have to match 
-claims to certain values. For example, a provider may use *first_name* instead of *given_name*.
+Some providers do not adhere to the OpenID Connect specification when it comes to naming claims in responses of */userinfo*. 
+That causes challenges for clients because these now have to match claims to certain values. For example, a provider may use *first_name* instead of *given_name*.
 
-This can be compensated with simple mappings. The JSON key **providers[x].mappings** in the file **config.json** can be configured to translate a provider-claim to an OpenID Connect-claim. 
+Loginbuddy can take of that problem with simple mappings.
+
+The JSON key **providers[x].mappings** in the file **config.json** can be configured to translate a provider-claim to an OpenID Connect-claim. 
 
 Loginbuddys response to a client will include an element named *details_normalized* which contains those normalized values. 
 
@@ -303,11 +249,12 @@ Generally, a mapping works like this:
 - set **mappings.key** to **loginbuddyResponse.key.value**, i.e.: set **details_normalized.given_name** to **providerResponse.first_name**
 - selecting a source value is done using json-path plus some special ingredients
 - Loginbuddy processes the JSON path value at runtime like this:
-  - Loginbuddy first assembles its response and applies json-path afterwards to build **details_normalized**. It then attaches that element to the response that is returned to the client
+  - Loginbuddy first assembles its response and applies json-path afterwards to build **details_normalized**
+  - It then attaches **details_normalized** to the response that is returned to the client
   
 **Tip**: if you have tried the samples project look at the final response. All elements except for **details_normalized** may be referenced via json-path to select mapping values!
 
-To get started, here is an example mapping with GitHub. Whatever is shown in the 'value' field references a key in GitHubs userinfo response:
+To get started, here is an example mapping with GitHub. Whatever is shown in the *value* field references a key in GitHubs userinfo response:
 
 ```
 ...
@@ -378,161 +325,7 @@ Other permissions are pre-configured and enabled automatically when Hazelcast is
 ## Loginbuddy properties
 
 Loginbuddy uses a properties file for configurations such as authorization_code lifetimes. If you want to configure it, the file is called **loginbuddy.properties** 
-and has explanatory comments with it.
-
-## Example configurations
-
-### config.json
-
-- public client
-  - with provider restrictions
-- confidential client
-  - without provider restrictions
-  - on_behalf_of to have Loginbuddy re-sign the issued id_token
-- provider without support for OpenID Connect Discovery 
-- provider with support for OpenID Connect Discovery
-- provider with mappings
- 
-        {
-            "clients": [{
-                    "client_id": "clientIdForTestingPurposes",
-                    "client_type": "public",
-                    "client_uri": "https://democlient.loginbuddy.net",
-                    "redirect_uris": ["https://democlient.loginbuddy.net/callback","https://local.soapui.com/redirect"],
-                    "providers": ["server_loginbuddy", "google"]
-                },
-                {
-                    "client_id": "clientIdForTestingPurposesConfidential",
-                    "client_secret": "myFancyAndSecureClientSecret",
-                    "client_type": "confidential",
-                    "client_uri": "https://democlient.loginbuddy.net",
-                    "redirect_uris": ["https://democlient.loginbuddy.net/callback"],
-                    "accept_dynamic_providers": true,
-                    "signed_response_alg": "RS256",
-                    "on_behalf_of":[{"token_type": "id_token"}]
-                }
-            ],
-            "providers": [{
-                    "provider": "server_loginbuddy",
-                    "issuer": "https://demoserver.loginbuddy.net",
-                    "client_id": "loginbuddy_demoId",
-                    "client_secret": "loginbuddy_demoSecret",
-                    "authorization_endpoint": "https://demoserver.loginbuddy.net/authorize",
-                    "token_endpoint": "https://demoserver.loginbuddy.net/token",
-                    "userinfo_endpoint": "https://demoserver.loginbuddy.net/userinfo",
-                    "jwks_uri": "https://demoserver.loginbuddy.net/jwks",
-                    "scope": "openid profile email",
-                    "response_type": "code",
-                    "redirect_uri": "https://local.loginbuddy.net/callback"
-                },
-                {
-                    "provider": "google",
-                    "issuer": "https://accounts.google.com",
-                    "openid_configuration_uri": "https://accounts.google.com/.well-known/openid-configuration",
-                    "client_id": "clientIdFromGoogle",
-                    "client_secret": "clientSecretFromGoogle",
-                    "response_type": "code",
-                    "redirect_uri": "https://local.loginbuddy.net/callback"
-                },
-                {
-                  "provider": "linkedin",
-                  "issuer": "https://www.linkedin.com",
-                  "client_id": "",
-                  "client_secret": "",
-                  "authorization_endpoint": "https://www.linkedin.com/oauth/v2/authorization",
-                  "token_endpoint": "https://www.linkedin.com/oauth/v2/accessToken",
-                  "userinfo_endpoint": "https://api.linkedin.com/v2/me?projection=(id,localizedFirstName,localizedLastName,profilePicture(displayImage~:playableStreams))",
-                  "response_type": "code",
-                  "scope": "r_liteprofile r_emailaddress",
-                  "redirect_uri": "https://local.loginbuddy.net/callback",
-                  "pkce": false,
-                  "mappings": {
-                    "sub": "$.details_provider.userinfo.id",
-                    "given_name": "$.details_provider.userinfo.localizedFirstName",
-                    "family_name": "$.details_provider.userinfo.localizedLastName",
-                    "picture": "$.details_provider.userinfo.profilePicture.displayImage~.elements[0].identifiers[0].identifier",
-                    "email": {
-                      "resource": "https://api.linkedin.com/v2/emailAddress?q=members&projection=(elements*(handle~))",
-                      "resource_type": "protected",
-                      "mapping_rule": "$.elements[0].handle~.emailAddress"
-                    },
-                    "email_verified": "asis:true",
-                    "provider": "$.details_provider.provider"
-                  }
-                }
-            ]
-        }
-
-### discovery.json
-
-- Not all keys are listed in this example. Check {loginbuddy}/apitest/docker/discovery.json for a complete example.
-
-        {
-          "issuer": "https://{your-domain}",
-          "response_types_supported": ["code"],
-          "grant_types_supported": ["authorization_code"],
-          "token_endpoint_auth_methods_supported": ["client_secret_post","client_secret_basic"],
-          "scopes_supported": ["openid","email","profile"],
-          "authorization_endpoint": "https://{your-domain}/authorize",
-          "token_endpoint": "https://{your-domain}/token",
-          "service_documentation": "https://github.com/SaschaZeGerman/loginbuddy",
-          "code_challenge_methods_supported": ["S256"],
-          "signing_alg_values_supported": ["RS256", "ES256"],
-          "pushed_authorization_request_endpoint": "https://{your-domain}/pauthorize"
-        }
-
-### permissions.policy
-
-- support for demoserver.loginbuddy.net, loginbuddy-oidcdr, google, GitHub
-
-        grant codeBase "file:${catalina.home}/webapps/ROOT/-" {
-            permission java.net.SocketPermission "demoserver.loginbuddy.net", "connect,resolve";
-            permission java.net.SocketPermission "loginbuddy-oidcdr", "connect,resolve";
-            permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
-            permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
-            permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";
-            permission java.net.SocketPermission "www.googleapis.com", "connect,resolve";
-            permission java.net.SocketPermission "github.com", "connect,resolve";
-            permission java.net.SocketPermission "api.github.com", "connect,resolve";
-        };
-
-## Loginbuddys response - an example
-
-```
-{
-    "access_token": "provider-access-token",
-    "refresh_token": "provider-refresh-token",
-    "scope": "provider-granted-scope",
-    "expires_in": 3600,
-    "token_type": "Bearer",
-    "id_token": "provider-id-token",  // signed by Loginbuddy if 'on_behalf_of' was configured
-    "details_provider": {
-        "id_token_payload": {
-            "all-claims": "content-of-validated-id-token"  // empty if no id_token was issued or if the validation failed
-        },
-        "userinfo": {
-            "all-claims": "content-of-userinfo-response"
-        },
-        "provider": "chosen-provider"
-    },
-    "details_loginbuddy":{
-        "iss": "loginbuddy-instance-as-cofigured-in-discovery.json",
-        "nonce": "given-nonce",  // as given by your client. A login generated value otherwise
-        "iat": 1234567890,
-        "aud": "given-client-id"
-    },
-    "details_normalized": {
-        "name": "...",
-        "given_name": "...",
-        "family_name": "...",
-        "picture": "...",
-        "email": "...",
-        "email_verified": "...",
-        "provider": "...",
-        "sub": "..."
-    }
-}
-```
+and has explanatory comments with it. You may also implement a custom configuration loader (i.,e.: leveraging a database) and specify its name here.
 
 ## Logging
 

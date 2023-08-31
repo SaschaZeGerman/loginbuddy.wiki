@@ -7,3 +7,4 @@
 ### [Protocols](https://github.com/SaschaZeGerman/loginbuddy/wiki/Protocols-and-APIs)	 
 ### [Code Examples](https://github.com/SaschaZeGerman/loginbuddy/wiki/Code-Examples)
 ### [Breaking Changes](https://github.com/SaschaZeGerman/loginbuddy/wiki/Breaking-Changes)
+### [FAQ](https://github.com/SaschaZeGerman/loginbuddy/wiki/FAQ)

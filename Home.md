@@ -22,6 +22,7 @@ Loginbuddy includes configuration templates for these providers:
 - Sign In with Apple
 - PingOne (Ping Identity)
 - Amazon (Login with Amazon)
+- Spotify
 - OpenID Dynamic registration
 - self-issued
 

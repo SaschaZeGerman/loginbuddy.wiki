@@ -5,6 +5,13 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## September 2023
+
+### feature/spotify
+
+- Added a configuration template for Spotify
+- Usage spotify by just setting your Spotify client_id, client_secret and redirect_uri. All other values are ready to go
+
 ## August 2023
 
 ### bug/xstate

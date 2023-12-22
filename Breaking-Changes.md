@@ -3,6 +3,16 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## December 2023
+
+### feature/refreshToken
+
+- the usage of the request parameter *obfuscate_token* will now return an encrypted value rather that just a random string with 8 characters
+- to compensate for this: only relevant if the receiving client is validating the length of the received (obfuscated) access_token and refresh_token. Update the clients expectation if necessary
+
+- in order to use the parameter *obfuscate_token* the script `sh initialize-dev-obfuscation-secret.sh` needs to be executed
+- if not done, obfuscated (encrypted) values will be encrypted using a random secret after restarting Loginbuddy and therefore encrypted values cannot be decrypted
+
 ## February 2023
 
 ### feature/par-outbound

@@ -13,12 +13,12 @@ All together, these specifications are referenced:
 
 Loginbuddy also provides internal management APIs. These are explained further down.
 
-Loginbuddy supports OAuth 2.0, authorization_code flow for incoming requests. It uses *response_type=code* or *response_type=id_token* when communicating with OpenID Connect providers.
+Loginbuddy supports OAuth 2.0 authorization_code and refresh_token flows for incoming requests. It uses *response_type=code* or *response_type=id_token* or *grant_type=refresh_token* when communicating with OpenID Connect providers.
 
 The token response that Loginbuddy produces contains the original response of the selected provider. In most cases it should match the specification as found in RFC 6749 (OAuth 2.0). 
 However, Loginbuddy adds more claims that represent one of its benefits. Here is a typical response as produced by an OAuth/ OpenID Connect provider: 
 
-    {"access_token":"...", "refresh_token", "id_token":"...", scope":"...", "token_type":"Bearer", "expires_in": 3600}
+    {"access_token":"...", "refresh_token": "...", "id_token":"...", "scope":"...", "token_type":"Bearer", "expires_in": 3600}
     
 As an added value, Loginbuddy generates these claims (more explanations further down):
 
@@ -54,12 +54,18 @@ Loginbuddy will issue an authorization_code and expects your client to use it in
 
 - **client_id, client_secret, redirect_uri, grant_type, code_verifier, code**
 
+### Client refresh_token request (Client to Loginbuddy)
+
+Loginbuddy will accept a refresh_token request and forwards it to the provider. This feature only works if the original token was requested with *obfuscate=true*. Your client may send these parameters:
+
+- **client_id, client_secret, grant_type, refresh_token, scope**
+
 ## Endpoints (inbound, client to Loginbuddy)
 
 **Notes:**
 
 - any parameter can be provided once only. If a parameter is provided multiple times Loginbuddy will fail the request!
-- only *response_type=code* and *grant_type=authorization_code* are supported
+- only *response_type=code*, *grant_type=authorization_code* and *grant_type=refresh_token* are supported
 - if Loginbuddy is deployed as a sidecar the inbound section is different, it does not use OAuth. Please refer to the **Configuration** guide
 
 ### /authorize
@@ -71,23 +77,23 @@ Legend:
 - X: required
 - O: optional
 
-|Parameter    |Usage  |Comment|
-|-------------|-------|-------|
-|client_id    | X     |MUST be one of the values registered in *config.json*|
-|response_type| X     |MUST be 'code'. Other response types may be supported in the future|
-|redirect_uri | O     |Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise|
-|scope        | O     |Required for public clients. MUST match at least one value as configured in *discovery.json*|   
-|nonce        | O     |Will be forwarded to the selected provider. If omitted, Loginbuddy will create one|
-|prompt       | O     |will be forwarded to the selected provider|
-|login_hint   | O     |will be forwarded to the selected provider|
-|id_token_hint| O     |will be forwarded to the selected provider|
-|state        | O     |Used only between the client and Loginbuddy. Will be attached to any response to the client's redirect_uri|
-||||
-|code_challenge| O     |Supported for [PKCE](https://tools.ietf.org/html/rfc7636)|
-|code_challenge_method| O |Required if 'code_challenge' is used. Only 'S256' is supported|
-||||
-|provider| O     |If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one|
-|obfuscate_token | O |If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will set fake values|
+|Parameter    |Usage  | Comment                                                                                                                                                                       |
+|-------------|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|client_id    | X     | MUST be one of the values registered in *config.json*                                                                                                                         |
+|response_type| X     | MUST be 'code'. Other response types may be supported in the future                                                                                                           |
+|redirect_uri | O     | Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise                                                           |
+|scope        | O     | Required for public clients. MUST match at least one value as configured in *discovery.json*                                                                                  |   
+|nonce        | O     | Will be forwarded to the selected provider. If omitted, Loginbuddy will create one                                                                                            |
+|prompt       | O     | will be forwarded to the selected provider                                                                                                                                    |
+|login_hint   | O     | will be forwarded to the selected provider                                                                                                                                    |
+|id_token_hint| O     | will be forwarded to the selected provider                                                                                                                                    |
+|state        | O     | Used only between the client and Loginbuddy. Will be attached to any response to the client's redirect_uri                                                                    |
+|||                                                                                                                                                                               |
+|code_challenge| O     | Supported for [PKCE](https://tools.ietf.org/html/rfc7636)                                                                                                                     |
+|code_challenge_method| O | Required if 'code_challenge' is used. Only 'S256' is supported                                                                                                                |
+|||                                                                                                                                                                               |
+|provider| O     | If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one |
+|obfuscate_token | O | If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will return encrypted values              |
 
 ### /initialize
 
@@ -104,9 +110,14 @@ In any case, the final response is a redirect (302) to the target provider.
 | Parameter     | Usage | Comment                                                                                                              |
 |---------------|-------|----------------------------------------------------------------------------------------------------------------------|
 | provider      | X     | The name of the provider (form field 'provider')                                                                     |
-| session       | X     | The name of the provider (form field 'session')                                                                      |
-| provider      | O     | Set to 'dynamic_provider' if the user configured an 'issuer'                                                         |
-| issuer        | O     | The issuer which the user want to use                                                                                |
+| session       | X     | The current session (form field 'session')                                                                           |
+
+If a user chose to add a provider via dynamic registration:
+
+| Parameter     | Usage | Comment                                                                                                              |
+|---------------|-------|----------------------------------------------------------------------------------------------------------------------|
+| provider      | X     | Set to 'dynamic_provider' if the user configured an 'issuer' for dynamic registration at a target provider           |
+| issuer        | X     | The issuer which the user want to use                                                                                |
 | discovery_url | O     | Required if an issuer was given whose discovery URL cannot be created with {issuer}/.well-known/openid-configuration |
 
 *Note:* dynamic registrations like this are only supported:
@@ -138,19 +149,32 @@ Legend:
 - X: required
 - O: optional
 
-|Parameter    |Usage  |Comment|
-|-------------|-------|-------|
-|client_id    | X     |MUST be one of the values registered in *config.json*|
-|client_secret| O     |Required for confidential clients|
-|grant_type   | X     |MUST be 'authorization_code'. Other grant types may be supported in the future|
-|code         | X     |MUST be the value issued to the client as a result of the authorization_code request|
-|redirect_uri | O     |Required if a value was provided at the initial authorization_request. In that case it MUST also match the original value|
-||||
-|code_verifier| O     |Required if a 'code_challenge' was provided at the original authorization_code request|
+**For grant_type=authorization_code**
+
+|Parameter    |Usage  | Comment                                                                                                                  |
+|-------------|-------|--------------------------------------------------------------------------------------------------------------------------|
+|client_id    | X     | MUST be one of the values registered in *config.json*                                                                    |
+|client_secret| O     | Required for confidential clients                                                                                        |
+|grant_type   | X     | MUST be 'authorization_code'                        |
+|code         | X     | MUST be the value issued to the client as a result of the authorization_code request                                     |
+|redirect_uri | O     | Required if a value was provided at the initial authorization_request. In that case it MUST also match the original value |
+|||                                                                                                                          |
+|code_verifier| O     | Required if a 'code_challenge' was provided at the original authorization_code request                                   |
+
+**For grant_type=refresh_token**
+
+| Parameter     |Usage  | Comment                                                                                                     |
+|---------------|-------|-------------------------------------------------------------------------------------------------------------|
+| client_id     | X     | MUST be one of the values registered in *config.json*                                                       |
+| client_secret | O     | Required for confidential clients                                                                           |
+| grant_type    | X     | MUST be 'refresh_token'                                                                                     |
+| refresh_token | X     | MUST be the refresh_token issued to the client as a result of and earlier the authorization_code flow       |
+| scope         | O     | Optionally specify SCOPE. Most providers will grant the same as granted at earlier requests if not provided |
 
 **Note:**
 - Instead of using parameters *client_id, client_secret* the values can also be provided as HTTP header:
   - Authorization: Basic base64encoded(client_id:client_secret)
+- grant_typen=refresh_token only works if Loginbuddy was configured to create an obfuscated access_token and refresh_token in an earlier authorization_code flow. This is due to Loginbuddy having to remember for which provider that token was issued originally. That info is stored in the obfuscated (encrypted) refresh_token
   
 #### Token response
 
@@ -213,20 +237,24 @@ After receiving the response it sends a request to the authorization endpoint in
 
 If the PAR request fails, for whatever reason, Loginbuddy falls back to an *ordinary* authorization code flow.
 
+Loginbuddy always prefers the PAR endpoint if the provider has it configured. 
+
 ### /token
 
 Legend:
 - X: required
 - O: optional
 
-|Parameter    |Usage  |Comment|
-|-------------|-------|-------|
-|client_id    | X     |As configured in *config.json* for the selected provider|
-|client_secret| X     |As configured in *config.json* for the selected provider|
-|grant_type   | X     |'authorization_code'|
-|code         | X     |As given by the provider|
-|redirect_uri | X     |As configured in *config.json* for the selected provider|
-|code_verifier| X     |Required if a 'code_challenge' was provided at the original authorization_code request|
+| Parameter     |Usage  | Comment                                                                                |
+|---------------|-------|----------------------------------------------------------------------------------------|
+| client_id     | X     | As configured in *config.json* for the selected provider                               |
+| client_secret | X     | As configured in *config.json* for the selected provider                               |
+| grant_type    | X     | 'authorization_code' or 'refresh_token'                                                |
+| code          | X     | As given by the provider                                                               |
+| redirect_uri  | X     | As configured in *config.json* for the selected provider                               |
+| code_verifier | X     | Required if a 'code_challenge' was provided at the original authorization_code request |
+| refresh_token | X     | For rerefresh_token requests                                                           |
+| scope         | X     | For rerefresh_token requests  |
 
 ### /jwks_uri
 
@@ -269,7 +297,7 @@ All management APIs are OAuth protected and need a valid access_token provided i
 
 ### /management/token
 
-This endpoint issues access_token that can be used to access the configuration endpoints.
+This endpoint issues access_token that can be used to access the management endpoints.
 
 This endpoint supports *POST*.
 
@@ -357,7 +385,7 @@ Legend:
 
 Examples:
 - `GET /management/configuration/{type}/{client_id}`
-    - `GET /management/configuration/client/myClientId`
+    - `GET /management/configuration/clients/myClientId`
 - `GET /management/configuration/{type}/{provider}`
     - `GET /management/configuration/providers/server_loginbuddy`
 - `GET /management/configuration/discovery`

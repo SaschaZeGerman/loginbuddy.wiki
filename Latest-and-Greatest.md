@@ -5,6 +5,21 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## January 2024
+
+### refactor/token
+
+- **loginbuddy-sidecar** features are now supported in the default **service** container
+- the module of **loginbuddy-sidecar** is now depreciated and will not be updated anymore
+  - the current container still works and may be continued to be used
+  - to use the service container as a sidecar, simply update your compose file from **image: saschazegerman/loginbuddy-sidecar:latest** to **image: saschazegerman/loginbuddy:latest**
+  - everything continues to work
+  {
+    "client_id": "loginbuddy-sidecar",
+    "client_type": "confidential",
+    "redirect_uris": ["http://localhost/?"]
+    }
+
 ## December 2023
 
 ### feature/refreshToken

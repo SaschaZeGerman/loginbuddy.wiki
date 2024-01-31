@@ -3,7 +3,17 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
-## December 2023
+## January 2023
+
+### feature/dpop-outbound
+
+- a few refactoring tasks have been done that may require code changes:
+- default scope for cases where an OpenID discovery endpoint was configured:
+  - if scope was not specified in the provider configuration, the default used by Loginbuddy was **openid**
+  - if scope was not specified but an OpenID discovery endpoint is specified Loginbuddy will select these (if available) from the OPs list of supported scopes (*scopes_supported*): *openid, email, profile* 
+- The classes *Meta*, *DynamicProviderRegistrationException* were moved to *net.loginbuddy.common*
+- The helper method *loadTrustedServers()* moved to *CertificateManager()*
+- Providers that were registered at runtime by a user will now be persisted in *Loginbuddy.STORAGE*
 
 ### feature/refreshToken
 
@@ -12,6 +22,10 @@ of what these changes are and advises on how to adopt these changes. The headlin
 
 - in order to use the parameter *obfuscate_token* the script `sh initialize-dev-obfuscation-secret.sh` needs to be executed
 - if not done, obfuscated (encrypted) values will be encrypted using a random secret after restarting Loginbuddy and therefore encrypted values cannot be decrypted
+
+- if the sidecar container was used, refer to this image instead:
+  - **image: saschazegerman/loginbuddy-sidecar:latest** to **image: saschazegerman/loginbuddy:latest**
+  - if you want to continue working with the sidcar, checkout the tag: **v0.5.0-sidecar**
 
 ## February 2023
 

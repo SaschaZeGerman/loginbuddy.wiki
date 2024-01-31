@@ -6,8 +6,8 @@ To try out and learn all about Loginbuddy, follow these steps:
 
 - **Quick Start:** get the samples project running locally, add a new OpenID Provider in minutes ... The documentation for people who do not read documentations! 
 - **Latest and Greatest:** a list of the newest additions
-- **Configuration:** configuration guide for clients and OpenID Providers (OP)
 - **Deployment:** suggested scenarios for deploying and using Loginbuddy
+- **Configuration:** configuration guide for clients and OpenID Providers (OP)
 - **Development:** tips on how to start developing with Loginbuddy
 - **Protocols:** explanation of supported protocols and endpoints (inbound/ outbound)
 - **Code Examples** a list of use cases explaining which deployment model to chose when and how, reference code and configuration examples

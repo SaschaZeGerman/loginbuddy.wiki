@@ -4,12 +4,11 @@ Loginbuddy's configuration is file based. Here is an overview:
 
 ![alt Loginbuddy configuration files](doc/config_files.png)
 
-**Tip:** I recommend to launch the samples project (see Quick Start) and configure that for evaluation purposes!
+**Tip:** I recommend to launch the samples project (see Quick Start) and configure that for evaluation purposes to get started!
 
 All configuration files are located here:
 
-- {loginbuddy}/net.loginbuddy.service/src/main/resources  // standalone setup
-- {loginbuddy}/net.loginbuddy.sidecar/src/main/resources  // sidecar setup
+- {loginbuddy}/net.loginbuddy.service/src/main/resources
 
 **Note:** Clients and providers are configured within the same file, named *config.json*, and has this structure:
 
@@ -31,25 +30,25 @@ The overview below displays the JSON configuration keys within the section **pro
 - O: optional
 - ---: Not applicable
 
-| keys                           | w/ OpenID Discovery | w/o OpenID Discovery | Note                                                                                                                                                                                            |
-|--------------------------------|:-------------------:|:--------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| provider                       | X                   |          X           | MUST be unique within the file. Loginbuddy uses this value (i.e. 'google') to identify the desired provider                                                                                     |
-| issuer                         | X                   |          X           | MUST be obtained from the provider (This should match the value found within the OpenID Configuration file available via ./well-known/openid-configuration)                                     |
-| openid_configuration_uri       | X                   |         ---          | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration                                                                                            | 
-| client_id                      | X                   |          X           | MUST be obtained from the provider (Loginbuddy uses this to identity itself at the provider)                                                                                                    |
-| client_secret                  | X                   |          X           | MUST be obtained from the provider. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token)                                               |
-| redirect_uri                   | X                   |          X           | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net:8444/callback'. The provider will send responses to this endpoint                                                                 |
-| response_type                  | O                   |          O           | Loginbuddy supports 'code' and 'id_token'. 'code' is recommended and also the default if not or incorrectly configured                                                                          |
-| scope                          | O                   |          O           | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values)                                                      |
-| authorization_endpoint         | ---                 |          X           | Absolute URI of the authorization endpoint                                                                                                                                                      |
-| pushed_authorization_request_endpoint | ---                 |          O           | Absolute URI of the pushed_authorization endpoint. If configured, it will be used                                                                                                               |
-| token_endpoint                 | ---                 |          X           | Absolute URI of the token endpoint and is only required for response_type=code                                                                                                                  |
-| userinfo_endpoint              | ---                 |          O           | Absolute URI of the userinfo endpoint. If not provided this info is simply not available                                                                                                        |
-| jwks_uri                       | ---                 |          O           | Absolute URI of the jwks_uri for id_token (JWT) validations. If not provided id_token are not validated by Loginbuddy                                                                           |
-| response_mode                  | O                   |          O           | This can take on 'query' or 'form_post'. This can be skipped in most cases, however, 'response_mode=form_post' is required for Sign In with Apple                                               |
-| pkce                           | O                   |          O           | Unfortunately, some providers fail requests if PKCE is used but not supported on their side. Set this to **false** to prevent Loginbuddy from using PKCE                                        |
-| mappings                       | O                   |          O           | Map claims of a provider response to default claims in Loginbuddy. This is useful for non-OpenID Connect compliant providers (details further down)                                             |
-| dpop_bound_access_tokens       | O                   |          O           | Loginbuddy will request DPoP bound token if set to **true**, **false** otherwise (default) |
+| keys                           | w/ OpenID Discovery | w/o OpenID Discovery | Note                                                                                                                                                              |
+|--------------------------------|:-------------------:|:--------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| provider                       | X                   |          X           | MUST be unique within the file. Loginbuddy uses this value (i.e. 'google') to identify the desired provider                                                       |
+| issuer                         | X                   |          X           | MUST be obtained from the provider (This should match the value found within the OpenID Configuration file available via ./well-known/openid-configuration)       |
+| openid_configuration_uri       | X                   |         ---          | Loginbuddy uses this absolute URI instead of concatenating {issuer}/.well-known/openid-configuration                                                              | 
+| client_id                      | X                   |          X           | MUST be obtained from the provider (Loginbuddy uses this to identity itself at the provider)                                                                      |
+| client_secret                  | X                   |          X           | MUST be obtained from the provider. (Loginbuddy is a 'confidential' client and presents the client_secret when exchanging the 'code' for a token)                 |
+| redirect_uri                   | X                   |          X           | MUST point to Loginbuddy, e.g.: 'https://local.loginbuddy.net:8444/callback'. The provider will send responses to this endpoint                                   |
+| response_type                  | O                   |          O           | Loginbuddy supports 'code' and 'id_token'. 'code' is recommended and also the default if not or incorrectly configured                                            |
+| scope                          | O                   |          O           | In most cases this will be 'openid profile email'. This is also the default if it is left empty (This is a [,; ] separated list of values)                        |
+| authorization_endpoint         | ---                 |          X           | Absolute URI of the authorization endpoint                                                                                                                        |
+| pushed_authorization_request_endpoint | ---                 |          O           | Absolute URI of the pushed_authorization endpoint. If configured, it will be used                                                                                 |
+| token_endpoint                 | ---                 |          X           | Absolute URI of the token endpoint and is only required for response_type=code                                                                                    |
+| userinfo_endpoint              | ---                 |          O           | Absolute URI of the userinfo endpoint. If not provided this info is simply not available                                                                          |
+| jwks_uri                       | ---                 |          O           | Absolute URI of the jwks_uri for id_token (JWT) validations. If not provided id_token are not validated by Loginbuddy                                             |
+| response_mode                  | O                   |          O           | This can take on 'query' or 'form_post'. This can be skipped in most cases, however, 'response_mode=form_post' is required for Sign In with Apple                 |
+| pkce                           | O                   |          O           | Unfortunately, some providers fail requests if PKCE is used but not supported on their side. Set this to **false** to prevent Loginbuddy from using PKCE          |
+| mappings                       | O                   |          O           | Map claims of a provider response to default claims in Loginbuddy. This is useful for non-OpenID Connect compliant providers (details further down)               |
+| dpop_signing_alg       | O                   |          O           | Choose a value as promoted via dpop_signing_alg_values_supported by the OpenID Provider. If left empty Loginbuddy will choose one (RS256 and ES256 are supported) |
 
 **TIP:** You can also leverage [OpenID Connect Dynamic Registration](https://openid.net/specs/openid-connect-registration-1_0.html). If the target OpenID Provider supports this 
 specification, you only need to configure these three values for that provider:
@@ -67,7 +66,7 @@ Templates may be used as shown in this example (using LinkedIn as a provider):
   - find the *provider* (linkedin)
   - find the values that are empty (e.g. client_id) and set them in the next step
 - create a provider configuration in *config.json*
-  - **"provider":"MyLinkedIn"**  // choose a name you like. However, to find a **MyLinkedIn** button, that users can select, an image named *MyLinkedIn.png* must be available. See more info on images further down
+  - **"provider":"MyLinkedIn"**  // choose a name you like. However, to find a **MyLinkedIn** button that users can select on Loginbuddy's default UI, an image named *MyLinkedIn.png* must be available. See more info on images further down
   - **"template": "linkedin"**  // choose the value that matches the *provider* value in *configTemplates.json*
   - **"client_id": "{your-client_id}"**  // configure the value given by LinkedIn
   - **"client_secret": "{your-client_secret}"**  // configure the value given by LinkedIn
@@ -104,7 +103,7 @@ The overview below displays the JSON configuration keys within the section **cli
 
 | keys                     |  usage   | Note|
 | ------------------------ |:--------:| --- |
-| client_id                | X        | MUST be unique and identifies the client. The value is a UUID|
+| client_id                | X        | MUST be unique and identifies the client|
 | client_type              | X        | MUST specify if your client is 'public' or 'confidential' (see Tip below)|
 | redirect_uris            | X        | MUST, an array of redirect_uris! Any of the configured ones may be used during authorization flows| 
 | client_uri               | O        | Currently not in use. It should be the 'homepage' of the client|
@@ -195,24 +194,24 @@ The file is called *discovery.json*. If you are using the samples project this i
 - O: optional
 - ---: Not applicable - not in use
 
-| keys                     |  usage   | Note|
-| ------------------------ |:--------:| --- |
-| issuer                   | X        | The scheme, domain and port where Loginbuddy is available, i.e. https://local.loginbuddy.net|
-| response_types_supported | X        | MUST be 'code' as only value in a JSON array|
-| grant_types_supported    | X        | MUST be 'authorization_code' as only value in a JSON array| 
-| authorization_endpoint   | X        | MUST be the combination of {issuer}/authorization|
-| token_endpoint_auth_methods_supported | X        | One or both of 'client_secret_post','client_secret_basic', configured in a JSON array. This is relevant for confidential clients|
-| token_endpoint           | O        | MUST be the combination of {issuer}/token|
-| scopes_supported         | O        | MUST be the ones your client should be able to use. In most cases 'openid email profile' as a JSON array|
-| code_challenge_methods_supported      | O        | MUST be 'S256'. Loginbuddy supports [PKCE](https://tools.ietf.org/html/rfc7636) but not algorithm 'NONE'|
-| service_documentation    | O        | Provide an endpoint where clients can take a user for further documentations|
-| id_token_signing_alg_values_supported | O | Loginbuddy is not issuing id_token yet, therefore this is not used|
-| subject_types_supported  | ---        | Loginbuddy does not manage users therefore this is not relevant|
-| jwks_uri                 | O        | An endpoint is provided at {issuer}/jwks_uri and returns the active public JSON Web Keys|
-| userinfo_endpoint        | O          | MUST be {issuer}/userinfo. Loginbuddy will proxy a request to the provider that issued the given access_token. NOTE: only within 60s after the access_token was given by the provider|
-| signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 and ES256 are supported|
-| pushed_authorization_request_endpoint | O | MUST be {issuer}/pauthorize. The endpoint that supports oauth pushed authorization requests |
-| management | O | This is a JSON object and contains endpoints to manage Loginbuddy. If not specified, the management APIs are not accessible. See more details in *[Protocols and APIs](./Protocols-and-APIs)*|
+| keys                     |  usage   | Note                                                                                                                                                                                          |
+| ------------------------ |:--------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| issuer                   | X        | The scheme, domain and port where Loginbuddy is available, i.e. https://local.loginbuddy.net                                                                                                  |
+| response_types_supported | X        | MUST be 'code' as only value in a JSON array                                                                                                                                                  |
+| grant_types_supported    | X        | MUST be 'authorization_code' and optionally 'refresh_token' as only values in a JSON array                                                                                                    | 
+| authorization_endpoint   | X        | MUST be the combination of {issuer}/authorization                                                                                                                                             |
+| token_endpoint_auth_methods_supported | X        | One or both of 'client_secret_post','client_secret_basic', configured in a JSON array. This is relevant for confidential clients                                                              |
+| token_endpoint           | O        | MUST be the combination of {issuer}/token                                                                                                                                                     |
+| scopes_supported         | O        | MUST be the ones your client should be able to use. In most cases 'openid email profile' as a JSON array                                                                                      |
+| code_challenge_methods_supported      | O        | MUST be 'S256'. Loginbuddy supports [PKCE](https://tools.ietf.org/html/rfc7636) but not algorithm 'NONE'                                                                                      |
+| service_documentation    | O        | Provide an endpoint where clients can take a user for further documentations                                                                                                                  |
+| id_token_signing_alg_values_supported | O | Loginbuddy is not issuing id_token yet, therefore this is not used                                                                                                                            |
+| subject_types_supported  | ---        | Loginbuddy does not manage users therefore this is not relevant                                                                                                                               |
+| jwks_uri                 | O        | An endpoint is provided at {issuer}/jwks and returns the active public JSON Web Keys                                                                                                          |
+| userinfo_endpoint        | O          | MUST be {issuer}/userinfo. Loginbuddy will proxy a request to the provider that issued the given access_token. NOTE: only within 60s after the access_token was received from the provider    |
+| signing_alg_values_supported | O | An array of algorithms that Loginbuddy supports for responding with a signed JWT. Currently RS256 and ES256 are supported                                                                     |
+| pushed_authorization_request_endpoint | O | MUST be {issuer}/pauthorize. The endpoint that supports oauth pushed authorization requests                                                                                                   |
+| management | O | This is a JSON object and contains endpoints to manage Loginbuddy. If not specified, the management APIs are not accessible. See more details in *[Protocols and APIs](./Protocols-and-APIs)* |
 
 At this point everything necessary is configured. If you have updated the configuration files of the samples project these will be picked up when launching that setup the next time!
 
@@ -237,7 +236,7 @@ Loginbuddy will now pick-up that image the next time it launches.
 Some providers do not adhere to the OpenID Connect specification when it comes to naming claims in responses of */userinfo*. 
 That causes challenges for clients because these now have to match claims to certain values. For example, a provider may use *first_name* instead of *given_name*.
 
-Loginbuddy can take of that problem with simple mappings.
+Loginbuddy can take care of that problem with simple mappings.
 
 The JSON key **providers[x].mappings** in the file **config.json** can be configured to translate a provider-claim to an OpenID Connect-claim. 
 
@@ -247,7 +246,7 @@ This allows the receiving client to always reference the same claims, no matter 
 
 Generally, a mapping works like this:
 
-- set **mappings.key** to **loginbuddyResponse.key.value**, i.e.: set **details_normalized.given_name** to **providerResponse.first_name**
+- set **mappings.key** to **loginbuddyResponse.key.value**, i.e.: sets **details_normalized.given_name** to **providerResponse.first_name**
 - selecting a source value is done using json-path plus some special ingredients
 - Loginbuddy processes the JSON path value at runtime like this:
   - Loginbuddy first assembles its response and applies json-path afterwards to build **details_normalized**
@@ -317,7 +316,7 @@ In docker-compose configure these environment variables:
 Add socket permissions in the permissions file:
 
 - **permissions.policy**
-  - add a socket permissions for each configured Hazelcast server
+  - add a socket permission for each configured Hazelcast server
   - e.g.: permission java.net.SocketPermission "hazelcastServer01", "connect,resolve";
   - e.g.: permission java.net.SocketPermission "my.hazelcast.com", "connect,resolve";
 

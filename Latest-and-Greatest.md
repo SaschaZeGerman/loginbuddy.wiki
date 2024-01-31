@@ -5,6 +5,22 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## January 2024
+
+### feature/dpop-outbound
+
+- Loginbuddy now supports DPoP for outbound connections (RFC 9449)
+- If OPs support signing algorithms RS256 or ES256 (*dpop_signing_alg_values_supported*) Loginbuddy will automatically use DPoP
+- With this update a few changes had to be applied, see [Breaking Changes](https://github.com/SaschaZeGerman/loginbuddy/wiki/Breaking-Changes) for details
+
+### refactor/token
+
+- **loginbuddy-sidecar** features are now supported in the default **service** container
+- the module of **loginbuddy-sidecar** got removed. If you need it, find it in the tag *v0.5.0-sidecar*
+  - to use the service container as a sidecar, simply update your compose file from **image: saschazegerman/loginbuddy-sidecar:latest** to **image: saschazegerman/loginbuddy:latest**
+  - everything continues to work
+- See [Breaking Changes](https://github.com/SaschaZeGerman/loginbuddy/wiki/Breaking-Changes) for details
+
 ## December 2023
 
 ### feature/refreshToken

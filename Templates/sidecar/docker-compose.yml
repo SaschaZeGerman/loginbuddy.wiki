@@ -5,7 +5,7 @@ version: '3.4'
 services:
 
   loginbuddy-sidecar:
-    image: saschazegerman/loginbuddy-sidecar:latest
+    image: saschazegerman/loginbuddy:latest
     restart: always
     volumes:
       - ./config.json:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/config.json

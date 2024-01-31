@@ -92,7 +92,7 @@ Figure 03 shows the addition to the described design:
   - Loginbuddy OIDCDR communicates with the OpenID provider
   
 **Reasons for this separation**
-- Loginbuddy OIDCDR is running without security manager. Otherwise a connection to non-registered hosts would not be possible
+- Loginbuddy OIDCDR is running without security manager. Otherwise, a connection to non-registered hosts would not be possible
 - This way only Loginbuddy OIDCDR will be compromised in case of a rogue OpenID provider
 
 In order to enable this scenario three steps are required:

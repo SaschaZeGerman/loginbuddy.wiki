@@ -22,7 +22,7 @@ to loginbuddy-sidecar:
 2. forward the callback from the provider to loginbuddy-sidecar
 
 Use this docker image:
-- `saschazegerman/loginbuddy-sidecar:latest`
+- `saschazegerman/loginbuddy:latest`
 
 Example code and prepared configuration files can be found when checking out this WIKI. As a quick example, select the files below:
 

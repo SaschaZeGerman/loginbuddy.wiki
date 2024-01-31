@@ -9,6 +9,6 @@ The sample project lives in its own repository:
 
 - [https://github.com/SaschaZeGerman/loginbuddy-samples](https://github.com/SaschaZeGerman/loginbuddy-samples)
 
-On a high level it comes down to running *make build_all* and *docker-compose up* to start the sample.
+On a high level it comes down to running *make build_all* and *docker compose up* to start the sample.
 
 Please keep in mind that all details about Loginbuddy, including further insights on configurations, are found in this WIKI! 

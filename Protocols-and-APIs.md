@@ -11,6 +11,7 @@ All together, these specifications are referenced:
 - [OAuth 2.0 Pushed Authorization Requests](https://datatracker.ietf.org/doc/html/rfc9126)
 - [Proof Key for Code Exchange by OAuth Public Clients (PKCE)](https://tools.ietf.org/html/rfc7636)
 - [Demonstration of Proof of Possession](https://tools.ietf.org/html/rfc9449)
+- [OAuth 2.0 Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396)
 
 Loginbuddy also provides internal management APIs. These are explained further down.
 

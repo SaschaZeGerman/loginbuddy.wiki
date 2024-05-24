@@ -44,7 +44,7 @@ Loginbuddy is made to follow best practices for OAuth and OpenID Connect. For th
 Your client needs to execute an OAuth authorization request. Loginbuddy acts as an OAuth server and is implemented as such. Loginbuddy supports these parameters:
 
 - **client_id, scope, response_type, code_challenge, code_challenge_method, redirect_uri, state, nonce**
-- **id_token_hint, login_hint, prompt** // forwarded to the target provider without further processing
+- **id_token_hint, login_hint, prompt, authorization_details** // forwarded to the target provider without further processing
 - **provider, obfuscate_token** // Loginbuddy specific
 
 This should give your client great control over the flow.
@@ -78,23 +78,24 @@ Legend:
 - X: required
 - O: optional
 
-|Parameter    |Usage  | Comment                                                                                                                                                                       |
-|-------------|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|client_id    | X     | MUST be one of the values registered in *config.json*                                                                                                                         |
-|response_type| X     | MUST be 'code'. Other response types may be supported in the future                                                                                                           |
-|redirect_uri | O     | Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise                                                           |
-|scope        | O     | Required for public clients. MUST match at least one value as configured in *discovery.json*                                                                                  |   
-|nonce        | O     | Will be forwarded to the selected provider. If omitted, Loginbuddy will create one                                                                                            |
-|prompt       | O     | will be forwarded to the selected provider                                                                                                                                    |
-|login_hint   | O     | will be forwarded to the selected provider                                                                                                                                    |
-|id_token_hint| O     | will be forwarded to the selected provider                                                                                                                                    |
-|state        | O     | Used only between the client and Loginbuddy. Will be attached to any response to the client's redirect_uri                                                                    |
-|||                                                                                                                                                                               |
-|code_challenge| O     | Supported for [PKCE](https://tools.ietf.org/html/rfc7636)                                                                                                                     |
-|code_challenge_method| O | Required if 'code_challenge' is used. Only 'S256' is supported                                                                                                                |
-|||                                                                                                                                                                               |
-|provider| O     | If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one |
-|obfuscate_token | O | If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will return encrypted values              |
+| Parameter             |Usage  | Comment                                                                                                                                                                       |
+|-----------------------|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| client_id             | X     | MUST be one of the values registered in *config.json*                                                                                                                         |
+| response_type         | X     | MUST be 'code'. Other response types may be supported in the future                                                                                                           |
+| redirect_uri          | O     | Required for public clients and if multiple redirect_uri's have been registered for this client. Optional otherwise                                                           |
+| scope                 | O     | Required for public clients. MUST match at least one value as configured in *discovery.json*                                                                                  |   
+| nonce                 | O     | Will be forwarded to the selected provider. If omitted, Loginbuddy will create one                                                                                            |
+| prompt                | O     | will be forwarded to the selected provider                                                                                                                                    |
+| login_hint            | O     | will be forwarded to the selected provider                                                                                                                                    |
+| id_token_hint         | O     | will be forwarded to the selected provider                                                                                                                                    |
+| authorization_details | O     | will be forwarded to the selected provider                                                                                                                                    |
+| state                 | O     | Used only between the client and Loginbuddy. Will be attached to any response to the client's redirect_uri                                                                    |
+|                       ||                                                                                                                                                                               |
+| code_challenge        | O     | Supported for [PKCE](https://tools.ietf.org/html/rfc7636)                                                                                                                     |
+| code_challenge_method | O | Required if 'code_challenge' is used. Only 'S256' is supported                                                                                                                |
+|                       ||                                                                                                                                                                               |
+| provider              | O     | If provided it MUST match one of the values registered in *config.json*. Loginbuddy redirects to that given provider directly, otherwise users will be prompted to select one |
+| obfuscate_token       | O | If set to *true* Loginbuddy will not return the provider issued access_token and refresh_token to the requesting client. Instead it will return encrypted values              |
 
 ### /initialize
 

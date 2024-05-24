@@ -5,6 +5,13 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## May 2024
+
+### feature/rar
+
+- Loginbuddy will now forward the authorization parameter **authorization_details** to providers
+- Loginbuddy will check if the given value is in JSON format but no other validations
+
 ## January 2024
 
 ### feature/dpop-outbound

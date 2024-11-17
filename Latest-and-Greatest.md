@@ -5,6 +5,13 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## Nov 2024
+
+### feature/docker-intel
+
+- Add Dockerfiles to build amd64 based images
+- Updated Makefile to explicitly build those amd64 based images
+
 ## May 2024
 
 ### feature/rar

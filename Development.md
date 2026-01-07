@@ -49,6 +49,7 @@ I have only used Loginbuddy on a MacBook, if you run it on Windows, some instruc
 **Tip**: when building Loginbuddy often, run this command from time to time to remove dangling images:
 
 `docker rmi $(docker images -f "dangling=true" -q)`
+`docker builder prune`
 
 ### Loginbuddy configuration
 

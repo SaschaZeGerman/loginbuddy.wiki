@@ -1,6 +1,6 @@
 # Deployment
 
-Loginbuddy is developed as Docker image based on [tomcat:jdk11-openjdk](https://hub.docker.com/_/tomcat). That makes it an image with a very small footprint.
+Loginbuddy is developed as Docker image based on [tomcat:jdk25-temurin](https://hub.docker.com/_/tomcat). That makes it an image with a very small footprint.
 
 With that, Loginbuddy can easily run as standalone OpenID Connect proxy server or as a sidecar container.
  
@@ -53,7 +53,7 @@ Figure 02 displays this setup
 **Details on Figure 02**
 - **1**:
   - web application connects to Loginbuddy to retrieve a valid authorization request URL for the target OpenID provider
-  - web application receives the code response of the OpenID provider and conveyes it to Loginbuddy, nothing else
+  - web application receives the code response of the OpenID provider and conveys it to Loginbuddy, nothing else
 - **2**:
   - Loginbuddy runs through the token exchange flow, validates the id_token, calls /userinfo of the OpenID provider
   - Loginbuddy returns the complete response to web application
@@ -90,18 +90,12 @@ Figure 03 shows the addition to the described design:
   - Loginbuddy (or Loginbuddy Sidecar) will delegate all requests to the dynamically registered OpenID Provider
 - **2**:
   - Loginbuddy OIDCDR communicates with the OpenID provider
-  
-**Reasons for this separation**
-- Loginbuddy OIDCDR is running without security manager. Otherwise, a connection to non-registered hosts would not be possible
-- This way only Loginbuddy OIDCDR will be compromised in case of a rogue OpenID provider
 
 In order to enable this scenario three steps are required:
 - **1**:
   - The container (Loginbuddy/ Loginbuddy Sidecar) needs to be started with the environment variable **SUPPORT_OIDCDR=true**
   - this is the *master switch* to turn on support globally
 - **2**:
-  - The permissions file of both containers (Loginbuddy/ Loginbuddy Sidecar) need to include an entry for a SockerPermission to **loginbuddy-oidcdr**
-- **3**:
   - The client needs to be configured with **accept_dynamic_provider=true**
   - for Loginbuddy this is done in config.json
   - for Loginbuddy Sidecar the web application needs to include the parameter **...&accept_dynamic_provider=true&...**
@@ -117,7 +111,7 @@ Loginbuddy (standalone and sidecar) can be configured via environment variables.
 | SSL_PWD             | generated            | The SSL_PWD of the keystore that is used by Loginbuddy                                                                                                                        | This is generated if the development environment is configured. If not set, Loginbuddy generates a keypair and a SSL_PWD which lives as long as Loginbuddy is running |
 | SSL_PORT            | 443                  | The SSL port used by Loginbuddy                                                                                                                                               | discovery.json has to be updated if this port is not 443                                                                                                            |
 | SUPPORT_OIDCDR      | false                | When set to true, Loginbuddy supports OpenID Connect Dynamic Registration requests and registers itself with OpenID Authoritzation servers                                    | This requires the container loginbuddy-oidcdr to be available. In addition, each enabled client configuration needs to set accept_dynamic_provider=true             |
-| SSL_TRUSTED_SERVER  | none                 | Takes a comma separated list of server:port values. Loginbuddy connects via SSL and imports the servers SSL certificate as trusted cert                                       | Remember to add the host to the permissions.policy file (see Configuration instructions)! Should be used during development only                                    |
+| SSL_TRUSTED_SERVER  | none                 | Takes a comma separated list of server:port values. Loginbuddy connects via SSL and imports the servers SSL certificate as trusted cert                                       |                                     |
 | HOSTNAME_LOGINBUDDY | local.loginbuddy.net | Loginbuddys hostname                                                                                                                                                          | Used when a key pair is generated for SSL connections                                                                                                               |
 | HAZELCAST           | none                 | Takes a comma separated list of server:port values. When configured, Loginbuddy connects to those Hazelcast servers and uses them instead of its internal cache/session store | Useful if cache/session data should be handled outside of Loginbuddy. Defaults to the internal session/cache store if the connections fails                         |
 | STORAGE             | local                | Takes a storage provider which may be used if Loginbuddy is clustered. Currently only HAZELCAST is supported, i.e.: STORAGE=HAZELCAST\[hazelcast1:5701,hazelcast2:5701\]      | This is required if Loginbuddy runs behind a loadbalancer and if there are more than one Loginbuddy nodes                                                           |

@@ -133,54 +133,9 @@ The overview below displays the JSON configuration keys within the section **cli
   - the content of the re-signed id_token contains this object (*nonce* is always included even if the client did not provide one, Loginbuddy generates that):
   ```json
   {"on_behalf_of": {"iss":"original_issuer", "aud": "original_aud (the configured client_id to be used against that provider)", "nonce":  "nonce"}}
-  ``` 
+  ```
 
-## 3. Permissions
-
-This is required for outbound connections, as in Loginbuddy connecting to providers.
-
-As previously mentioned, Loginbuddy runs with an enabled security manager. For that reason it will not connect to any endpoint by default.
-
-To enable endpoints, so called *SocketPermissions* must be configured. To keep it simple all other required permissions are configured out of the box.
-
-The file is called *permissions.policy*. If you are using the samples project this is at **./docker-build/add-ons/loginbuddy/permissions.policy**.
-
-**Tip**: for your convenience, the samples project has permissions for **google, linkedIn, github and apple** pre-configured. They just need to be uncommented!
-
-The file format adheres to the Java policy file format. When Loginbuddy starts up that file is merged to the main existing permissions file. There is nothing else you need to do 
-except for specifying target endpoints. 
-
-You should progress as follows:
-
-- in a browser, connect to the providers OpenID Connect Discovery endpoint and look at the response 
-- copy all domains of these endpoints:
-  - the domain from which you retrieved the OpenID Discovery document itself
-  - token_endpoint
-  - userinfo_endpoint
-  - jwks_uri
-  
-If your provider has no OpenID Connect Discovery endpoint, copy the domains that you specified manually for the providers configuration.
-
-**Example:** In the case of google that would be these domains (Note, these may change over time!):
-
-- accounts.google.com, oauth2.googleapis.com, openidconnect.googleapis.com, www.googleapis.com
-
-The matching permissions.policy file looks like this:
-
-    grant codeBase "file:${catalina.home}/webapps/ROOT/-" {
-        permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
-        permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
-        permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";
-        permission java.net.SocketPermission "www.googleapis.com", "connect,resolve";
-    };  
-
-In addition, of course, by default Loginbuddy will not connect to any endpoint that uses self-signed SSL certificates!
-
-**NOTE:**
-
-Permission templates for many providers can be found here: **{loginbuddy}/docker-build/add-ons/templates/permissionsTemplate.policy**
-
-## 4. OpenID Connect Discovery
+## 3. OpenID Connect Discovery
 
 This is required for inbound connections, as in Loginbuddy receiving requests from clients.
 
@@ -312,15 +267,6 @@ In docker-compose configure these environment variables:
 - **HAZELCAST=hazelcastServer01,hazelcastServer02**
   - if this variable is configured, Loginbuddy tries to connect to these Hazelcast servers
   - if the Hazelcast servers cannot be reached Loginbuddy falls back to its local cache and logs a warning
-  
-Add socket permissions in the permissions file:
-
-- **permissions.policy**
-  - add a socket permission for each configured Hazelcast server
-  - e.g.: permission java.net.SocketPermission "hazelcastServer01", "connect,resolve";
-  - e.g.: permission java.net.SocketPermission "my.hazelcast.com", "connect,resolve";
-
-Other permissions are pre-configured and enabled automatically when Hazelcast is enabled.
 
 ## Loginbuddy properties
 

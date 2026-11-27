@@ -5,6 +5,14 @@ This is a list of added features over time. The newest ones are at the top!
 **Note:** From time to time there may be breaking changes. The changes may be found in the behaviour or the required configurations. 
 However, this page notes what these changes are and the document *Breaking Changes* gives advice on how to merge code/ configurations!
 
+## Nov 2026
+
+### feature/java25
+
+- Upgrade to java 25
+- Upgrade to BouncyCastle for TLS connections. The PQC ready algorithm **X25519MLKEM768** is configured as preferred algorithm
+- Remove the usage of the java security manager
+
 ## Nov 2024
 
 ### feature/docker-intel
@@ -330,14 +338,6 @@ demo setup will leverage this private key over and over again. This should simpl
   - if the response is a signed JWT, the content-type will be set to **application/jwt**
 - The demo test client can display this capability
 - The demo server now issues its own id_token using this new capability if creating a JWT
-  - the demo server now needs permissions to read the environment variable HOSTNAME_LOGINBUDDY_DEMOSERVER
-  ```
-    // [Loginbuddy_DEMOSERVER]: adding permissions for loginbuddy-demoserver
-    grant codeBase "file:${catalina.home}/webapps/demoserver/-" {
-        permission java.util.PropertyPermission "org.jose4j.jws.default-allow-none", "read";
-        permission java.lang.RuntimePermission "getenv.HOSTNAME_LOGINBUDDY_DEMOSERVER", "read";
-    };
-  ``` 
 
 ## November 2019
 

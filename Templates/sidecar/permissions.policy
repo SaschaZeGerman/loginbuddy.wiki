@@ -1,9 +1,0 @@
-// Add SocketPermissions for valid target endpoints
-// This template is prepared to accept connections to google
-//
-grant codeBase "file:${catalina.home}/webapps/ROOT/-" {
-    permission java.net.SocketPermission "accounts.google.com", "connect,resolve";
-    permission java.net.SocketPermission "oauth2.googleapis.com", "connect,resolve";
-    permission java.net.SocketPermission "openidconnect.googleapis.com", "connect,resolve";
-    permission java.net.SocketPermission "www.googleapis.com", "connect,resolve";
-};

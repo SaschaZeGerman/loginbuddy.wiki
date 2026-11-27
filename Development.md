@@ -7,18 +7,17 @@ There is no development required for using Loginbuddy. Clients and providers can
 
 ## How it's implemented
 
-Loginbuddy is a java web application running in apache tomcat. The Docker image is based on tomcat:jdk11-openjdk. The Dockerfile shows all details.
+Loginbuddy is a java web application running in apache tomcat. The Docker image is based on tomcat:jdk25-temurin. The Dockerfile shows all details.
 
-It uses no database, only an internal cache. It runs with a security manager. All default tomcat applications are removed, only Loginbuddy is installed.
+It uses no database, only an internal cache. All default tomcat applications are removed, only Loginbuddy is installed.
 
-**NOTE: This is a *Spring* free implementation! If you are looking for a Spring project, please search somewhere else! Loginbuddy 
-is handcrafted, for the good and the bad!**
+**NOTE: This is a *Spring* and *AI Agent* free implementation! If you are looking for a Spring project or get wild with AI Agent for coding assistance, please search somewhere else! Loginbuddy is handcrafted, for the good and the bad and there needs to be a place to practice coding!**
 
 ## Getting started with Loginbuddy development
 
 To build Loginbuddy you need these tools:
 
-- java jdk11
+- java jdk25
 - maven
 - docker
 - docker-compose
@@ -55,8 +54,6 @@ I have only used Loginbuddy on a MacBook, if you run it on Windows, some instruc
 
 Loginbuddy requires four different configuration files. The files are loaded via tomcat context, specified in *server.xml*.
 
-The permissions file is copied to tomcat during container build time.
-
 The json files are reflected in java classes using [jackson](https://github.com/FasterXML/jackson).
 
 To load the *discovery.json* and *config.json* files a custom object factory is used.
@@ -74,9 +71,6 @@ As a reminder, these are the files:
   - configure Loginbuddys endpoints as specified in [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
   - Loginbuddy uses this by itself and publishes it via its own **/.well-known/openid-configuration** API
   - Generally only an update value for {your-domain} is needed
-- **./net.loginbuddy.service/src/main/resources/permissions.policy**
-  - this file handles permissions (mainly *SocketPermissions*)
-  - Loginbuddy only connects to domains that are specified in this file
 - **./net.loginbuddy.service/src/main/resources/loginbuddy.properties**
   - properties that mainly control lifetimes of sessions and tokens
   - custom configuration loader are also specified here
@@ -86,7 +80,7 @@ To find examples, have a look at the demo setup and the docker environment for A
 - {loginbuddy-test}/docker-build/add-ons/demosetup
 - {loginbuddy-test}/apitest/docker
 
-In general, when using Loginbuddy, you will only care about *config.json* to add a provider and *permissions.policy* to add socket permissions.
+In general, when using Loginbuddy, you will only care about *config.json* to add one or many providers.
 
 For more details on the configuration look at document: [Configuration](Configuration).
  
@@ -107,9 +101,6 @@ debug any code found in **net.loginbuddy.service/src/main/**. Repeat this proces
 
 Debugging comes in handy after configuring a new provider which may fail. There are typical reasons for that:
 
-- **missing socket permissions**: Loginbuddy connects to the provider the first time in the class `net/loginbuddy/service/client/CallbackHandlerCode.java`
-  - in that class, search `MsgResponse tokenResponse` (currently near line 64)
-  - set a break point at that line and follow the flow
 - **unsupported parameters**: Although providers should ignore unsupported parameters, some fail. For example, when using **PKCE** with LinkedIn an error is returned
   - start your investigation in `net/loginbuddy/service/client/Callback.java`
   - errors will be returned to that class, it implements the redirect_uri

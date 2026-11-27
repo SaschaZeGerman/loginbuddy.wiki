@@ -3,6 +3,12 @@
 Loginbuddy sometimes needs to be enhanced in a way where changes break existing behaviour. This may be a function or a configuration. This document keeps track 
 of what these changes are and advises on how to adopt these changes. The headlines are also found within the document *Latest and Greatest* when newest enhancements are listed.
 
+## November 2026
+
+### feature/java25
+
+- the security manager is not used as it is gone. Anything related to permissions is now ignored
+
 ## January 2023
 
 ### feature/dpop-outbound
@@ -199,5 +205,3 @@ To adopt the changes:
 - Open all files named **docker-compose....yml**
   - search for and replace environment variables **SUPPORT_SELFISSUED** with **SUPPORT_OIDCDR**
   - search for and replace service names **loginbuddy-selfissued** to **loginbuddy-oidcdr**
-- Open all files named **permissions.policy**
-  - search for and replace socket permissions **loginbuddy-selfissued** to **loginbuddy-oidcdr**

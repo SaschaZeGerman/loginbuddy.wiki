@@ -1,6 +1,6 @@
 # Quick Start
 
-To get going fast, make sure Docker and Docker-Compose are supported on your development machine. These instructions have been used on a MacBook, so, 
+To get going fast, make sure Docker and Docker Compose are supported on your development machine. These instructions have been used on a MacBook, so, 
 adjustments for Windows machines may be required.
 
 ## Launch the demo setup

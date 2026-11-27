@@ -10,7 +10,6 @@ services:
     volumes:
       - ./config.json:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/config.json
       - ./discovery.json:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/discovery.json
-      - ./permissions.policy:/usr/local/tomcat/webapps/ROOT/WEB-INF/classes/permissions.policy
 
 # Add your web application or other service that will leverage loginbuddy-sidecar here!
 # Your web application and loginbuddy-sidecar have to be in the same network.
